@@ -836,13 +836,10 @@ address {
 
 
 
+
 /*-----------------------------------*\
  * #MEDIA QUERIES
 \*-----------------------------------*/
-
-/**
- * responsive for larger than 580px screen
- */
 
 @media (min-width: 580px) {
 
