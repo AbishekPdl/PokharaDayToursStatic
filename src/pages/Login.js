@@ -1,8 +1,45 @@
 import React, { useState } from 'react';
 import '../assets/css/login.css';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 function Login() {
+
+  // const [id, setUserId]= useState("");
+  const [name, setUserName]= useState("");
+  const [email, setUserEmail]= useState("");
+  const [password, setUserPassword]= useState("");
+
+  async function save(event)
+  {
+    event.preventDefault();
+  try
+      {
+        await axios.post("http://localhost:8085/api/v1/users/save",
+       
+      {
+      
+      user_name: name,
+      user_email : email,
+      user_password : password
+      
+      });
+        alert("User Registation Successfully");
+        // setUserId("");
+        setUserName("");
+        setUserEmail("");
+        setUserPassword("");
+      
+      
+      }
+  catch(err)
+      {
+        alert("User Registation Failed");
+      }
+ }
+
+
+
   const [isSignUpActive, setIsSignUpActive] = useState(false);
   const navigate = useNavigate(); // Initialize navigate
 
@@ -31,10 +68,28 @@ function Login() {
 
           </div>
           <span>or use your email for registration</span>
-          <input type="text" placeholder="Name" />
-          <input type="email" placeholder="Email" />
-          <input type="password" placeholder="Password" />
-          <button>Sign Up</button>
+          <input type="text" placeholder="Name" 
+
+          value={name}
+          onChange={(event)=>{
+            setUserName(event.target.value)
+          }}
+
+          />
+          <input type="email" placeholder="Email" 
+            value={email}
+            onChange={(event)=>{
+              setUserEmail(event.target.value)
+            }}
+          />
+          <input type="password" placeholder="Password" 
+            value={password}
+            onChange={(event)=>{
+              setUserPassword(event.target.value)
+            }}
+
+          />
+          <button onClick={save} >Sign Up</button>
         </form>
       </div>
 
