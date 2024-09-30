@@ -10,6 +10,9 @@ function Login() {
   const [email, setUserEmail]= useState("");
   const [password, setUserPassword]= useState("");
 
+  const [loginEmail, setLoginEmail]= useState("");
+  const [loginPassword, setLoginPassword]= useState("");
+
   async function save(event)
   {
     event.preventDefault();
@@ -35,6 +38,36 @@ function Login() {
   catch(err)
       {
         alert("User Registation Failed");
+      }
+ }
+
+
+
+
+ async function userLogin(event)
+  {
+    event.preventDefault();
+  try
+      {
+        await axios.post("http://localhost:8086/api/v1/users/login",
+       
+      {
+      
+      userEmail : loginEmail,
+      userPassword : loginPassword
+      
+      });
+
+      alert("User Login Successfully");
+      navigate("/"); 
+      setLoginEmail("");
+      setLoginPassword("");
+      
+      
+      }
+  catch(err)
+      {
+        alert("User login Failed");
       }
  }
 
@@ -90,7 +123,7 @@ function Login() {
 
             }}
 
-            required
+          required
 
           />
           <button onClick={save} >Sign Up</button>
@@ -109,10 +142,20 @@ function Login() {
 
           </div>
           <span>or use your email password</span>
-          <input type="email" placeholder="Email" />
-          <input type="password" placeholder="Password" />
+
+          <input type="email" placeholder="Email" 
+          value={loginEmail}
+            onChange={(event) => setLoginEmail(event.target.value)}
+            required
+          />
+
+          <input type="password" placeholder="Password" 
+            value={loginPassword}
+            onChange={(event) => setLoginPassword(event.target.value)}
+            required          
+          />
           <a href="/">Forget Your Password?</a>
-          <button>Sign In</button>
+          <button onClick={userLogin} >Sign In</button>
         </form>
       </div>
 
