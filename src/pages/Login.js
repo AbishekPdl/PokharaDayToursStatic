@@ -19,9 +19,9 @@ function Login() {
        
       {
       
-      user_name: name,
-      user_email : email,
-      user_password : password
+      userName: name,
+      userEmail : email,
+      userPassword : password
       
       });
         alert("User Registation Successfully");
@@ -73,7 +73,7 @@ function Login() {
           value={name}
           onChange={(event)=>{
             setUserName(event.target.value)
-          }}
+          }} required
 
           />
           <input type="email" placeholder="Email" 
@@ -81,12 +81,16 @@ function Login() {
             onChange={(event)=>{
               setUserEmail(event.target.value)
             }}
+            required
           />
           <input type="password" placeholder="Password" 
             value={password}
             onChange={(event)=>{
               setUserPassword(event.target.value)
+
             }}
+
+            required
 
           />
           <button onClick={save} >Sign Up</button>
