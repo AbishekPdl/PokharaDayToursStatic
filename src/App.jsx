@@ -1,26 +1,23 @@
-import { BrowserRouter, Routes, Route} from "react-router-dom";
-import Home from "./pages/Home";
+import React from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Home from "./pages/Home"
 import Login from "./pages/Login";
-// import "./assets/css/login.css"
-// import SuperAdminDashboard from "./pages/SuperAdminDashboard";
+import './App.css'
+import { TourAdminDashboard } from './pages/TourAdminDashboard';
 
 function App() {
 
   return (
     <>
-    <div>
-      <BrowserRouter>
+      {/* <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home/>}/>
         <Route path="/login" element={<Login/>}/>
       </Routes>
-      </BrowserRouter>
-      {/* <SuperAdminDashboard/> */}
-
-    </div>
-    
+      </BrowserRouter> */}
+      <TourAdminDashboard/>
     </>
-  );
+  )
 }
 
-export default App;
+export default App

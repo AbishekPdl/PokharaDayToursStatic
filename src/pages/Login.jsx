@@ -155,8 +155,8 @@ function Login() {
             required          
           />
           <a href="/">Forget Your Password?</a>
-          <button type='sumbit'>Sign In</button>
-        </form>
+          <button type='submit'>Sign In</button>
+          </form>
       </div>
 
       <div className="toggle-lcontainer">
