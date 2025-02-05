@@ -359,7 +359,7 @@ body { background: var(--white); }
 \*-----------------------------------*/
 
 .hero {
-  background-image: url("/public/images/home/hero-banner.jpg");
+  background-image: url("/images/home/hero-banner.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;

@@ -41,26 +41,26 @@ function Travel() {
                             <form action="" className="tour-search-form">
 
                                 <div className="input-wrapper">
-                                    <label for="destination" className="input-label">Search Destination*</label>
+                                    <label htmlFor="destination" className="input-label">Search Destination*</label>
 
                                     <input type="text" name="destination" id="destination" required placeholder="Enter Destination"
                                         className="input-field" />
                                 </div>
 
                                 <div className="input-wrapper">
-                                    <label for="people" className="input-label">Pax Number*</label>
+                                    <label htmlFor="people" className="input-label">Pax Number*</label>
 
                                     <input type="number" name="people" id="people" required placeholder="No.of People" className="input-field" />
                                 </div>
 
                                 <div className="input-wrapper">
-                                    <label for="checkin" className="input-label">Checkin Date**</label>
+                                    <label htmlFor="checkin" className="input-label">Checkin Date**</label>
 
                                     <input type="date" name="checkin" id="checkin" required className="input-field" />
                                 </div>
 
                                 <div className="input-wrapper">
-                                    <label for="checkout" className="input-label">Checkout Date*</label>
+                                    <label htmlFor="checkout" className="input-label">Checkout Date*</label>
 
                                     <input type="date" name="checkout" id="checkout" required className="input-field" />
                                 </div>

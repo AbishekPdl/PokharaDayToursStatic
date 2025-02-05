@@ -20,6 +20,7 @@ function Footer() {
                             </p>
 
                         </div>
+                        
 
                         <div className="footer-contact">
 

@@ -1,10 +1,10 @@
 import React from 'react'
-import Topheader from '../components/Topheader'
-import Travel from './travel'
-import Footer from '../components/Footer'
+import Topheader from '../components/Topheader.jsx'
+import Travel from './Travel.jsx'
+import Footer from '../components/Footer.jsx'
 import "../assets/css/style.css"
 import "../assets/css/login.css"
-import Gototop from '../components/Gototop.js'
+import Gototop from '../components/Gototop.jsx'
 
 
 function Home() {

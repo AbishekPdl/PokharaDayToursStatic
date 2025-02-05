@@ -90,7 +90,7 @@ function Login() {
     <div className={`lcontainer ${isSignUpActive ? 'active' : ''}`} id="lcontainer">
       <div className="form-lcontainer sign-up">
       
-        <form>
+        <form onSubmit={save}>
           <h1>Create Account</h1>
           <div className="social-icons">
             <a href="/" className="icon"><i className="fa-brands fa-google-plus-g"></i></a>
@@ -126,12 +126,12 @@ function Login() {
           required
 
           />
-          <button onClick={save} >Sign Up</button>
+          <button type='submit'>Sign Up</button>
         </form>
       </div>
 
       <div className="form-lcontainer sign-in">
-        <form>
+        <form onSubmit={userLogin}>
           <h1>Sign In</h1>
           <div className="social-icons">
             <a href="/" className="icon"><i className="fa-brands fa-google-plus-g"></i></a>
@@ -155,7 +155,7 @@ function Login() {
             required          
           />
           <a href="/">Forget Your Password?</a>
-          <button onClick={userLogin} >Sign In</button>
+          <button type='sumbit'>Sign In</button>
         </form>
       </div>
 
