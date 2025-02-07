@@ -1,20 +1,18 @@
-import React from 'react';
-import ReactTooltip from 'react-tooltip';
-import { RiLoader2Fill } from 'react-icons/ri';
-import 'react-tooltip/dist/react-tooltip.css'; // Import the styles
+import React from "react";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 
 const Loading = () => {
-    return (
-        <div className='animate-spin flex h-screen w-screen bg-white justify-center items-center text-5xl'>
-            {/* Icon with tooltip */}
-            <RiLoader2Fill 
-                style={{ color: '#193b80' }} 
-                data-tip="Loading..." // Tooltip text
-            />
-            {/* Tooltip component */}
-            <ReactTooltip place="top" type="dark" effect="solid" />
-        </div>
-    );
+  return (
+    <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+      <div className="w-full max-w-[150px]">
+        <DotLottieReact
+          src="https://lottie.host/5d760aff-e563-45f7-a1ca-efc5b97e481a/5o5hoYx0lJ.lottie"
+          loop
+          autoplay
+        />
+      </div>
+    </div>
+  );
 };
 
 export default Loading;

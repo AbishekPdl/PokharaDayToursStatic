@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-
+import axios from 'axios';
 const AddPackage = () => {
   const [formData, setFormData] = useState({
-    packageName: '',
-    description: '',
-    price: '',
-    duration: '',
-    startDate: '',
-    endDate: '',
+    package_title: '',
+    package_description: '',
+    package_price: '',
+    package_duration: '',
+    start_date: '',
+    end_date: '',
     destination: '',
-    imageUrl: '',
+    tour_image_url: '',
   });
 
   const handleChange = (e) => {
@@ -20,8 +20,23 @@ const AddPackage = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    try{
+      const response = await axios.post("http://localhost:8086/api/v1/add-package/create",{
+        packageTitle: formData.package_title,
+        packageDescription: formData.package_description,
+        packagePrice: formData.package_price,
+        packageDuration: formData.package_duration,
+        startDate: new Date(formData.start_date).toISOString().slice(0,10),
+        endDate: new Date(formData.end_date).toISOString().slice(0,10),
+        destination: formData.destination,
+        packageImageUrl: formData.tour_image_url,
+      });
+console.log(response);
+    }catch(e){
+      console.log(e);
+    }
     console.log(formData);
   };
 
@@ -36,12 +51,12 @@ const AddPackage = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Package Name */}
           <div>
-            <label htmlFor="packageName" className="block text-lg font-semibold text-gray-800">Package Name</label>
+            <label htmlFor="packageTitle" className="block text-lg font-semibold text-gray-800">Package Title:</label>
             <input
               type="text"
               id="packageName"
-              name="packageName"
-              value={formData.packageName}
+              name="package_title"
+              value={formData.package_title}
               onChange={handleChange}
               required
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -50,11 +65,11 @@ const AddPackage = () => {
 
           {/* Description */}
           <div>
-            <label htmlFor="description" className="block text-lg font-semibold text-gray-800">Description</label>
+            <label htmlFor="description" className="block text-lg font-semibold text-gray-800">Description:</label>
             <textarea
               id="description"
-              name="description"
-              value={formData.description}
+              name="package_description"
+              value={formData.package_description}
               onChange={handleChange}
               required
               rows="4"
@@ -64,12 +79,12 @@ const AddPackage = () => {
 
           {/* Price */}
           <div>
-            <label htmlFor="price" className="block text-lg font-semibold text-gray-800">Price</label>
+            <label htmlFor="price" className="block text-lg font-semibold text-gray-800">Price:</label>
             <input
               type="number"
               id="price"
-              name="price"
-              value={formData.price}
+              name="package_price"
+              value={formData.package_price}
               onChange={handleChange}
               required
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
@@ -78,12 +93,12 @@ const AddPackage = () => {
 
           {/* Duration */}
           <div>
-            <label htmlFor="duration" className="block text-lg font-semibold text-gray-800">Duration (Days)</label>
+            <label htmlFor="duration" className="block text-lg font-semibold text-gray-800">Duration (Days):</label>
             <input
               type="number"
               id="duration"
-              name="duration"
-              value={formData.duration}
+              name="package_duration"
+              value={formData.package_duration}
               onChange={handleChange}
               required
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
@@ -92,12 +107,12 @@ const AddPackage = () => {
 
           {/* Start Date */}
           <div>
-            <label htmlFor="startDate" className="block text-lg font-semibold text-gray-800">Start Date</label>
+            <label htmlFor="startDate" className="block text-lg font-semibold text-gray-800">Start Date:</label>
             <input
               type="date"
               id="startDate"
-              name="startDate"
-              value={formData.startDate}
+              name="start_date"
+              value={formData.start_date}
               onChange={handleChange}
               required
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
@@ -106,12 +121,12 @@ const AddPackage = () => {
 
           {/* End Date */}
           <div>
-            <label htmlFor="endDate" className="block text-lg font-semibold text-gray-800">End Date</label>
+            <label htmlFor="endDate" className="block text-lg font-semibold text-gray-800">End Date:</label>
             <input
               type="date"
               id="endDate"
-              name="endDate"
-              value={formData.endDate}
+              name="end_date"
+              value={formData.end_date}
               onChange={handleChange}
               required
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
@@ -120,7 +135,7 @@ const AddPackage = () => {
 
           {/* Destination */}
           <div>
-            <label htmlFor="destination" className="block text-lg font-semibold text-gray-800">Destination</label>
+            <label htmlFor="destination" className="block text-lg font-semibold text-gray-800">Destination:</label>
             <input
               type="text"
               id="destination"
@@ -134,12 +149,12 @@ const AddPackage = () => {
 
           {/* Image URL */}
           <div>
-            <label htmlFor="imageUrl" className="block text-lg font-semibold text-gray-800">Image URL</label>
+            <label htmlFor="imageUrl" className="block text-lg font-semibold text-gray-800">Image URL:</label>
             <input
               type="url"
               id="imageUrl"
-              name="imageUrl"
-              value={formData.imageUrl}
+              name="tour_image_url"
+              value={formData.tour_image_url}
               onChange={handleChange}
               required
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"

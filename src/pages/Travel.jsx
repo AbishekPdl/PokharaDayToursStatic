@@ -10,12 +10,10 @@ function Travel() {
                     <section className="hero" id="home">
                         <div className="container">
 
-                            <h2 className="h1 hero-title">Journey to explore world</h2>
+                            <h2 className="h1 hero-title">Discover the Wonders of Nepal</h2>
 
                             <p className="hero-text">
-                                Ac mi duis mollis. Sapiente? Scelerisque quae, penatibus? Suscipit class corporis nostra rem quos
-                                voluptatibus habitant?
-                                Fames, vivamus minim nemo enim, gravida lobortis quasi, eum.
+                            From the soaring peaks of the Himalayas to the tranquil shores of Phewa Lake, Nepal offers a tapestry of breathtaking landscapes and rich cultural heritage.  Discover ancient temples, vibrant festivals, and warm hospitality on your unforgettable journey.
                             </p>
 
                             <div className="btn-group">

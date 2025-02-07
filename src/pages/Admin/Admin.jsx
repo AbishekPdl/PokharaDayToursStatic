@@ -57,7 +57,7 @@ export const Admin = () => {
                 {/* Dashboard */}
                 <Route path="/" element={<DashBoard />} />
                 <Route path="/dashboard" element={<DashBoard />} />
-                <Route path="/package-booking" element={<Packages />} />
+                <Route path="/packages" element={<Packages />} />
 
                 {/* Pages */}
                 <Route path="/add-package" element={<AddPackage />} />

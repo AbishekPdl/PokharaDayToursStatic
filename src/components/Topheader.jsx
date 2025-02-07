@@ -25,7 +25,7 @@ function Topheader() {
             </a>
 
             <a href="/" className="logo">
-              <img src="./images/home/logo.svg" alt="Tourly logo" />
+              <img src="./images/home/logo.svg" alt="Pokahra logo" />
             </a>
 
             <div className="header-btn-group">

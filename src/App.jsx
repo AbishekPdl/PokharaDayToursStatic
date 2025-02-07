@@ -11,13 +11,13 @@ function App() {
   return (
     <div className=''>
 
-      {/* <BrowserRouter>
+      <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home/>}/>
         <Route path="/login" element={<Login/>}/>
       </Routes>
-      </BrowserRouter> */}
-      <SuperPanel/>
+      </BrowserRouter>
+      {/* <SuperPanel/> */}
     </div>
   )
 }

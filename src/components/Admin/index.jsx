@@ -5,3 +5,4 @@ export { default as Navbar } from './Navbar';
 export { default as UserProfile } from './UserProfile';
 export { default as PieChart } from './PieChart';
 export { default as Header } from './Header';
+export { default as Loading} from './Loading';

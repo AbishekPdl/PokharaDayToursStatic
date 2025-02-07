@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, NavLink } from "react-router-dom";
 import { MdDashboard, MdOutlineCancel } from "react-icons/md";
 import { AiOutlinePieChart } from "react-icons/ai";
-import { FaBus, FaHotel, FaBox } from "react-icons/fa";
+import { FaBus, FaHotel, FaBox, FaUser} from "react-icons/fa";
 import { MdAdd, MdEdit } from "react-icons/md";
 import { useStateContext } from "../../contexts/ContextProvider";
 
@@ -27,13 +27,10 @@ const Sidebar = () => {
               onClick={handleCloseSideBar}
               className='items-center gap-3 ml-3 mt-4 flex text-xl font-extrabold tracking-tight dark:text-white text-slate-900'
             >
-            <span className="text-2xl font-extrabold text-blue-700 tracking-wide leading-tight uppercase transition-all duration-300 ease-in-out hover:text-blue-500 font-[Poppins]">
-              Pokhara Day <br/> <span className="text-orange-500">Tours and Travels</span>
-            </span>
-
-
+              <span className="text-2xl font-extrabold text-blue-700 tracking-wide leading-tight uppercase transition-all duration-300 ease-in-out hover:text-blue-500 font-[Poppins]">
+                Pokhara Day <br /> <span className="text-orange-500">Tours and Travels</span>
+              </span>
             </Link>
-            {/* Tooltip for closing the sidebar */}
             <button
               data-tooltip-id="close-menu-tooltip"
               data-tooltip-content="Close Menu"
@@ -60,6 +57,48 @@ const Sidebar = () => {
               <span>Dashboard</span>
             </NavLink>
           </div>
+
+
+          {/* Manage Vendors Section */}
+          <div>
+            <p className='text-gray-400 m-3 mt-4 uppercase'>Manage Vendors</p>
+            <NavLink 
+              to='/my-vendor'
+              onClick={handleCloseSideBar}
+              className={({ isActive }) => isActive ? activeLink : normalLink}
+              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+              data-tooltip-id="my-vendor-tooltip"
+              data-tooltip-content="My Vendor"
+            >
+              <FaUser />
+              <span>My Vendor</span>
+            </NavLink>
+
+            <NavLink
+              to='/create-vendor'
+              onClick={handleCloseSideBar}
+              className={({ isActive }) => isActive ? activeLink : normalLink}
+              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+              data-tooltip-id="create-vendor-tooltip"
+              data-tooltip-content="Create Vendor"
+            >
+              <MdAdd />
+              <span>Create Vendor</span>
+            </NavLink>
+            <NavLink
+              to='/edit-vendor'
+              onClick={handleCloseSideBar}
+              className={({ isActive }) => isActive ? activeLink : normalLink}
+              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+              data-tooltip-id="edit-vendor-tooltip"
+              data-tooltip-content="Edit Vendor"
+            >
+              <MdEdit />
+              <span>Edit Vendor</span>
+            </NavLink>
+          </div>
+
+
 
           {/* Bookings Section */}
           <div>
@@ -98,6 +137,46 @@ const Sidebar = () => {
               <span>Package Booking</span>
             </NavLink>
           </div>
+
+
+          {/* My Packages Section */}
+          <div>
+            <p className='text-gray-400 m-3 mt-4 uppercase'>My Packages</p>
+            <NavLink
+              to='/packages'
+              onClick={handleCloseSideBar}
+              className={({ isActive }) => isActive ? activeLink : normalLink}
+              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+              data-tooltip-id="custom-packages-tooltip"
+              data-tooltip-content="Custom Packages"
+            >
+              <FaBox />
+              <span>Packages</span>
+            </NavLink>
+            <NavLink
+              to='/hotel-packages'
+              onClick={handleCloseSideBar}
+              className={({ isActive }) => isActive ? activeLink : normalLink}
+              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+              data-tooltip-id="hotel-packages-tooltip"
+              data-tooltip-content="Hotel Packages"
+            >
+              <FaHotel />
+              <span>Hotel</span>
+            </NavLink>
+            <NavLink
+              to='/bus-packages'
+              onClick={handleCloseSideBar}
+              className={({ isActive }) => isActive ? activeLink : normalLink}
+              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+              data-tooltip-id="bus-packages-tooltip"
+              data-tooltip-content="Bus Packages"
+            >
+              <FaBus />
+              <span>Bus</span>
+            </NavLink>
+          </div>
+
 
           {/* Pages Section */}
           <div>
@@ -185,8 +264,6 @@ const Sidebar = () => {
               <span>Pie Chart</span>
             </NavLink>
           </div>
-
-       
         </>
       )}
     </div>

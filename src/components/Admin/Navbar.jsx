@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { AiOutlineMenu } from "react-icons/ai";
 import { MdKeyboardArrowDown } from "react-icons/md";
 import { Tooltip as ReactTooltip } from 'react-tooltip';
-import 'react-tooltip/dist/react-tooltip.css'; // Make sure this is imported!
+import 'react-tooltip/dist/react-tooltip.css'; 
 import { useStateContext } from "../../contexts/ContextProvider";
+import Profile from "/images/Admin/profile.png";
 
 const NavButton = ({ title, customFunc, icon, color }) => (
   <button
@@ -51,7 +52,7 @@ const Navbar = () => {
         onMouseEnter={() => setProfileTooltip("View Profile")}
         onMouseLeave={() => setProfileTooltip("Profile")}
       >
-        <img className='rounded-full w-8 h-8' src="" alt='profile' /> {/* Add src attribute when you have a profile image URL */}
+        <img className='rounded-full w-20 ' src={Profile} alt='profile' /> {/* Add src attribute when you have a profile image URL */}
         <p>
           <span className='text-gray-400 font-bold ml-2 text-14'>Admin</span>
         </p>
