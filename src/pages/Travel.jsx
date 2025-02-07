@@ -1,4 +1,8 @@
-import React from 'react'
+import React from 'react';
+import { motion } from 'framer-motion'; // Correct import
+import { fadeIn } from '../varient';
+import PopularCarousel from '../components/PopularCarousel';
+
 function Travel() {
     return (
         <>
@@ -6,274 +10,184 @@ function Travel() {
                 <article>
 
                     {/* #HERO */}
-
                     <section className="hero" id="home">
                         <div className="container">
+                            <motion.h2
+                                className="h1 hero-title"
+                                variants={fadeIn("up", 0.2)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
+                                Discover the Wonders of Nepal
+                            </motion.h2>
 
-                            <h2 className="h1 hero-title">Discover the Wonders of Nepal</h2>
+                            <motion.p
+                                className="hero-text"
+                                variants={fadeIn("up", 0.4)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
+                                From the soaring peaks of the Himalayas to the tranquil shores of Phewa Lake, Nepal offers a tapestry of breathtaking landscapes and rich cultural heritage. Discover ancient temples, vibrant festivals, and warm hospitality on your unforgettable journey.
+                            </motion.p>
 
-                            <p className="hero-text">
-                            From the soaring peaks of the Himalayas to the tranquil shores of Phewa Lake, Nepal offers a tapestry of breathtaking landscapes and rich cultural heritage.  Discover ancient temples, vibrant festivals, and warm hospitality on your unforgettable journey.
-                            </p>
-
-                            <div className="btn-group">
-                                <button className="btn btn-primary">Learn more</button>
-
-                                <button className="btn btn-secondary">Book now</button>
+                            <div className="btn-group mb-3">
+                                <motion.button
+                                    className="btn btn-primary "
+                                    variants={fadeIn("up", 0.6)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
+                                    Learn more
+                                </motion.button>
+                                <motion.button
+                                    className="btn btn-secondary"
+                                    variants={fadeIn("up", 0.8)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
+                                    Book now
+                                </motion.button>
                             </div>
-
                         </div>
                     </section>
 
-
-
-
-
-                     
-        {/* - #TOUR SEARCH */}
-    
-
-                    <section className="tour-search">
-                        <div className="container">
-
-                            <form action="" className="tour-search-form">
-
+                    {/* - #TOUR SEARCH */}
+                    <section className="tour-search ">
+                        <div className="container ">
+                            <motion.form
+                                action=""
+                                className="tour-search-form"
+                                variants={fadeIn("up", 0.2)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
                                 <div className="input-wrapper">
-                                    <label for="destination" className="input-label">Search Destination*</label>
-
-                                    <input type="text" name="destination" id="destination" required placeholder="Enter Destination"
-                                        className="input-field" />
+                                    <label htmlFor="destination" className="input-label">Search Destination*</label>
+                                    <input type="text" name="destination" id="destination" required placeholder="Enter Destination" className="input-field" />
                                 </div>
 
                                 <div className="input-wrapper">
-                                    <label for="people" className="input-label">Pax Number*</label>
-
+                                    <label htmlFor="people" className="input-label">Pax Number*</label>
                                     <input type="number" name="people" id="people" required placeholder="No.of People" className="input-field" />
                                 </div>
 
                                 <div className="input-wrapper">
-                                    <label for="checkin" className="input-label">Checkin Date**</label>
-
+                                    <label htmlFor="checkin" className="input-label">Checkin Date**</label>
                                     <input type="date" name="checkin" id="checkin" required className="input-field" />
                                 </div>
 
                                 <div className="input-wrapper">
-                                    <label for="checkout" className="input-label">Checkout Date*</label>
-
+                                    <label htmlFor="checkout" className="input-label">Checkout Date*</label>
                                     <input type="date" name="checkout" id="checkout" required className="input-field" />
                                 </div>
 
                                 <button type="submit" className="btn btn-secondary">Inquire now</button>
-
-                            </form>
-
+                            </motion.form>
                         </div>
                     </section>
-
-
-
-
-
 
                     {/* - #POPULAR*/}
-
                     <section className="popular" id="destination">
-                        <div className="container">
-
+                        <motion.div
+                            variants={fadeIn("up", 0.2)}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.5 }}
+                            className="container"
+                        >
                             <p className="section-subtitle">Uncover place</p>
+                            <motion.h2
+                                className="h2 section-title"
+                                variants={fadeIn("up", 0.4)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
+                                Popular destination
+                            </motion.h2>
 
-                            <h2 className="h2 section-title">Popular destination</h2>
+                            <motion.p
+                                className="section-text"
+                                variants={fadeIn("up", 0.6)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
+                                Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium. Sit ornare mollitia tenetur, aptent.
+                            </motion.p>
 
-                            <p className="section-text">
-                                Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium.
-                                Sit ornare
-                                mollitia tenetur, aptent.
-                            </p>
+                            <PopularCarousel />
 
-                            <ul className="popular-list">
-
-                                <li>
-                                    <div className="popular-card">
-
-                                        <figure className="card-img">
-                                            <img src="/images/home/popular-1.jpg" alt="" loading="lazy" />
-                                        </figure>
-
-                                        <div className="card-content">
-
-                                            <div className="card-rating">
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                            </div>
-
-                                            <p className="card-subtitle">
-                                                <a href="/">Italy</a>
-                                            </p>
-
-                                            <h3 className="h3 card-title">
-                                                <a href="/">San miguel</a>
-                                            </h3>
-
-                                            <p className="card-text">
-                                                Fusce hic augue velit wisi ips quibusdam pariatur, iusto.
-                                            </p>
-
-                                        </div>
-
-                                    </div>
-                                </li>
-
-                                <li>
-                                    <div className="popular-card">
-
-                                        <figure className="card-img">
-                                            <img src="/images/home/popular-2.jpg" alt="" loading="lazy" />
-                                        </figure>
-
-                                        <div className="card-content">
-
-                                            <div className="card-rating">
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                            </div>
-
-                                            <p className="card-subtitle">
-                                                <a href="/">Dubai</a>
-                                            </p>
-
-                                            <h3 className="h3 card-title">
-                                                <a href="/">Burj khalifa</a>
-                                            </h3>
-
-                                            <p className="card-text">
-                                                Fusce hic augue velit wisi ips quibusdam pariatur, iusto.
-                                            </p>
-
-                                        </div>
-
-                                    </div>
-                                </li>
-
-                                <li>
-                                    <div className="popular-card">
-
-                                        <figure className="card-img">
-                                            <img src="/images/home/popular-3.jpg" alt="" loading="lazy" />
-                                        </figure>
-
-                                        <div className="card-content">
-
-                                            <div className="card-rating">
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                                <ion-icon name="star"></ion-icon>
-                                            </div>
-
-                                            <p className="card-subtitle">
-                                                <a href="/">Japan</a>
-                                            </p>
-
-                                            <h3 className="h3 card-title">
-                                                <a href="/">Kyoto temple</a>
-                                            </h3>
-
-                                            <p className="card-text">
-                                                Fusce hic augue velit wisi ips quibusdam pariatur, iusto.
-                                            </p>
-
-                                        </div>
-
-                                    </div>
-                                </li>
-
-                            </ul>
-
-                            <button className="btn btn-primary">More destintion</button>
-
-                        </div>
+                            <motion.button
+                                className="btn btn-primary -mb-4"
+                                variants={fadeIn("up", 0.8)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
+                                More destinations
+                            </motion.button>
+                        </motion.div>
                     </section>
 
-
-
-
-
-                    {/*  #PACKAGE */}
-
+                    {/* - #PACKAGE */}
                     <section className="package" id="package">
-                        <div className="container">
+                        <div className="container py-2 -mt-14">
+                            <motion.div
+                                variants={fadeIn("up", 0.2)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                                
+                            >
+                                <p className="section-subtitle">Popular Packages</p>
+                                <motion.h2
+                                    className="h2 section-title"
+                                    variants={fadeIn("up", 0.4)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
+                                    Checkout Our Packages
+                                </motion.h2>
 
-                            <p className="section-subtitle">Popular Packeges</p>
-
-                            <h2 className="h2 section-title">Checkout Our Packeges</h2>
-
-                            <p className="section-text">
-                                Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium.
-                                Sit ornare
-                                mollitia tenetur, aptent.
-                            </p>
+                                <motion.p
+                                    className="section-text"
+                                    variants={fadeIn("up", 0.6)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
+                                    Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium. Sit ornare mollitia tenetur, aptent.
+                                </motion.p>
+                            </motion.div>
 
                             <ul className="package-list">
-
-                                <li>
+                                {/* Package 1 */}
+                                <motion.li
+                                    variants={fadeIn("right", 0.2)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
                                     <div className="package-card">
-
                                         <figure className="card-banner">
                                             <img src="/images/home/packege-1.jpg" alt="" loading="lazy" />
                                         </figure>
-
                                         <div className="card-content">
-
                                             <h3 className="h3 card-title">Experience The Great Holiday On Beach</h3>
-
                                             <p className="card-text">
-                                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque,
-                                                cras, aspernatur.
+                                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque, cras, aspernatur.
                                             </p>
-
-                                            <ul className="card-meta-list">
-
-                                                <li className="card-meta-item">
-                                                    <div className="meta-box">
-                                                        <ion-icon name="time"></ion-icon>
-
-                                                        <p className="text">7D/6N</p>
-                                                    </div>
-                                                </li>
-
-                                                <li className="card-meta-item">
-                                                    <div className="meta-box">
-                                                        <ion-icon name="people"></ion-icon>
-
-                                                        <p className="text">pax: 10</p>
-                                                    </div>
-                                                </li>
-
-                                                <li className="card-meta-item">
-                                                    <div className="meta-box">
-                                                        <ion-icon name="location"></ion-icon>
-
-                                                        <p className="text">Malaysia</p>
-                                                    </div>
-                                                </li>
-
-                                            </ul>
-
                                         </div>
-
                                         <div className="card-price">
-
                                             <div className="wrapper">
-
                                                 <p className="reviews">(25 reviews)</p>
-
                                                 <div className="card-rating">
                                                     <ion-icon name="star"></ion-icon>
                                                     <ion-icon name="star"></ion-icon>
@@ -281,73 +195,36 @@ function Travel() {
                                                     <ion-icon name="star"></ion-icon>
                                                     <ion-icon name="star"></ion-icon>
                                                 </div>
-
                                             </div>
-
                                             <p className="price">
-                                                $750
+                                                $550
                                                 <span>/ per person</span>
                                             </p>
-
                                             <button className="btn btn-secondary">Book Now</button>
-
                                         </div>
-
                                     </div>
-                                </li>
+                                </motion.li>
 
-                                <li>
+                                {/* Package 2 */}
+                                <motion.li
+                                    variants={fadeIn("left", 0.2)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
                                     <div className="package-card">
-
                                         <figure className="card-banner">
                                             <img src="/images/home/packege-2.jpg" alt="" loading="lazy" />
                                         </figure>
-
                                         <div className="card-content">
-
                                             <h3 className="h3 card-title">Summer Holiday To The Oxolotan River</h3>
-
                                             <p className="card-text">
-                                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque,
-                                                cras, aspernatur.
+                                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque, cras, aspernatur.
                                             </p>
-
-                                            <ul className="card-meta-list">
-
-                                                <li className="card-meta-item">
-                                                    <div className="meta-box">
-                                                        <ion-icon name="time"></ion-icon>
-
-                                                        <p className="text">7D/6N</p>
-                                                    </div>
-                                                </li>
-
-                                                <li className="card-meta-item">
-                                                    <div className="meta-box">
-                                                        <ion-icon name="people"></ion-icon>
-
-                                                        <p className="text">pax: 10</p>
-                                                    </div>
-                                                </li>
-
-                                                <li className="card-meta-item">
-                                                    <div className="meta-box">
-                                                        <ion-icon name="location"></ion-icon>
-
-                                                        <p className="text">Malaysia</p>
-                                                    </div>
-                                                </li>
-
-                                            </ul>
-
                                         </div>
-
                                         <div className="card-price">
-
                                             <div className="wrapper">
-
                                                 <p className="reviews">(20 reviews)</p>
-
                                                 <div className="card-rating">
                                                     <ion-icon name="star"></ion-icon>
                                                     <ion-icon name="star"></ion-icon>
@@ -355,73 +232,36 @@ function Travel() {
                                                     <ion-icon name="star"></ion-icon>
                                                     <ion-icon name="star"></ion-icon>
                                                 </div>
-
                                             </div>
-
                                             <p className="price">
                                                 $520
                                                 <span>/ per person</span>
                                             </p>
-
                                             <button className="btn btn-secondary">Book Now</button>
-
                                         </div>
-
                                     </div>
-                                </li>
+                                </motion.li>
 
-                                <li>
+                                {/* Package 3 */}
+                                <motion.li
+                                    variants={fadeIn("right", 0.2)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
                                     <div className="package-card">
-
                                         <figure className="card-banner">
                                             <img src="/images/home/packege-3.jpg" alt="" loading="lazy" />
                                         </figure>
-
                                         <div className="card-content">
-
                                             <h3 className="h3 card-title">Santorini Island's Weekend Vacation</h3>
-
                                             <p className="card-text">
-                                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque,
-                                                cras, aspernatur.
+                                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque, cras, aspernatur.
                                             </p>
-
-                                            <ul className="card-meta-list">
-
-                                                <li className="card-meta-item">
-                                                    <div className="meta-box">
-                                                        <ion-icon name="time"></ion-icon>
-
-                                                        <p className="text">7D/6N</p>
-                                                    </div>
-                                                </li>
-
-                                                <li className="card-meta-item">
-                                                    <div className="meta-box">
-                                                        <ion-icon name="people"></ion-icon>
-
-                                                        <p className="text">pax: 10</p>
-                                                    </div>
-                                                </li>
-
-                                                <li className="card-meta-item">
-                                                    <div className="meta-box">
-                                                        <ion-icon name="location"></ion-icon>
-
-                                                        <p className="text">Malaysia</p>
-                                                    </div>
-                                                </li>
-
-                                            </ul>
-
                                         </div>
-
                                         <div className="card-price">
-
                                             <div className="wrapper">
-
                                                 <p className="reviews">(40 reviews)</p>
-
                                                 <div className="card-rating">
                                                     <ion-icon name="star"></ion-icon>
                                                     <ion-icon name="star"></ion-icon>
@@ -429,131 +269,157 @@ function Travel() {
                                                     <ion-icon name="star"></ion-icon>
                                                     <ion-icon name="star"></ion-icon>
                                                 </div>
-
                                             </div>
-
                                             <p className="price">
                                                 $660
                                                 <span>/ per person</span>
                                             </p>
-
                                             <button className="btn btn-secondary">Book Now</button>
-
                                         </div>
-
                                     </div>
-                                </li>
+                                </motion.li>
 
                             </ul>
 
-                            <button className="btn btn-primary">View All Packages</button>
-
+                            <motion.button
+                                className="btn btn-primary"
+                                variants={fadeIn("up", 0.8)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
+                                View All Packages
+                            </motion.button>
                         </div>
                     </section>
 
-
-
-
-
-                    {/* #GALLERY*/}
-
-                    <section className="gallery" id="gallery">
-                        <div className="container">
-
+                    {/* #GALLERY */}
+                    <section className="gallery border" id="gallery">
+                        <div className="container border -mt-7">
                             <p className="section-subtitle">Photo Gallery</p>
+                            <motion.h2
+                                className="h2 section-title"
+                                variants={fadeIn("up", 0.2)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
+                                Photo's From Travellers
+                            </motion.h2>
 
-                            <h2 className="h2 section-title">Photo's From Travellers</h2>
-
-                            <p className="section-text">
-                                Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium.
-                                Sit ornare
-                                mollitia tenetur, aptent.
-                            </p>
+                            <motion.p
+                                className="section-text"
+                                variants={fadeIn("up", 0.4)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
+                                Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium. Sit ornare mollitia tenetur, aptent.
+                            </motion.p>
 
                             <ul className="gallery-list">
-
-                                <li className="gallery-item">
+                                <motion.li
+                                    className="gallery-item"
+                                    variants={fadeIn("up", 0.6)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
                                     <figure className="gallery-image">
                                         <img src="/images/home/gallery-1.jpg" alt="" />
                                     </figure>
-                                </li>
-
-                                <li className="gallery-item">
+                                </motion.li>
+                                <motion.li
+                                    className="gallery-item"
+                                    variants={fadeIn("up", 0.6)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
                                     <figure className="gallery-image">
                                         <img src="/images/home/gallery-2.jpg" alt="" />
                                     </figure>
-                                </li>
-
-                                <li className="gallery-item">
+                                </motion.li>
+                                <motion.li
+                                    className="gallery-item"
+                                    variants={fadeIn("up", 0.6)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
                                     <figure className="gallery-image">
                                         <img src="/images/home/gallery-3.jpg" alt="" />
                                     </figure>
-                                </li>
-
-                                <li className="gallery-item">
+                                </motion.li>
+                                <motion.li
+                                    className="gallery-item"
+                                    variants={fadeIn("up", 0.6)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}
+                                >
                                     <figure className="gallery-image">
                                         <img src="/images/home/gallery-4.jpg" alt="" />
                                     </figure>
-                                </li>
+                                </motion.li>
 
-                                <li className="gallery-item">
+                                <motion.li 
+                                    variants={fadeIn("up", 0.6)}
+                                    initial="hidden"
+                                    whileInView="show"
+                                    viewport={{ once: true, amount: 0.5 }}                                
+                                    className="gallery-item">
                                     <figure className="gallery-image">
                                         <img src="/images/home/gallery-5.jpg" alt="" />
                                     </figure>
-                                </li>
+                                </motion.li>
+
 
                             </ul>
-
                         </div>
                     </section>
-
-                    <section className="about" id="About">
-                        <div className="about-content">
-                            <h2>About US</h2>
-                            <p>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse a sapien justo. Nulla facilisis tristique imperdiet. Nullam a placerat odio. Sed in ex augue. Aliquam porta consectetur lorem sit amet ultrices. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-                            </p>
-
-                            <div className="section-button hotel-button">Read More <img src="/Imgs/icons/bleft.png" alt="" /></div>
-                        </div>
-
-                        <div className="about-img">
-                            <img src="/Imgs/about img.png" alt="" width="556" height="488" />
-                        </div>
-                    </section>
-
-
-
-
-
-                    {/* #CTA */}
-
                     <section className="cta" id="contact">
-                        <div className="container">
+                        <motion.div 
+                            className="container"
+                            variants={fadeIn("up", 0.2)}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.7 }}
+                        >
+                            <motion.div 
+                            className="cta-content"
+                            variants={fadeIn("up", 0.4)}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.7 }}
+                        >
+                            <p className="section-subtitle">Call To Action</p>
 
-                            <div className="cta-content">
-                                <p className="section-subtitle">Call To Action</p>
-
-                                <h2 className="h2 section-title">Ready For Unforgatable Travel. Remember Us!</h2>
+                                <h2 className="h2 section-title">
+                                    Ready For Unforgettable Travel. Remember Us!
+                                </h2>
 
                                 <p className="section-text">
                                     Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque
-                                    laudantium. Sit ornare
-                                    mollitia tenetur, aptent.
+                                    laudantium. Sit ornare mollitia tenetur, aptent.
                                 </p>
-                            </div>
+                            </motion.div>
 
-                            <button className="btn btn-secondary">Contact Us !</button>
-
-                        </div>
+                            <motion.button 
+                                className="btn btn-secondary"
+                                variants={fadeIn("up", 0.6)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.7 }}
+                            >
+                                Contact Us !
+                            </motion.button>
+                        </motion.div>
                     </section>
-
                 </article>
             </main>
-
         </>
-
-    )
+    );
 }
 
-export default Travel
+export default Travel;

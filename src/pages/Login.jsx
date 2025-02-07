@@ -164,12 +164,12 @@ function Login() {
           <div className="toggle-panel toggle-left">
             <h1>Welcome Back!</h1>
             <p>Enter your personal details to use all of site features</p>
-            <button className="hidden" onClick={handleSignInClick}>Sign In</button>
+            <button className="" onClick={handleSignInClick}>Sign In</button>
           </div>
           <div className="toggle-panel toggle-right">
             <h1>Hello, Friend!</h1>
             <p>Register with your personal details to use all of site features</p>
-            <button className="hidden" onClick={handleSignUpClick}>Sign Up</button>
+            <button className="" onClick={handleSignUpClick}>Sign Up</button>
           </div>
         </div>
       </div>
