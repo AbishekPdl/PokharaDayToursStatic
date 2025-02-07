@@ -11,11 +11,18 @@
   },
   "dependencies": {
     "axios": "^1.7.9",
+    "chart.js": "^4.4.7",
+    "framer-motion": "^12.3.1",
     "lucide-react": "^0.474.0",
     "pokharadaytours": "file:",
     "react": "^18.3.1",
+    "react-chartjs-2": "^5.3.0",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^7.1.5"
+    "react-icons": "^5.4.0",
+    "react-router-dom": "^7.1.5",
+    "react-table": "^7.8.0",
+    "react-tooltip": "^5.28.0",
+    "recharts": "^2.15.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
