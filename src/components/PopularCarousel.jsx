@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {motion} from 'motion/react';
 import {fadeIn} from '../varient';
-import { ChevronLeft, ChevronRight } from 'lucide-react'; // Icons for arrows
+import { ChevronLeft, ChevronRight } from 'lucide-react'; 
 import popular1 from '/images/home/popular-1.jpg';
 import popular2 from '/images/home/popular-2.jpg';
 import popular3 from '/images/home/popular-3.jpg';
@@ -61,10 +61,11 @@ export default function PopularCarousel() {
             {/* Left Arrow */}
             <button 
                 onClick={prevSlide} 
-                className="absolute left-3 z-10 p-2 bg-white shadow-md rounded-full text-2xl hover:bg-gray-100 cursor-pointer"
+                className="mb-1 z-10 p-2 bg-white shadow-md rounded-full text-2xl hover:bg-gray-100 cursor-pointer"
             >
                 <ChevronLeft size={24} />
             </button>
+        
 
             <div className="relative flex items-center">
                 <motion.div 
@@ -112,7 +113,7 @@ export default function PopularCarousel() {
             {/* Right Arrow */}
             <button 
                 onClick={nextSlide} 
-                className="absolute right-3 z-10 p-2 bg-white shadow-md rounded-full text-2xl hover:bg-gray-100 cursor-pointer"
+                className="absolute mt-1 right-3 z-10 p-2 bg-white shadow-md rounded-full text-2xl hover:bg-gray-100 cursor-pointer"
             >
                 <ChevronRight size={24} />
             </button>

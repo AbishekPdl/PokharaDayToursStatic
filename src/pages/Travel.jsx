@@ -100,7 +100,7 @@ function Travel() {
                             viewport={{ once: true, amount: 0.5 }}
                             className="container"
                         >
-                            <p className="section-subtitle">Uncover place</p>
+                            <p className="section-subtitle font-bold">Explore New Horizons</p>
                             <motion.h2
                                 className="h2 section-title"
                                 variants={fadeIn("up", 0.4)}
@@ -108,7 +108,7 @@ function Travel() {
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.5 }}
                             >
-                                Popular destination
+                                Top destination
                             </motion.h2>
 
                             <motion.p
@@ -118,7 +118,7 @@ function Travel() {
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.5 }}
                             >
-                                Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium. Sit ornare mollitia tenetur, aptent.
+                                  Embark on a journey through the world's most breathtaking locations. From serene lakes to towering mountains, discover places that inspire awe and adventure.
                             </motion.p>
 
                             <PopularCarousel />
@@ -136,7 +136,7 @@ function Travel() {
                     </section>
 
                     {/* - #PACKAGE */}
-                    <section className="package" id="package">
+                    <section className="package  mb-1 " id="package">
                         <div className="container py-2 -mt-14">
                             <motion.div
                                 variants={fadeIn("up", 0.2)}
@@ -145,7 +145,7 @@ function Travel() {
                                 viewport={{ once: true, amount: 0.5 }}
                                 
                             >
-                                <p className="section-subtitle">Popular Packages</p>
+                                <p className="section-subtitle font-bold">Popular Packages</p>
                                 <motion.h2
                                     className="h2 section-title"
                                     variants={fadeIn("up", 0.4)}
@@ -163,7 +163,7 @@ function Travel() {
                                     whileInView="show"
                                     viewport={{ once: true, amount: 0.5 }}
                                 >
-                                    Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium. Sit ornare mollitia tenetur, aptent.
+                                    Discover our carefully curated travel packages designed to make your trip to Pokhara unforgettable. Whether you're seeking adventure, relaxation, or cultural experiences, we have the perfect itinerary for you.
                                 </motion.p>
                             </motion.div>
 
@@ -182,7 +182,8 @@ function Travel() {
                                         <div className="card-content">
                                             <h3 className="h3 card-title">Experience The Great Holiday On Beach</h3>
                                             <p className="card-text">
-                                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque, cras, aspernatur.
+                                            Picture yourself basking in the sun, with the sound of waves in the background. Discover the perfect beach getaway, offering relaxation, adventure, and unforgettable moments by the sea.
+
                                             </p>
                                         </div>
                                         <div className="card-price">
@@ -282,7 +283,7 @@ function Travel() {
                             </ul>
 
                             <motion.button
-                                className="btn btn-primary"
+                                className="btn btn-primary -mb-5 "
                                 variants={fadeIn("up", 0.8)}
                                 initial="hidden"
                                 whileInView="show"
@@ -294,9 +295,9 @@ function Travel() {
                     </section>
 
                     {/* #GALLERY */}
-                    <section className="gallery border" id="gallery">
-                        <div className="container border -mt-7">
-                            <p className="section-subtitle">Photo Gallery</p>
+                    <section className="gallery " id="gallery">
+                        <div className="container -mt-7">
+                            <p className="section-subtitle font-bold">Photo Gallery</p>
                             <motion.h2
                                 className="h2 section-title"
                                 variants={fadeIn("up", 0.2)}
@@ -304,7 +305,7 @@ function Travel() {
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.5 }}
                             >
-                                Photo's From Travellers
+                               Traveler's Moments in Photos
                             </motion.h2>
 
                             <motion.p
@@ -314,7 +315,7 @@ function Travel() {
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.5 }}
                             >
-                                Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium. Sit ornare mollitia tenetur, aptent.
+                                Immerse yourself in the unforgettable experiences shared by our travelers. From stunning landscapes to candid moments, these photos capture the essence of adventure and discovery.
                             </motion.p>
 
                             <ul className="gallery-list">
@@ -378,44 +379,57 @@ function Travel() {
                             </ul>
                         </div>
                     </section>
-                    <section className="cta" id="contact">
+
+                    <section className="cta relative" id="contact">
                         <motion.div 
-                            className="container"
+                            className="container px-4 relative z-10"
                             variants={fadeIn("up", 0.2)}
                             initial="hidden"
                             whileInView="show"
                             viewport={{ once: true, amount: 0.7 }}
                         >
                             <motion.div 
-                            className="cta-content"
-                            variants={fadeIn("up", 0.4)}
-                            initial="hidden"
-                            whileInView="show"
-                            viewport={{ once: true, amount: 0.7 }}
-                        >
-                            <p className="section-subtitle">Call To Action</p>
+                                className="cta-content text-center"
+                                variants={fadeIn("up", 0.4)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.7 }}
+                            >
+                                <p className="section-subtitle mx-auto">Get Ready for Your Next Adventure</p>
 
                                 <h2 className="h2 section-title">
-                                    Ready For Unforgettable Travel. Remember Us!
+                                    Ready for an Unforgettable Journey? Let Us Make It Happen!
                                 </h2>
 
                                 <p className="section-text">
-                                    Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque
-                                    laudantium. Sit ornare mollitia tenetur, aptent.
+                                    From stunning destinations to seamless travel experiences, we’re here to bring your dream vacation to life. Let’s make memories that will last a lifetime!
                                 </p>
                             </motion.div>
 
-                            <motion.button 
-                                className="btn btn-secondary"
+                            <motion.div 
+                                className="mx-auto w-[80%] md:w-[200px] lg:w-[300px] mt-4"
                                 variants={fadeIn("up", 0.6)}
                                 initial="hidden"
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.7 }}
                             >
-                                Contact Us !
-                            </motion.button>
+                                <img src="/images/home/calogo.png" alt="Logo" className="w-[100%]" />
+                            </motion.div>
+
+
                         </motion.div>
+
+                        <motion.button 
+                            className="btn btn-secondary mx-auto md:inline-block mt-6"
+                            variants={fadeIn("up", 0.6)}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.7 }}
+                        >
+                            Contact Us !
+                        </motion.button>            
                     </section>
+
                 </article>
             </main>
         </>

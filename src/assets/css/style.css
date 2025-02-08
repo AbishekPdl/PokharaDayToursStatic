@@ -33,11 +33,11 @@
   --fs-1: calc(20px + 3.5vw);
   --fs-2: calc(18px + 1.6vw);
   --fs-3: calc(16px + 0.45vw);
-  --fs-4: 15px;
-  --fs-5: 14px;
-  --fs-6: 13px;
-  --fs-7: 12px;
-  --fs-8: 11px;
+  --fs-4: 1.2rem;
+  --fs-5: 1.2rem;
+  --fs-6: 1rem;
+  --fs-7: 0.8rem;
+  --fs-8: 0.7rem;
 
   --fw-500: 500;
   --fw-600: 600;
@@ -191,6 +191,7 @@ body { background: var(--white); }
   line-height: 1.6;
   margin-bottom: 30px;
 }
+
 
 .card-text {
   color: var(--black-coral);
