@@ -1,13 +1,18 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { Link, NavLink } from "react-router-dom";
 import { MdDashboard, MdOutlineCancel } from "react-icons/md";
 import { AiOutlinePieChart } from "react-icons/ai";
 import { FaBus, FaHotel, FaBox, FaUser} from "react-icons/fa";
 import { MdAdd, MdEdit } from "react-icons/md";
 import { useStateContext } from "../../contexts/ContextProvider";
-
+import { FaChevronDown } from 'react-icons/fa';
 const Sidebar = () => {
   const { activeMenu, setActiveMenu, screenSize, currentColor } = useStateContext();
+  const [showVendor, setShowVendor]= useState(false); 
+  const [showBookings, setBookings] = useState(false);
+  const [showPackage, setPackage] = useState(false);
+  const [showPages, setPages] = useState(false);
+  
 
   const handleCloseSideBar = () => {
     if (activeMenu && screenSize <= 900) setActiveMenu(false);
@@ -15,6 +20,8 @@ const Sidebar = () => {
 
   const activeLink = 'flex items-center gap-5 pl-4 pt-3 pb-2.5 rounded-lg text-white text-md m-2';
   const normalLink = 'hover:ease-in hover:scale-x-110 duration-150 flex items-center gap-5 pl-4 pt-3 pb-2.5 rounded-lg text-md text-gray-700 dark:text-gray-200 dark:hover:text-black hover:bg-light-gray m-2';
+
+// console.log(showVendor);
 
   return (
     <div className='ml-3 h-screen md:overflow-hidden overflow-auto md:hover:overflow-auto pb-10'>
@@ -61,7 +68,11 @@ const Sidebar = () => {
 
           {/* Manage Vendors Section */}
           <div>
+            <div className='flex justify-between w-full items-center pr-2' onClick={()=>setShowVendor(prev=>!prev)}>
             <p className='text-gray-400 m-3 mt-4 uppercase'>Manage Vendors</p>
+            <FaChevronDown className={`${showVendor ?'text-orange-700 ':'rotate-180 text-gray-400'} transition-all duration-500 text-xl `}/>
+            </div>
+            <div className={`w-full ${showVendor ? 'max-h-[300px]' : 'max-h-0'} overflow-hidden transition-all duration-500`}>
             <NavLink 
               to='/my-vendor'
               onClick={handleCloseSideBar}
@@ -85,6 +96,7 @@ const Sidebar = () => {
               <MdAdd />
               <span>Create Vendor</span>
             </NavLink>
+            
             <NavLink
               to='/edit-vendor'
               onClick={handleCloseSideBar}
@@ -96,13 +108,20 @@ const Sidebar = () => {
               <MdEdit />
               <span>Edit Vendor</span>
             </NavLink>
+            </div>
           </div>
+          
 
 
 
           {/* Bookings Section */}
           <div>
+          <div className='flex justify-between w-full items-center pr-2' onClick={()=>setBookings(prev=>!prev)}>
             <p className='text-gray-400 m-3 mt-4 uppercase'>Bookings</p>
+            <FaChevronDown className={`${showBookings ?'text-orange-700 ':'rotate-180 text-gray-400'} transition-all duration-500 text-xl `}/>
+            </div>
+
+            <div className={`w-full ${showBookings ? 'max-h-[300px]' : 'max-h-0'} overflow-hidden transition-all duration-500`}>
             <NavLink
               to='/bus-booking'
               onClick={handleCloseSideBar}
@@ -136,12 +155,20 @@ const Sidebar = () => {
               <FaBox />
               <span>Package Booking</span>
             </NavLink>
+
+            </div>
           </div>
 
 
           {/* My Packages Section */}
           <div>
-            <p className='text-gray-400 m-3 mt-4 uppercase'>My Packages</p>
+          <div className='flex justify-between w-full items-center pr-2' onClick={()=>setPackage(prev=>!prev)}>
+            <p className='text-gray-400 m-3 mt-4 uppercase'>Packages</p>
+            <FaChevronDown className={`${showPackage ?'text-orange-700 ':'rotate-180 text-gray-400'} transition-all duration-500 text-xl `}/>
+            </div>
+
+            <div className={`w-full ${showPackage ? 'max-h-[300px]' : 'max-h-0'} overflow-hidden transition-all duration-500`}>
+
             <NavLink
               to='/packages'
               onClick={handleCloseSideBar}
@@ -175,12 +202,21 @@ const Sidebar = () => {
               <FaBus />
               <span>Bus</span>
             </NavLink>
+
+
+            </div>
+
           </div>
 
 
           {/* Pages Section */}
           <div>
+          <div className='flex justify-between w-full items-center pr-2' onClick={()=>setPages(prev=>!prev)}>
             <p className='text-gray-400 m-3 mt-4 uppercase'>Pages</p>
+            <FaChevronDown className={`${showPages ?'text-orange-700 ':'rotate-180 text-gray-400'} transition-all duration-500 text-xl`}/>
+            </div>
+
+            <div className={`w-full ${showPages ? 'max-h-[500px]' : 'max-h-0'} overflow-hidden transition-all duration-500`}>
             <NavLink 
               to='/add-package' 
               onClick={handleCloseSideBar} 
@@ -247,6 +283,9 @@ const Sidebar = () => {
               <MdEdit />
               <span>Edit Hotel</span>
             </NavLink>
+
+            </div>
+
           </div>
 
           {/* Charts Section */}

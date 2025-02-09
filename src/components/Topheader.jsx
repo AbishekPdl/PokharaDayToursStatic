@@ -19,7 +19,7 @@ function Topheader() {
               <div className="wrapper">
                 <p className="helpline-title">For Further Inquires :</p>
 
-                <p className="helpline-number">+01 (123) 4567 90</p>
+                <p className="helpline-number">+977 980666666</p>
               </div>
 
             </a>

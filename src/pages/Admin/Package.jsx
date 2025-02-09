@@ -40,7 +40,7 @@ const Packages = () => {
   const totalPages = Math.ceil(packages.length / packagesPerPage);
 
   if (loading) return <Loading />;
-  if (error) return <p>{error}</p>;
+  if (error) return <Loading /> ;
 
   return (
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
@@ -73,14 +73,15 @@ const Packages = () => {
                 <td className="px-6 py-3 border-b text-center">{pkg.packagePrice}</td>
                 <td className="px-6 py-3 border-b text-center">{pkg.packageDuration}</td>
                 <td className="px-6 py-3 border-b text-center">{pkg.destination}</td>
-                <td className="px-6 py-3 border-b text-center">{pkg.startDate}</td>
-                <td className="px-6 py-3 border-b text-center">{pkg.endDate}</td>
+                <td className="px-6 py-3 border-b text-center">{pkg.startDate.slice(0,10)}</td>
+                <td className="px-6 py-3 border-b text-center">{pkg.endDate.slice(0,10)}</td>
                 <td className="px-6 py-3 border-b text-center">
                   <img
-                    src={pkg.packageImageUrl}
-                    alt="Tour"
+                    src={`http://localhost:8086${pkg.packageImageUrl}`}
+                    alt={pkg.packageImageUrl}
                     className="w-12 h-12 object-cover rounded-md mx-auto transition-all duration-300 transform hover:scale-110"
                   />
+                  {/* <p>http://localhost:8086/{pkg.packageImageUrl}</p> */}
                 </td>
               </tr>
             ))}
