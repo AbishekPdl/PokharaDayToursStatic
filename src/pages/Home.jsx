@@ -9,12 +9,12 @@ import Gototop from '../components/Gototop.jsx'
 
 function Home() {
   return (
-    <>
+    <div>
     <Topheader/>
     <Travel/>
     <Footer/>
     <Gototop/>
-    </>
+    </div>
   )
 }
 

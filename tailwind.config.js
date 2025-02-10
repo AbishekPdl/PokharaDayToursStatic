@@ -1,3 +1,5 @@
+
+
 module.exports = {
   content: ['./src/**/*.{js,jsx,ts,tsx}'],
   darkMode: 'class',
@@ -49,5 +51,12 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [require("tailwindcss")],
+
+  daisyui: {
+    themes: false,
+    styled:true,
+    utils:true,
+    prefix:"" 
+  },
 };

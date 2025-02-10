@@ -6,7 +6,7 @@ import { Tooltip } from "react-tooltip";
 
 import { Navbar, Sidebar, ThemeSettings } from "../../components/Admin";
 import { DashBoard, Packages, Pie } from '.';
-import AddPackage from './AddPackage';
+import AddPackage from '../../components/Admin/AddPackage';
 
 import { useStateContext } from "../../contexts/ContextProvider";
 

@@ -1,13 +1,20 @@
 import React from 'react';
-import { motion } from 'framer-motion'; // Correct import
+import { motion, useScroll } from 'framer-motion'; // Correct import
 import { fadeIn } from '../varient';
 import PopularCarousel from '../components/PopularCarousel';
 
 function Travel() {
+    const { scrollYProgress } = useScroll();
+
     return (
         <>
             <main>
                 <article>
+                <motion.div 
+                                style={{
+                                    scaleX:scrollYProgress
+                                }}
+                                className="w-full h-2 bg-blue-600 mx-auto rounded-full  fixed top-0 left-0"></motion.div>
 
                     {/* #HERO */}
                     <section className="hero" id="home">
@@ -108,7 +115,8 @@ function Travel() {
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.5 }}
                             >
-                                Top destination
+                                Top Activities
+                                <div className="w-24 h-1 bg-blue-600 mx-auto rounded-full mb-4"></div>
                             </motion.h2>
 
                             <motion.p
@@ -177,7 +185,7 @@ function Travel() {
                                 >
                                     <div className="package-card">
                                         <figure className="card-banner">
-                                            <img src="/images/home/packege-1.jpg" alt="" loading="lazy" />
+                                            <img src="/images/home/muktinath.jpg" alt="" loading="lazy" />
                                         </figure>
                                         <div className="card-content">
                                             <h3 className="h3 card-title">Experience The Great Holiday On Beach</h3>
@@ -215,7 +223,7 @@ function Travel() {
                                 >
                                     <div className="package-card">
                                         <figure className="card-banner">
-                                            <img src="/images/home/packege-2.jpg" alt="" loading="lazy" />
+                                            <img src="/images/home/mardi.jpg" alt="" loading="lazy" />
                                         </figure>
                                         <div className="card-content">
                                             <h3 className="h3 card-title">Summer Holiday To The Oxolotan River</h3>
@@ -252,7 +260,7 @@ function Travel() {
                                 >
                                     <div className="package-card">
                                         <figure className="card-banner">
-                                            <img src="/images/home/packege-3.jpg" alt="" loading="lazy" />
+                                            <img src="/images/home/annapurna.jpg" alt="" loading="lazy" />
                                         </figure>
                                         <div className="card-content">
                                             <h3 className="h3 card-title">Santorini Island's Weekend Vacation</h3>

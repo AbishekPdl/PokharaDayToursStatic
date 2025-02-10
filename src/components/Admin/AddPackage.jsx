@@ -3,17 +3,17 @@ import axios from 'axios';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import {toast} from "react-toastify"
-const AddPackage = () => {
+import { MdClose } from 'react-icons/md';
+const AddPackage = ({showAddPackage, setShowAddPackage}) => {
   const [formData, setFormData] = useState({
     package_title: '',
     package_description: '',
     package_price: '',
     package_duration: '',
-    start_date: '',
-    end_date: '',
     destination: '',
     tour_image_url: '',
     package_itinerary: '',
+    package_titleDescription:'',
   });
 
   const handleChange = (e) => {
@@ -27,9 +27,9 @@ const AddPackage = () => {
 
 
   const handleQuilChange = (value, name) => {
-    setFormData((prevState) => ({
-      ...prevState,
-      [name]: value,
+    setFormData(prev => ({
+      ...prev,
+      [name]: value || '' // Ensure we never set undefined
     }));
   };
 
@@ -44,11 +44,11 @@ const AddPackage = () => {
       packageDescription: formData.package_description,
       packagePrice: formData.package_price,
       packageDuration: formData.package_duration,
-      startDate: formData.start_date,
-      endDate: formData.end_date,
       destination: formData.destination,
       itinerary: formData.package_itinerary,
+      packageTitleDescription:formData.package_titleDescription,
     };
+    console.log(formDataToSend);
     
     // Convert object to JSON string
     formDataToSend.append("packageData", JSON.stringify(packageData)); 
@@ -74,29 +74,35 @@ setFormData({    package_title: '',
   package_description: '',
   package_price: '',
   package_duration: '',
-  start_date: '',
-  end_date: '',
   destination: '',
   tour_image_url: '',
-  package_itinerary: ''})
+  package_itinerary: '',
+  package_titleDescription:'',
+})
 
     }catch(e){
       console.log(e);
-      toast.error("Faild to add Package ")
+      toast.error("Faild to add packages try again later....."); 
     }
     console.log(formData);
   };
 
 
   return (
-    <div className="m-4 p-6 bg-white shadow-2xl rounded-lg border border-customBlue">
+    <div className={`  w-full h-full fixed top-20 lg:top-0 left-0 ${showAddPackage ? 'scale-100' :'scale-0'} flex justify-center items-center transition-all duration-500 origin-top-right  z-10`}>
+
+    <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[95vh] overflow-y-auto">
+      <button onClick={()=>setShowAddPackage(false)} 
+
+      className='absolute top-3 right-3 transition-transform duration-200 hover:scale-90 hover:bg-gray-200 p-2 rounded-full'><MdClose/></button>
+
       {/* TITLE - More Visible */}
-      <h2 className="text-4xl font-extrabold text-center text-gray-900 mb-6 pb-2 border-b-4 border-customCyan">
+      <h2 className="text-4xl font-extrabold text-center text-gray-900 mb-6 pb-2 border-b-4  border-customCyan">
         Add New Tour Package
       </h2>
 
       <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Package Name */}
           <div>
             <label htmlFor="packageTitle" className="block text-lg font-semibold text-gray-800">Package Title:</label>
@@ -111,14 +117,29 @@ setFormData({    package_title: '',
             />
           </div>
 
+              {/* Package title Description */}
+          <div>
+            <label htmlFor="packageTitleDescription" className="block text-lg font-semibold text-gray-800">Title Description:</label>
+            <input
+              type="text"
+              id="packageTitleDescription"
+              name="package_titleDescription"
+              value={formData.package_titleDescription}
+              onChange={handleChange}
+              required
+              className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
+            />
+          </div>
+
+
           {/* Description */}
           <div>
-            <label htmlFor="description" className="block text-lg font-semibold text-gray-800">Description:</label>
-            <textarea
+            <label htmlFor="description" className="block text-lg font-semibold text-gray-800"> Detail Description:</label>
+            <ReactQuill
               id="description"
               name="package_description"
-              value={formData.package_description}
-              onChange={handleChange}
+              value={formData.package_description ||''}
+              onChange={(value) => handleQuilChange(value, 'package_description')}
               required
               rows="4"
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
@@ -131,7 +152,7 @@ setFormData({    package_title: '',
             <ReactQuill
               id="itinerary"
               name="package_itinerary"
-              value={formData.package_itinerary}
+              value={formData.package_itinerary || ''}
               onChange={(value) => handleQuilChange(value, 'package_itinerary')}
               required
               theme="snow"
@@ -154,48 +175,6 @@ setFormData({    package_title: '',
             />
           </div>
 
-          {/* Duration */}
-          <div>
-            <label htmlFor="duration" className="block text-lg font-semibold text-gray-800">Duration (Days):</label>
-            <input
-              type="number"
-              id="duration"
-              name="package_duration"
-              value={formData.package_duration}
-              onChange={handleChange}
-              required
-              className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
-            />
-          </div>
-
-          {/* Start Date */}
-          <div>
-            <label htmlFor="startDate" className="block text-lg font-semibold text-gray-800">Start Date:</label>
-            <input
-              type="date"
-              id="startDate"
-              name="start_date"
-              value={formData.start_date}
-              onChange={handleChange}
-              required
-              className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
-            />
-          </div>
-
-          {/* End Date */}
-          <div>
-            <label htmlFor="endDate" className="block text-lg font-semibold text-gray-800">End Date:</label>
-            <input
-              type="date"
-              id="endDate"
-              name="end_date"
-              value={formData.end_date}
-              onChange={handleChange}
-              required
-              className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
-            />
-          </div>
-
           {/* Destination */}
           <div>
             <label htmlFor="destination" className="block text-lg font-semibold text-gray-800">Destination:</label>
@@ -204,6 +183,20 @@ setFormData({    package_title: '',
               id="destination"
               name="destination"
               value={formData.destination}
+              onChange={handleChange}
+              required
+              className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
+            />
+          </div>
+
+          {/* Duration */}
+          <div>
+            <label htmlFor="duration" className="block text-lg font-semibold text-gray-800">Duration (Days):</label>
+            <input
+              type="number"
+              id="duration"
+              name="package_duration"
+              value={formData.package_duration}
               onChange={handleChange}
               required
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
@@ -234,6 +227,7 @@ setFormData({    package_title: '',
           </button>
         </div>
       </form>
+    </div>
     </div>
   );
 };
