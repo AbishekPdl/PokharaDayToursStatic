@@ -96,9 +96,9 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
   };
 
   return (
-    <div className={`  w-full h-full fixed top-20 lg:top-0 left-0 ${showEditPackage ? 'scale-100' :'scale-0'} flex justify-center items-center bg-black/10 backdrop-blur-sm  z-10`}>
+    <div className={`  w-full h-full fixed top-20 lg:top-0 left-0 ${showEditPackage ? 'scale-100' :'scale-0'} flex justify-center items-center  transition-all duration-500 origin-top-right z-10`}>
 
-    <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[95vh] overflow-y-auto">
+    <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
       <button onClick={()=>setShowEditPackage(false)} 
 
       className='absolute top-3 right-3 transition-transform duration-200 hover:scale-90 hover:bg-gray-200 p-2 rounded-full'><MdClose/></button>
@@ -109,10 +109,10 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
       </h2>
 
       <form onSubmit={handleSubmit}>
-         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left ">
           {/* Package Name */}
           <div>
-            <label htmlFor="packageTitle" className="block text-lg font-semibold text-gray-800">Package Title:</label>
+            <label htmlFor="packageTitle" className="block  text-lg font-semibold text-gray-800">Package Title:</label>
             <input
               type="text"
               id="packageName"
@@ -230,7 +230,7 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
             type="submit"
             className="px-6 py-3 bg-gray-100 text-gray-500 font-semibold text-lg rounded-lg shadow-md hover:bg-customCyan focus:outline-none focus:ring-2 focus:ring-customCyan"
           >
-            Add Package
+            Update Changes
           </button>
         </div>
       </form>

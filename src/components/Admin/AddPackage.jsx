@@ -91,7 +91,7 @@ setFormData({    package_title: '',
   return (
     <div className={`  w-full h-full fixed top-20 lg:top-0 left-0 ${showAddPackage ? 'scale-100' :'scale-0'} flex justify-center items-center transition-all duration-500 origin-top-right  z-10`}>
 
-    <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[95vh] overflow-y-auto">
+    <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
       <button onClick={()=>setShowAddPackage(false)} 
 
       className='absolute top-3 right-3 transition-transform duration-200 hover:scale-90 hover:bg-gray-200 p-2 rounded-full'><MdClose/></button>
