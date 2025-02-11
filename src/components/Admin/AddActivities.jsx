@@ -11,7 +11,7 @@ const AddActivities = ({showAddActivities, setShowAddActivities}) => {
     activities_price: '',
     activities_duration: '',
     activities_destination: '',
-    activiities_image_url: '',
+    activities_image_url: '',
     activities_itinerary: '',
     activities_titleDescription:'',
   });
@@ -44,17 +44,17 @@ const AddActivities = ({showAddActivities, setShowAddActivities}) => {
       activitiesDescription: formData.activities_description,
       activitiesPrice: formData.activities_price,
       activitiesDuration: formData.activities_duration,
-      activitiesDestination: formData.destination,
+      activitiesDestination: formData.activities_destination,
       activitiesItinerary: formData.activities_itinerary,
       activitiesTitleDescription:formData.activities_titleDescription,
     };
     console.log(formDataToSend);
-    
+    console.log(formData);
     // Convert object to JSON string
     formDataToSend.append("activitiesData", JSON.stringify(activitiesData)); 
     
-    // Append the image file (Ensure formData.tour_image_url is a File object)
-    if (formData.tour_image_url instanceof File) {
+    // Append the image file (Ensure formData activities_image_url is a File object)
+    if (formData.activities_image_url instanceof File) {
       formDataToSend.append("file", formData.activities_image_url);
     } else {
       console.error("No valid file selected");
@@ -69,7 +69,7 @@ const AddActivities = ({showAddActivities, setShowAddActivities}) => {
         },
       });
 console.log(response);
-toast.success("activities added successfully");
+toast.success("Activities Added successfully");
 setFormData({
     activities_title: '',
     activities_description: '',
@@ -83,7 +83,7 @@ setFormData({
 
     }catch(e){
       console.log(e);
-      toast.error("Faild to add Activities try again later....."); 
+      toast.error("Faild to Add Activities try again later....."); 
     }
     console.log(formData);
   };

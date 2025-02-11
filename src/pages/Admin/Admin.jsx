@@ -6,11 +6,11 @@ import { Tooltip } from "react-tooltip";
 
 import { Navbar, Sidebar, ThemeSettings } from "../../components/Admin";
 import { DashBoard, Packages, Pie } from '.';
-import AddPackage from '../../components/Admin/AddPackage';
 
 import { useStateContext } from "../../contexts/ContextProvider";
 
 import '../../App.css';
+import Activities from './Activities';
 
 export const Admin = () => {
   const { activeMenu, themeSettings, setThemeSettings, handleClick, currentColor, currentMode } = useStateContext();
@@ -59,8 +59,9 @@ export const Admin = () => {
                 <Route path="/dashboard" element={<DashBoard />} />
                 <Route path="/packages" element={<Packages />} />
 
-                {/* Pages */}
-                <Route path="/add-package" element={<AddPackage />} />
+
+                <Route path="/activities" element={<Activities />} />
+
 
                 {/* Charts */}
                 <Route path="/pie" element={<Pie />} />

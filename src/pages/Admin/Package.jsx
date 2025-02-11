@@ -124,7 +124,8 @@ const Packages = () => {
                             package_duration: pkg.packageDuration,
                             destination: pkg.destination,
                             package_itinerary: pkg.itinerary,
-                            package_titleDescription: pkg.packageTitleDescription
+                            package_titleDescription: pkg.packageTitleDescription,
+                            tour_image_url: pkg.packageImageUrl,
                           });
                           setShowEditPackage(true)}} 
                         className="text-blue-500 hover:text-blue-700 transition"

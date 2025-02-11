@@ -5,45 +5,7 @@ import 'react-quill/dist/quill.snow.css';
 import { toast } from "react-toastify";
 import { MdClose } from 'react-icons/md';
 
-const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesId, formData, setFormData}) => {
-//   const [formData, setFormData] = useState({
-//     activities_title: '',
-//     activities_description: '',
-//     activities_price: '',
-//     activities_duration: '',
-//     destination: '',
-//     tour_image_url: '',
-//     activities_itinerary: '',
-//     activities_titleDescription: '',
-//   });
-
-//   useEffect(() => {
-//     if (activitiesId) {
-//       fetchactivitiesData();
-//       console.log(fetchactivitiesData);
-//     }
-//   }, [activitiesId]);
-
-//   const fetchactivitiesData = async () => {
-//     try {
-//       const response = await axios.get(`http://localhost:8086/api/v1/activitiess/${activitiesId}`);
-//       const activitiesData = response.data;
-//       setFormData({
-//         activities_title: activitiesData.activitiesTitle || '',
-//         activities_description: activitiesData.activitiesDescription || '',
-//         activities_price: activitiesData.activitiesPrice || '',
-//         activities_duration: activitiesData.activitiesDuration || '',
-//         destination: activitiesData.destination || '',
-//         activities_itinerary: activitiesData.itinerary || '',
-//         activities_titleDescription: activitiesData.activitiesTitleDescription || '',
-//         tour_image_url: '',
-//       });
-     
-//     } catch (error) {
-//       console.error("Failed to fetch activities data:", error);
-//       toast.error("Failed to load activities details.");
-//     }
-//   };
+const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesId, formData, setFormData, setReloadTrigger}) => {
 
   const handleChange = (e) => {
     const { name, value, type, files } = e.target;
@@ -59,8 +21,10 @@ const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesI
       [name]: value || ''
     }));
   };
+  console.log(formData);
 
-  console.log(showEditactivities);
+  // console.log(showEditActivities);
+  // console.log(formData);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -71,14 +35,17 @@ const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesI
         activitiesDescription: formData.activities_description,
         activitiesPrice: formData.activities_price,
         activitiesDuration: formData.activities_duration,
-        activitiesDestination: formData.destination,
+        activitiesDestination: formData.activities_destination,
         activitiesItinerary: formData.activities_itinerary,
         activitiesTitleDescription:formData.activities_titleDescription,
+        activitiesImageUrl: formData.activities_image_url instanceof File? "": formData.activities_image_url || "", // Ensure it's an empty string if no image is selected
+        
     };
+    console.log(activitiesData);
 
     formDataToSend.append("activitiesData", JSON.stringify(activitiesData));
 
-    if (formData.activitiess_image_url instanceof File) {
+    if (formData.activities_image_url instanceof File) {
       formDataToSend.append("file", formData.activities_image_url);
     }
 
@@ -89,9 +56,14 @@ const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesI
 
       toast.success("Activities updated successfully!");
       setShowEditActivities(false);
+      console.log(activitiesData);
+      setReloadTrigger(prev=>!prev); // Trigger a re-render to update the activities list
+
     } catch (error) {
       console.error("Failed to update activities:", error);
       toast.error("Failed to update activities. Try again.");
+      console.log(activitiesData);
+
     }
   };
 
@@ -218,7 +190,7 @@ const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesI
               id="imageUrl"
               name="activities_image_url"
               onChange={handleChange}
-              required
+              
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
             />
           </div>

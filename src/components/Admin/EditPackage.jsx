@@ -6,44 +6,6 @@ import { toast } from "react-toastify";
 import { MdClose } from 'react-icons/md';
 
 const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData, setFormData}) => {
-//   const [formData, setFormData] = useState({
-//     package_title: '',
-//     package_description: '',
-//     package_price: '',
-//     package_duration: '',
-//     destination: '',
-//     tour_image_url: '',
-//     package_itinerary: '',
-//     package_titleDescription: '',
-//   });
-
-//   useEffect(() => {
-//     if (packageId) {
-//       fetchPackageData();
-//       console.log(fetchPackageData);
-//     }
-//   }, [packageId]);
-
-//   const fetchPackageData = async () => {
-//     try {
-//       const response = await axios.get(`http://localhost:8086/api/v1/packages/${packageId}`);
-//       const packageData = response.data;
-//       setFormData({
-//         package_title: packageData.packageTitle || '',
-//         package_description: packageData.packageDescription || '',
-//         package_price: packageData.packagePrice || '',
-//         package_duration: packageData.packageDuration || '',
-//         destination: packageData.destination || '',
-//         package_itinerary: packageData.itinerary || '',
-//         package_titleDescription: packageData.packageTitleDescription || '',
-//         tour_image_url: '',
-//       });
-     
-//     } catch (error) {
-//       console.error("Failed to fetch package data:", error);
-//       toast.error("Failed to load package details.");
-//     }
-//   };
 
   const handleChange = (e) => {
     const { name, value, type, files } = e.target;
@@ -60,7 +22,8 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
     }));
   };
 
-  console.log(showEditPackage);
+  // console.log(showEditPackage);
+  console.log(formData);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -74,21 +37,27 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
       destination: formData.destination,
       itinerary: formData.package_itinerary,
       packageTitleDescription: formData.package_titleDescription,
+      packageImageUrl: formData.tour_image_url instanceof File ? "" : formData.tour_image_url || "",  // Ensure it's an empty string if no image is selected
     };
+
+    console.log(packageData);
+
 
     formDataToSend.append("packageData", JSON.stringify(packageData));
 
-    if (formData.tour_image_url instanceof File) {
+    if (formData.tour_image_url && formData.tour_image_url instanceof File) {
       formDataToSend.append("file", formData.tour_image_url);
     }
 
     try {
-      await axios.put(`http://localhost:8086/api/v1/packages/update/${packageId}`, formDataToSend, {
+      await axios.put(`http://localhost:8086/api/v1/add-package/update/${packageId}`, formDataToSend, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
       toast.success("Package updated successfully!");
       setShowEditPackage(false);
+      
+
     } catch (error) {
       console.error("Failed to update package:", error);
       toast.error("Failed to update package. Try again.");
@@ -218,7 +187,7 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
               id="imageUrl"
               name="tour_image_url"
               onChange={handleChange}
-              required
+              // required
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
             />
           </div>

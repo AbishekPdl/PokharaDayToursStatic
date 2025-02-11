@@ -152,6 +152,17 @@ const Sidebar = () => {
               <span>Package Booking</span>
             </NavLink>
 
+            <NavLink
+              to='/activities-booking'
+              onClick={handleCloseSideBar}
+              className={({ isActive }) => isActive ? activeLink : normalLink}
+              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+             
+            >
+              <FaBox />
+              <span>Activities Booking</span>
+            </NavLink>
+
             </div>
           </div>
 
@@ -175,6 +186,19 @@ const Sidebar = () => {
               <FaBox />
               <span>Packages</span>
             </NavLink>
+
+            
+            <NavLink
+              to='/activities'
+              onClick={handleCloseSideBar}
+              className={({ isActive }) => isActive ? activeLink : normalLink}
+              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+             
+            >
+              <FaBox />
+              <span>Activities</span>
+            </NavLink>
+
             <NavLink
               to='/hotel-packages'
               onClick={handleCloseSideBar}
