@@ -4,7 +4,7 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import {toast} from "react-toastify"
 import { MdClose } from 'react-icons/md';
-const AddActivities = ({showAddActivities, setShowAddActivities}) => {
+const AddActivities = ({showAddActivities, setShowAddActivities , setReloadTrigger}) => {
   const [formData, setFormData] = useState({
     activities_title: '',
     activities_description: '',
@@ -68,18 +68,19 @@ const AddActivities = ({showAddActivities, setShowAddActivities}) => {
           'Content-Type': 'multipart/form-data', 
         },
       });
-console.log(response);
-toast.success("Activities Added successfully");
-setFormData({
-    activities_title: '',
-    activities_description: '',
-    activities_price: '',
-    activities_duration: '',
-    activities_destination: '',
-    activiities_image_url: '',
-    activities_itinerary: '',
-    activities_titleDescription:'',
-})
+        console.log(response);
+        toast.success("Activities Added successfully");
+        setFormData({
+            activities_title: '',
+            activities_description: '',
+            activities_price: '',
+            activities_duration: '',
+            activities_destination: '',
+            activiities_image_url: '',
+            activities_itinerary: '',
+            activities_titleDescription:'',
+        })
+        setReloadTrigger(prev=>!prev);
 
     }catch(e){
       console.log(e);

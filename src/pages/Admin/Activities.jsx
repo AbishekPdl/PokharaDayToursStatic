@@ -6,6 +6,8 @@ import AddActivities from "../../components/Admin/AddActivities";
 import { Plus } from "lucide-react";
 import { Pencil, Trash2 } from "lucide-react";
 import EditActivities from "../../components/Admin/EditActivities";
+import Confirm from "../../components/Confirm";
+import {toast} from "react-toastify";
 
  
 const Activities = () => {
@@ -16,6 +18,8 @@ const Activities = () => {
   const [activities, setActivities] = useState([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [showConfirm, setShowConfirm]= useState(false);
+  const [selectedActivitiesId, setSelectedActivitiesId] = useState(false);
 
     const [updateFormData, setUpdateFormData] = useState({
       activities_title: '',
@@ -47,7 +51,45 @@ const Activities = () => {
 
     fetchActivities();
   }, [reloadTrigger]);
+
+  const confirmDelete = async (activitiesId) => {
+    // console.log('confirmDelete called with activitiesId:', activitiesId);
+    // console.log('selectedActivitiesId state:',
+    //   seLectedActivitiesId);
+    if (activitiesId) { 
+      try {
+        // console.log("Attempting to delete:",activitiesId);
+        const response = await axios.delete(`http://localhost:8086/api/v1/activities/delete/${activitiesId}`);
+        // console.log('delete response:', response);
   
+        if (response.status === 200) {
+          console.log('Delete successful');
+          toast.success("Activities Deleted successfully!");
+          setShowConfirm(false);
+          setSelectedActivitiesId(null);
+          setReloadTrigger(prev => !prev);
+          
+        }
+      } catch (error) {
+        // console.error('Delete failed:', error);
+        // console.error('Error details:', error.response?.data);
+        setError("Failed to delete activities. Please try again.");
+        toast.error("Failed to delete activities. Please try again.");
+
+      }
+    } else {
+      // console.error("Activities ID is missing.");
+      setError("Invalid activities. Cannot delete.");
+    }
+  };
+  
+  const handleDelete = (activitiesId) => {
+    console.log('Delete initiated for activities:', activitiesId);
+    setShowConfirm(true);
+    setSelectedActivitiesId(activitiesId);
+  };
+
+
   // Calculate the index of the first and last activities to display based on the current page
   const indexOfLastActivities = currentPage * activitiesPerPage;
   const indexOfFirstActivities = indexOfLastActivities - activitiesPerPage;
@@ -62,8 +104,15 @@ const Activities = () => {
 
 
   if (loading) return <Loading />;
-  if (error) return <Loading /> ;
 
+  if (error) {
+    return(
+      <>
+      <Loading />
+      <p className="text-center text-red-500 font-medium flex  justify-center ">Error fetching tour packages: {error}</p>
+      </>
+    )
+  };
 
   
 
@@ -140,11 +189,22 @@ const Activities = () => {
                       
                       {/* Delete Button */}
                       <button 
-                        onClick={"delete"} 
+                        onClick={()=>handleDelete(act.activitiesId)} 
                         className="text-red-500 hover:text-red-700 transition"
                       >
                         <Trash2 size={18} />
                       </button>
+
+                    {showConfirm && (
+                      <Confirm
+                        confirmId={selectedActivitiesId}
+                        message="Are you sure you want to delete this activities?"
+                        onConfirm={() => confirmDelete(selectedActivitiesId)}
+                        onCancel={() => setShowConfirm(false)}
+                      />
+                    )}
+
+
                     </div>
                   </td>
               </tr>

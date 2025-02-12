@@ -1,0 +1,41 @@
+
+.popup-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .confirm-popup {
+    &-content {
+      margin: auto;
+      background: transparent;
+      width: 100%;
+      padding: 0;
+      border: none;
+    }
+    
+    &-arrow {
+      display: none;
+    }
+    
+    &-overlay {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+    }
+  }
+  
+  /* Animation classes */
+  @keyframes slideIn {
+    from {
+      transform: translateY(-100px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  .confirm-popup-content {
+    animation: slideIn 0.3s ease-out forwards;
+  }

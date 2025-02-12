@@ -6,17 +6,20 @@ import AddPackage from "../../components/Admin/AddPackage";
 import { Plus } from "lucide-react";
 import { Pencil, Trash2 } from "lucide-react";
 import EditPackage from "../../components/Admin/EditPackage";
+import Confirm from "../../components/Confirm";
+import { toast } from "react-toastify";
 
  
 const Packages = () => {
   const [showAddPackage, setShowAddPackage] = useState(false);
   const [updatePackageId,  setUpdatePackageId] = useState(null);
   const [showEditPackage, setShowEditPackage] = useState(false);
-
+  const [reloadTrigger, setReloadTrigger] = useState(false);
   const [packages, setPackages] = useState([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
-
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [seLectedPackageId, setSelectedPackageId]=useState(null);
     const [updateFormData, setUpdateFormData] = useState({
     package_title: '',
     package_description: '',
@@ -46,7 +49,43 @@ const Packages = () => {
     };
 
     fetchPackages();
-  }, []);
+  }, [reloadTrigger]);
+
+
+const confirmDelete = async (packageId) => {
+  // console.log('confirmDelete called with packageId:', packageId);
+  // console.log('selectedPackageId state:',
+  //   seLectedPackageId);
+  if (packageId) { 
+    try {
+      // console.log("Attempting to delete:",packageId);
+      const response = await axios.delete(`http://localhost:8086/api/v1/add-package/delete/${packageId}`);
+      // console.log('delete response:', response);
+
+      if (response.status === 200) {
+        // console.log('Delete successful');
+        toast.success("Package Deleted successfully!");
+        setShowConfirm(false);
+        setSelectedPackageId(null);
+        setReloadTrigger(prev => !prev);
+        
+      }
+    } catch (error) {
+      console.error('Delete failed:', error);
+      console.error('Error details:', error.response?.data);
+      setError("Failed to delete package. Please try again.");
+    }
+  } else {
+    console.error("Package ID is missing.");
+    setError("Invalid package. Cannot delete.");
+  }
+};
+
+const handleDelete = (packageId) => {
+  console.log('Delete initiated for package:', packageId);
+  setShowConfirm(true);
+  setSelectedPackageId(packageId);
+};
   
   // Calculate the index of the first and last package to display based on the current page
   const indexOfLastPackage = currentPage * packagesPerPage;
@@ -62,7 +101,14 @@ const Packages = () => {
 
 
   if (loading) return <Loading />;
-  if (error) return <Loading /> ;
+  if (error) {
+    return(
+      <>
+      <Loading />
+      <p className="text-center text-red-500 font-medium flex  justify-center ">Error fetching tour packages: {error}</p>
+      </>
+    )
+  };
 
   return (
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
@@ -74,7 +120,7 @@ const Packages = () => {
           Add Package</button>
       </div>
     
-        <AddPackage showAddPackage={showAddPackage} setShowAddPackage={setShowAddPackage}/>
+        <AddPackage showAddPackage={showAddPackage} setShowAddPackage={setShowAddPackage} setReloadTrigger={setReloadTrigger}/>
 
 
       <div className="overflow-x-auto">
@@ -133,16 +179,24 @@ const Packages = () => {
                         <Pencil size={18} />
                       </button>
 
-                      <EditPackage showEditPackage={showEditPackage} setShowEditPackage={setShowEditPackage} formData={updateFormData} packageId={updatePackageId} setFormData={setUpdateFormData}/>
+                      <EditPackage showEditPackage={showEditPackage} setShowEditPackage={setShowEditPackage} formData={updateFormData} packageId={updatePackageId} setFormData={setUpdateFormData} setReloadTrigger={setReloadTrigger}/>
                       
                       {/* Delete Button */}
                       <button 
-                        onClick={"delete"} 
+                        onClick={() => handleDelete(pkg.packageId)} 
                         className="text-red-500 hover:text-red-700 transition"
                       >
-                        <Trash2 size={18} />
+                        <Trash2 size={18} /> 
                       </button>
-                    </div>
+                      {showConfirm && (
+                        <Confirm
+                          confirmId={seLectedPackageId}
+                          message="Are you sure you want to delete this package?"
+                          onConfirm={() => confirmDelete(seLectedPackageId)}
+                          onCancel={() => setShowConfirm(false)}
+                        />
+                      )}
+                        </div>
                   </td>
               </tr>
             ))}

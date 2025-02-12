@@ -21,7 +21,6 @@ const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesI
       [name]: value || ''
     }));
   };
-  console.log(formData);
 
   // console.log(showEditActivities);
   // console.log(formData);

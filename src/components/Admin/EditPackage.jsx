@@ -5,7 +5,7 @@ import 'react-quill/dist/quill.snow.css';
 import { toast } from "react-toastify";
 import { MdClose } from 'react-icons/md';
 
-const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData, setFormData}) => {
+const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData, setFormData, setReloadTrigger}) => {
 
   const handleChange = (e) => {
     const { name, value, type, files } = e.target;
@@ -22,8 +22,8 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
     }));
   };
 
-  // console.log(showEditPackage);
-  console.log(formData);
+  // // console.log(showEditPackage);
+  // console.log(formData);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -56,6 +56,7 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
 
       toast.success("Package updated successfully!");
       setShowEditPackage(false);
+      setReloadTrigger(prev=>!prev);
       
 
     } catch (error) {

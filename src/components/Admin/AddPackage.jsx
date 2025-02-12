@@ -4,7 +4,7 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import {toast} from "react-toastify"
 import { MdClose } from 'react-icons/md';
-const AddPackage = ({showAddPackage, setShowAddPackage}) => {
+const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
   const [formData, setFormData] = useState({
     package_title: '',
     package_description: '',
@@ -68,17 +68,18 @@ const AddPackage = ({showAddPackage, setShowAddPackage}) => {
           'Content-Type': 'multipart/form-data', 
         },
       });
-console.log(response);
-toast.success("Package added successfully");
-setFormData({    package_title: '',
-  package_description: '',
-  package_price: '',
-  package_duration: '',
-  destination: '',
-  tour_image_url: '',
-  package_itinerary: '',
-  package_titleDescription:'',
-})
+        console.log(response);
+        toast.success("Package added successfully");
+        setFormData({    package_title: '',
+          package_description: '',
+          package_price: '',
+          package_duration: '',
+          destination: '',
+          tour_image_url: '',
+          package_itinerary: '',
+          package_titleDescription:'',
+        })
+        setReloadTrigger(prev=>!prev);
 
     }catch(e){
       console.log(e);
