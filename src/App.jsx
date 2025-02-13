@@ -4,7 +4,7 @@ import Home from "./pages/Home"
 import Login from "./pages/Login";
 import {SuperPanel} from './pages/SuperPanel'
 import 'react-tooltip/dist/react-tooltip.css';
-// import SuperAdmin from './pages/SuperAdmin';
+import SinglePage from './pages/SinglePage';
 
 function App() {
 
@@ -17,7 +17,11 @@ function App() {
         <Route path="/login" element={<Login/>}/>
       </Routes>
       </BrowserRouter> */}
-      <SuperPanel/>
+
+
+      {/* <SuperPanel/> */}
+
+      <SinglePage/>
     </div>
   )
 }
