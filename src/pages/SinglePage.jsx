@@ -1,21 +1,73 @@
-import React ,{useState} from 'react'
+import React ,{useState, useEffect} from 'react'
 import { motion } from 'framer-motion';
 import { FaCar, FaUser, FaSuitcase, FaTicketAlt, FaUtensils, FaMoneyBill, FaMapMarkerAlt, FaClock, FaMountain, FaCalendarDay, FaHotel, FaCheck, FaTimes, FaHiking, FaChevronDown,  FaChevronUp,  FaArrowRight, FaMapMarkedAlt,FaExclamationTriangle} from 'react-icons/fa';
 import { FiMap } from "react-icons/fi";
 import K from '/images/khalti.png';
-import { fadeIn } from '../varient';
-import {containerVariants} from '../varient';
-import { itemVariants} from '../varient';
+import { fadeIn, containerVariants, itemVariants } from '../varient';
+import { Loading } from '../components/Admin';
+import { useParams } from 'react-router-dom';
+import axios from "axios";
+import MainpageWrapper from '../components/MainpageWrapper';
 
 export default function SinglePage() {
+  const { id } = useParams();
   const [openDay, setOpenDay] = useState(null);
+  const [singlePackage, setSinglePackages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const toggleDay = (day) => {
     setOpenDay(openDay === day ? null : day);
   };
 
+  useEffect(() => {
+    const fetchPackages = async () => {
+      console.log('Starting fetch for package with ID:', id);
+      setLoading(true);
+      try {
+        const response = await axios.get(`http://localhost:8086/api/v1/add-package/${id}`);
+        console.log('Full API Response:', response);
+
+        if (!response.data) {
+          console.warn('Response data is empty or null');
+          throw new Error("No packages found.");
+        }
+        console.log('Setting package data:', response.data);
+        setSinglePackages(response.data);
+      } catch (error) {
+        setError(error.message || "Error fetching packages");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPackages();
+  }, []);
+
+  if (loading) {
+    return <Loading />;
+  }
+
+  if (error) {
+    return (
+        <>
+        <Loading />
+        <p className=" text-red-500 font-medium flex justify-center pt-36 ">
+        ❌ {error}
+        </p>
+        </>
+    );
+  }
+
   return (
+    <MainpageWrapper>
+       {/* Banner Image */}
+  <div className="w-full h-96 bg-cover bg-center rounded-lg shadow-md mb-8 relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/50" 
+       style={{ backgroundImage: 'url(/images/bg4.png)' }}>
+  </div>
+
     <div className="package-details-container grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto px-4 py-8">
+      
       {/* Left Side - Scrollable Content */}
       <div className="lg:col-span-2 space-y-8">
         {/* Package Image */}
@@ -28,7 +80,7 @@ export default function SinglePage() {
         >
           <img
             className="w-full h-96 object-cover rounded-lg shadow-md hover:scale-105 transition-transform duration-500"
-            src="your-package-image-url.jpg"
+            src={`http://localhost:8086${singlePackage.packageImageUrl}`}
             alt="Pokhara Day Tour"
           />
         </motion.div>
@@ -49,7 +101,7 @@ export default function SinglePage() {
               <FaClock className="text-blue-500 mr-3 text-2xl" />
               <div>
                 <p className="text-lg font-semibold text-gray-700">Trip Duration</p>
-                <p className="text-gray-600">6 Hours</p>
+                <p className="text-gray-600">{singlePackage.packageDuration} hours</p>
               </div>
             </div>
 
@@ -76,7 +128,7 @@ export default function SinglePage() {
               <FaMapMarkerAlt className="text-blue-500 mr-3 text-2xl" />
               <div>
                 <p className="text-lg font-semibold text-gray-700">Destination</p>
-                <p className="text-gray-600">Nepal</p>
+                <p className="text-gray-600">{singlePackage.destination}</p>
               </div>
             </div>
 
@@ -127,7 +179,7 @@ export default function SinglePage() {
         viewport={{ once: true, amount: 0.5 }}
         className="bg-white p-6 rounded-lg shadow-lg border border-gray-200"
       >
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">Package Overview</h2>
+        <h2 className="text-3xl font-bold text-gray-900 mb-4">{singlePackage.packageTitle} Overview</h2>
         <p className="text-lg text-gray-700 mb-4">
           Experience the best of travel with our exclusive package designed to provide comfort, adventure, and unforgettable memories. Our package ensures a hassle-free experience, covering all essential aspects of your journey.
         </p>
@@ -314,7 +366,7 @@ export default function SinglePage() {
       </motion.div>
     </div>
 
-
     </div>
+    </MainpageWrapper>
   );
 }

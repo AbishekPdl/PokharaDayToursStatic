@@ -5,16 +5,16 @@ import Footer from '../components/Footer.jsx'
 import "../assets/css/login.css"
 import "../assets/css/style.css"
 import Gototop from '../components/Gototop.jsx'
-
+import MainpageWrapper from '../components/MainpageWrapper.jsx'
 
 function Home() {
   return (
-    <div>
-    <Topheader/>
+    <MainpageWrapper>
+    {/* <Topheader/> */}
     <Travel/>
-    <Footer/>
-    <Gototop/>
-    </div>
+    {/* <Footer/>
+    <Gototop/> */}
+    </MainpageWrapper>
   )
 }
 

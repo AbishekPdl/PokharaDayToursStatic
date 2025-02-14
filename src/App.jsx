@@ -6,24 +6,30 @@ import {SuperPanel} from './pages/SuperPanel'
 import 'react-tooltip/dist/react-tooltip.css';
 import SinglePage from './pages/SinglePage';
 import BookingForm from './pages/BookingForm';
+import Allpackage from './pages/Allpackage';
 function App() {
 
   return (
     <div className=''>
 
-      {/* <BrowserRouter>
+      <BrowserRouter>
+
       <Routes>
         <Route  path="/" element={<Home/>}/>
         <Route path="/login" element={<Login/>}/>
+        <Route path="/all-activities/:id" element={<SinglePage/>} />
+        <Route path="/all-activities" element={<Allpackage/>}/>
       </Routes>
-      </BrowserRouter> */}
 
-
+      </BrowserRouter>
+      
       {/* <SuperPanel/> */}
 
       {/* <SinglePage/> */}
 
-      <BookingForm/>
+      {/* <BookingForm/> */}
+
+      {/* <Allpackage/> */}
     </div>
   )
 }

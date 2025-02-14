@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useScroll } from 'framer-motion'; // Correct import
+import { Link } from 'react-router-dom';
+import { motion, useScroll } from 'framer-motion';
 import { fadeIn } from '../varient';
 import PopularCarousel from '../components/PopularCarousel';
 
@@ -131,15 +132,16 @@ function Travel() {
 
                             <PopularCarousel />
 
-                            <motion.button
-                                className="btn btn-primary -mb-4"
-                                variants={fadeIn("up", 0.8)}
-                                initial="hidden"
-                                whileInView="show"
-                                viewport={{ once: true, amount: 0.5 }}
-                            >
+                            <motion.div 
+                            variants={fadeIn("up", 0.8)} 
+                            initial="hidden" whileInView="show" 
+                            viewport={{ once: true, amount: 0.5 }}>
+                            <Link to="/all-activities">
+                            <motion.button className="btn btn-primary -mb-4">
                                 More destinations
-                            </motion.button>
+                                </motion.button>
+                                </Link>
+                            </motion.div>
                         </motion.div>
                     </section>
 
