@@ -5,7 +5,7 @@ import Login from "./pages/Login";
 import {SuperPanel} from './pages/SuperPanel'
 import 'react-tooltip/dist/react-tooltip.css';
 import SinglePage from './pages/SinglePage';
-
+import BookingForm from './pages/BookingForm';
 function App() {
 
   return (
@@ -21,7 +21,9 @@ function App() {
 
       {/* <SuperPanel/> */}
 
-      <SinglePage/>
+      {/* <SinglePage/> */}
+
+      <BookingForm/>
     </div>
   )
 }
