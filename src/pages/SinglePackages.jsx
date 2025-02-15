@@ -1,18 +1,21 @@
 import React ,{useState, useEffect} from 'react'
 import { motion } from 'framer-motion';
 import { FaCar, FaUser, FaSuitcase, FaTicketAlt, FaUtensils, FaMoneyBill, FaMapMarkerAlt, FaClock, FaMountain, FaCalendarDay, FaHotel, FaCheck, FaTimes, FaHiking, FaChevronDown,  FaChevronUp,  FaArrowRight, FaMapMarkedAlt,FaExclamationTriangle} from 'react-icons/fa';
+import { LuPackage2 } from "react-icons/lu";
 import { FiMap } from "react-icons/fi";
 import K from '/images/khalti.png';
-import { fadeIn, containerVariants, itemVariants } from '../varient';
+import { fadeIn, containerVariants, itemVariants, titleAnimation } from '../varient';
 import { Loading } from '../components/Admin';
 import { useParams } from 'react-router-dom';
 import axios from "axios";
 import MainpageWrapper from '../components/MainpageWrapper';
 
+
+
 export default function SinglePage() {
   const { id } = useParams();
   const [openDay, setOpenDay] = useState(null);
-  const [singlePackage, setSinglePackages] = useState([]);
+  const [singlePackage, setSinglePackage] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -33,7 +36,7 @@ export default function SinglePage() {
           throw new Error("No packages found.");
         }
         console.log('Setting package data:', response.data);
-        setSinglePackages(response.data);
+        setSinglePackage(response.data);
       } catch (error) {
         setError(error.message || "Error fetching packages");
       } finally {
@@ -70,6 +73,29 @@ export default function SinglePage() {
       
       {/* Left Side - Scrollable Content */}
       <div className="lg:col-span-2 space-y-8">
+                <div className="mx-auto container
+                text-center border  py-9 flex  flex-row justify-center items-center gap-3 relative rounded-lg shadow-xl border-gray-300 bg-gradient-to-br from-yellow-200 to-purple-100">
+        
+                  <FaMapMarkerAlt className="text-red-500 text-4xl md:text-6xl animate-bounce" />
+        
+                  {/* Animated Title */}
+                  <h1 className="relative text-4xl md:text-6xl font-bold text-gray-900 flex items-center group py-3">
+                    {singlePackage.packageTitle.split("").map((char, index) => (
+                      <motion.span
+                        key={index}
+                        custom={index}
+                        initial="hidden"
+                        animate="show"
+                        variants={titleAnimation}
+                        className="relative transition-colors duration-300 group-hover:text-blue-500"
+                      >
+                        {char}
+                      </motion.span>
+                    ))}
+        
+                  </h1>
+                </div>
+        
         {/* Package Image */}
         <motion.div
           variants={fadeIn("up", 0.4)}
@@ -252,10 +278,10 @@ export default function SinglePage() {
           )}
         </div>
       </div>
-    </motion.div>
+        </motion.div>
 
         <div className="max-w-7xl mx-auto p-4">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Inclusions */}
         <motion.div
         
@@ -319,52 +345,63 @@ export default function SinglePage() {
             ))}
           </div>
         </motion.div>
-      </div>
-    </div>
-
+          </div>
+        </div>
 
       </div>
 
       {/* Right Side*/}
-
-      <div className="lg:col-span-1 lg:sticky lg:top-8 lg:h-screen lg:overflow-y-auto ">
-      <motion.div
-        variants={fadeIn("left", 0.6)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="booking-section  p-6 rounded-lg shadow-lg border bg-amber-100 border-gray-200"
-      >
-        <h3 className="text-2xl font-bold text-gray-900 mb-4 ">Booking Details</h3>
-        <div className="space-y-4">
-          <div className="price">
-            <p className="text-lg text-gray-700">
-              Price per Person: <span className="font-bold text-orange-500">NPR [Insert Price]</span>
-            </p>
-            <p className="text-lg text-gray-700 font-medium">Group Discount Available!</p>
-          </div>
-          <div className="captcha border p-4 rounded-lg bg-gray-100">
-            {/* Add your CAPTCHA component here */}
-            <p className="text-gray-700">CAPTCHA Placeholder</p>
-          </div>
-          <div className="payment-methods">
-            <h4 className="text-xl font-semibold text-gray-900 mb-3">Payment Methods</h4>
-            <ul className="space-y-3">
-
-              <li className="flex items-center text-gray-700 text-lg font-medium">
-                <img src={K} alt="Khalti" className="w-[50%] mr-2" /> Khalti
-              </li>
-
-            </ul>
-          </div>
-          <button
-            className="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none transition duration-300 shadow-md"
-          >
-            Book Now
-          </button>
-        </div>
-      </motion.div>
-    </div>
+            <div className="lg:col-span-1 lg:sticky lg:top-8 lg:h-screen lg:overflow-y-auto">
+              <motion.div
+                variants={fadeIn("left", 0.6)}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                className="booking-section p-8 rounded-lg shadow-xl border border-gray-200 bg-gradient-to-br from-yellow-100 to-purple-50"
+              >
+                <h3 className="text-3xl font-bold text-gray-900 mb-6">Booking Details</h3>
+                <div className="space-y-6">
+                  {/* Package Details */}
+                  <div className="price bg-white p-4 rounded-lg shadow-sm">
+                    <p className="text-xl font-bold text-gray-800 flex gap-2 items-center">
+                      <LuPackage2 className="w-6 h-6 text-blue-600" />
+                      {singlePackage.packageTitle}
+                    </p>
+                    <p className="text-lg text-gray-700 mt-3">
+                      Price per Person: <span className="font-bold text-4xl pt-3 text-blue-600">$ {singlePackage.packagePrice}</span>
+                    </p>
+                    <p className="text-lg text-gray-700 font-medium mt-3 bg-blue-100 px-3 py-2 rounded-lg">
+                      🎉 Group Discount Available! (applied upon arrival)
+                    </p>
+                  </div>
+      
+                  {/* CAPTCHA Section */}
+                  <div className="captcha border p-4 rounded-lg bg-white shadow-sm text-center">
+                    <p className="text-gray-700">Please complete the CAPTCHA to proceed.</p>
+                    {/* CAPTCHA Component Goes Here */}
+                  </div>
+      
+                  {/* Payment Methods */}
+                  <div className="payment-methods">
+                    <h4 className="text-2xl font-semibold text-gray-900 mb-4">Payment Methods</h4>
+                    <ul className="space-y-4">
+                      <li className="flex  justify-center items-center text-gray-700 text-lg font-medium bg-white px-4 py-3 rounded-lg shadow-sm">
+                        <img src={K} alt="Khalti" className="w-[50%] h-full mr-3 flex " /> 
+                      </li>
+                      {/* Add more payment methods if needed */}
+                    </ul>
+                  </div>
+      
+                  {/* Booking Button */}
+                  <button
+                    className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 focus:outline-none transition duration-300 shadow-lg transform hover:scale-105"
+                  >
+                    Confirm & Book Now
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+      
 
     </div>
     </MainpageWrapper>

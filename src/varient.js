@@ -46,3 +46,13 @@ export const formVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
   };
+
+  export const titleAnimation = {
+    hidden: { opacity: 0, x: -20 },
+    show: (i) => ({
+      opacity: 1,
+      x: 0,
+      transition: { type: "spring", stiffness: 100, damping: 25, duration: 0.1, delay: i * 0.1 },
+    }),
+  };
+  

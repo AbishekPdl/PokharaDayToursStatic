@@ -4,7 +4,7 @@ import { FaCar, FaUser, FaSuitcase, FaTicketAlt, FaUtensils, FaMoneyBill, FaMapM
 import { LuPackage2 } from "react-icons/lu";
 import { FiMap } from "react-icons/fi";
 import K from '/images/khalti.png';
-import { fadeIn, containerVariants, itemVariants } from '../varient';
+import { fadeIn, containerVariants, itemVariants, titleAnimation } from '../varient';
 import { Loading } from '../components/Admin';
 import { useParams } from 'react-router-dom';
 import axios from "axios";
@@ -17,13 +17,14 @@ export default function SingleActivities() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+
   const toggleDay = (day) => {
     setOpenDay(openDay === day ? null : day);
   };
 
   useEffect(() => {
-    const fetchPackages = async () => {
-      console.log('Starting fetch for package with ID:', id);
+    const fetchActivity = async () => {
+      console.log('Starting fetch for activity with ID:', id);
       setLoading(true);
       try {
         const response = await axios.get(`http://localhost:8086/api/v1/activities/${id}`);
@@ -31,18 +32,18 @@ export default function SingleActivities() {
 
         if (!response.data) {
           console.warn('Response data is empty or null');
-          throw new Error("No packages found.");
+          throw new Error("No activity found.");
         }
-        console.log('Setting package data:', response.data);
+        console.log('Setting activity data:', response.data);
         setSingleActivities(response.data);
       } catch (error) {
-        setError(error.message || "Error fetching packages");
+        setError(error.message || "Error fetching activity");
       } finally {
         setLoading(false);
       }
     };
 
-    fetchPackages();
+    fetchActivity();
   }, []);
 
   if (loading) {
@@ -60,24 +61,67 @@ export default function SingleActivities() {
     );
   }
 
+
+  // const parsedContent = parse(singleActivities.activitiesDescription, {
+  //   replace: (domNode) => {
+  //     if (domNode.name === 'h1') {
+  //       return <h1 className="text-4xl font-bold text-gray-900 mb-4">{domNode.children[0].data}</h1>;
+  //     }
+  //     if (domNode.name === 'h2') {
+  //       return <h2 className="text-3xl font-bold text-gray-900 mb-4">{domNode.children[0].data}</h2>;
+  //     }
+  //     if (domNode.name === 'p') {
+  //       return <p className="text-lg text-gray-700 mb-4">{domNode.children[0].data}</p>;
+  //     }
+  //     return domNode;
+  //   },
+  // });
+
+  // console.log("MY contents",parsedContent);
+  // console.log("MY raw contents", singleActivities.activitiesDescription);
+  
   return (
     <MainpageWrapper>
        {/* Banner Image */}
-  <div className="w-full h-[30vh] bg-cover bg-center relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/70" 
-       style={{ backgroundImage: 'url(/images/bg4.png)' }}>
-  </div>
-
-    <div className="package-details-container grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto px-4 py-8">
+    <div className="w-full h-[30vh] bg-cover bg-center relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/70" 
+        style={{ backgroundImage: 'url(/images/bg4.png)' }}>
+    </div>
+    
+    <div className="package-details-container grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto px-4 py-2 ">
       
       {/* Left Side - Scrollable Content */}
       <div className="lg:col-span-2 space-y-8">
-        {/* Package Image */}
+
+        <div className="mx-auto container
+        text-center border  py-9 flex  flex-row justify-center items-center gap-3 relative rounded-lg shadow-xl border-gray-300 bg-gradient-to-br from-yellow-200 to-purple-100">
+
+          <FaMapMarkerAlt className="text-red-500 text-4xl md:text-6xl animate-bounce" />
+
+          {/* Animated Title */}
+          <h1 className="relative text-4xl md:text-6xl font-bold text-gray-900 flex items-center group py-3">
+            {singleActivities.activitiesTitle.split("").map((char, index) => (
+              <motion.span
+                key={index}
+                custom={index}
+                initial="hidden"
+                animate="show"
+                variants={titleAnimation}
+                className="relative transition-colors duration-300 group-hover:text-blue-500"
+              >
+                {char}
+              </motion.span>
+            ))}
+
+          </h1>
+        </div>
+
+        {/* Activity Image */}
         <motion.div
           variants={fadeIn("up", 0.4)}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="package-image"
+          className="activity-image"
         >
           <img
             className="w-full h-96 object-cover rounded-lg shadow-md hover:scale-105 transition-transform duration-500"
@@ -85,6 +129,7 @@ export default function SingleActivities() {
             alt={singleActivities.activitiesImageUrl}
           />
         </motion.div>
+
 
         {/* Trip Information Section */}
         <motion.div
@@ -173,37 +218,39 @@ export default function SingleActivities() {
         </motion.div>
 
         <div className="bg-gray-50 p-6 rounded-lg shadow-sm">
-      <motion.div
-        variants={fadeIn("right", 0.2)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.5 }}
-        className="bg-white p-6 rounded-lg shadow-lg border border-gray-200"
-      >
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">{singleActivities.activitiesTitle} Overview</h2>
-        <p className="text-lg text-gray-700 mb-4">
-          Experience the best of travel with our exclusive package designed to provide comfort, adventure, and unforgettable memories. Our package ensures a hassle-free experience, covering all essential aspects of your journey.
-        </p>
-        
-        <p className="text-lg text-gray-700 mb-4">
-          This package offers premium accommodation, guided sightseeing tours, and luxurious transportation to make your trip seamless. Whether you're traveling solo or in a group, we tailor our services to fit your needs.
-        </p>
-        
-        <p className="text-lg text-gray-700 mb-4">
-          Explore breathtaking landscapes, historic landmarks, and vibrant cultures while enjoying world-class hospitality. Our well-planned itinerary ensures that you make the most out of your time, covering top attractions and hidden gems alike.
-        </p>
-        
-        <p className="text-lg text-gray-700 mb-4">
-          Safety and convenience are our top priorities. We provide expert guides, 24/7 customer support, and flexible options to cater to your preferences. Rest assured, our team is dedicated to making your trip an extraordinary experience.
-        </p>
-        
-        <button
-          className="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none transition duration-300 shadow-md"
-        >
-          Learn More
-        </button>
-      </motion.div>
-    </div>
+          <motion.div
+            variants={fadeIn("right", 0.2)}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.5 }}
+            className="bg-white p-6 rounded-lg shadow-lg border border-gray-200"
+          >
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">{singleActivities.activitiesTitle} Overview</h2>
+            {/* {parsedContent} */}
+            <p className="text-lg text-gray-700 mb-4">
+              Experience the best of travel with our exclusive package designed to provide comfort, adventure, and unforgettable memories. Our package ensures a hassle-free experience, covering all essential aspects of your journey.
+            </p>
+            
+            <p className="text-lg text-gray-700 mb-4">
+              This package offers premium accommodation, guided sightseeing tours, and luxurious transportation to make your trip seamless. Whether you're traveling solo or in a group, we tailor our services to fit your needs.
+            </p>
+            
+            <p className="text-lg text-gray-700 mb-4">
+              Explore breathtaking landscapes, historic landmarks, and vibrant cultures while enjoying world-class hospitality. Our well-planned itinerary ensures that you make the most out of your time, covering top attractions and hidden gems alike.
+            </p>
+            
+            <p className="text-lg text-gray-700 mb-4">
+              Safety and convenience are our top priorities. We provide expert guides, 24/7 customer support, and flexible options to cater to your preferences. Rest assured, our team is dedicated to making your trip an extraordinary experience.
+            </p>
+            
+             
+            <button
+              className="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none transition duration-300 shadow-md"
+            >
+              Learn More
+            </button>
+          </motion.div>
+        </div>
 
 
         {/* Itinerary */}
@@ -212,7 +259,7 @@ export default function SingleActivities() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.5 }}
-      className="package-itinerary"
+      className="activity-itinerary"
     >
       <h2 className="text-2xl font-bold text-gray-900 mb-1 flex items-center gap-4"><FiMap /> Travel Itinerary</h2>
       <div className='bg-blue-400 h-1 w-20 mb-9'></div>
@@ -253,75 +300,75 @@ export default function SingleActivities() {
           )}
         </div>
       </div>
-    </motion.div>
+        </motion.div>
 
         <div className="max-w-7xl mx-auto p-4">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Inclusions */}
-        <motion.div
-        
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={containerVariants}
-          className="bg-gradient-to-br from-green-50 to-blue-50 p-6 rounded-xl shadow-lg border border-green-100 hover:shadow-xl transition-shadow duration-300"
-        >
-          <div className="flex items-center space-x-3 mb-6">
-            <FaCheck className="text-3xl text-green-500" />
-            <h3 className="text-2xl font-bold text-gray-800">Package Includes</h3>
-          </div>
-          <div className="space-y-4">
-            {[
-              { icon: FaCar, text: "Transportation: Comfortable air-conditioned vehicle" },
-              { icon: FaUser, text: "Professional Guide: Knowledgeable guide throughout the tour" },
-              { icon: FaSuitcase, text: "Porter: Assistance with luggage if necessary" },
-              { icon: FaTicketAlt, text: "All Entry Fees: All entry fees for the listed sights" }
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Inclusions */}
+            <motion.div
+            
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={containerVariants}
+              className="bg-gradient-to-br from-green-50 to-blue-50 p-6 rounded-xl shadow-lg border border-green-100 hover:shadow-xl transition-shadow duration-300"
+            >
+              <div className="flex items-center space-x-3 mb-6">
+                <FaCheck className="text-3xl text-green-500" />
+                <h3 className="text-2xl font-bold text-gray-800">Activity Includes</h3>
+              </div>
+              <div className="space-y-4">
+                {[
+                  { icon: FaCar, text: "Transportation: Comfortable air-conditioned vehicle" },
+                  { icon: FaUser, text: "Professional Guide: Knowledgeable guide throughout the tour" },
+                  { icon: FaSuitcase, text: "Porter: Assistance with luggage if necessary" },
+                  { icon: FaTicketAlt, text: "All Entry Fees: All entry fees for the listed sights" }
 
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                className="flex items-center p-3 bg-white/70 rounded-lg hover:bg-white hover:shadow-md transition-all duration-300"
-              >
-                <item.icon className="text-xl text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-gray-700">{item.text}</span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+                ].map((item, index) => (
+                  <motion.div
+                    key={index}
+                    variants={itemVariants}
+                    className="flex items-center p-3 bg-white/70 rounded-lg hover:bg-white hover:shadow-md transition-all duration-300"
+                  >
+                    <item.icon className="text-xl text-green-500 mr-3 flex-shrink-0" />
+                    <span className="text-gray-700">{item.text}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
 
-        {/* Exclusions */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={containerVariants}
-          className="bg-gradient-to-br from-red-50 to-orange-50 p-6 rounded-xl shadow-lg border border-red-100 hover:shadow-xl transition-shadow duration-300"
-        >
-          <div className="flex items-center space-x-3 mb-6">
-            <FaTimes className="text-3xl text-red-500" />
-            <h3 className="text-2xl font-bold text-gray-800">Package Excludes</h3>
+            {/* Exclusions */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={containerVariants}
+              className="bg-gradient-to-br from-red-50 to-orange-50 p-6 rounded-xl shadow-lg border border-red-100 hover:shadow-xl transition-shadow duration-300"
+            >
+              <div className="flex items-center space-x-3 mb-6">
+                <FaTimes className="text-3xl text-red-500" />
+                <h3 className="text-2xl font-bold text-gray-800">Activity Excludes</h3>
+              </div>
+              <div className="space-y-4">
+                {[
+                  { icon: FaUtensils, text: "Meals: Any food or drink items not included in the tour" },
+                  { icon: FaMoneyBill, text: "Personal Expenses: Souvenirs, tips, etc." },
+                  { icon: FaMapMarkedAlt, text: "Sightseeing Routes: We may adjust the route based on your preferences" },
+                  { icon: FaExclamationTriangle, text: "Cancellations: We reserve the right to cancel the tour at any time without notice" }
+                ].map((item, index) => (
+                  <motion.div
+                    key={index}
+                    variants={itemVariants}
+                    className="flex items-center p-3 bg-white/70 rounded-lg hover:bg-white hover:shadow-md transition-all duration-300"
+                  >
+                    <item.icon className="text-xl text-red-500 mr-3 flex-shrink-0" />
+                    <span className="text-gray-700">{item.text}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
           </div>
-          <div className="space-y-4">
-            {[
-              { icon: FaUtensils, text: "Meals: Any food or drink items not included in the tour" },
-              { icon: FaMoneyBill, text: "Personal Expenses: Souvenirs, tips, etc." },
-              { icon: FaMapMarkedAlt, text: "Sightseeing Routes: We may adjust the route based on your preferences" },
-              { icon: FaExclamationTriangle, text: "Cancellations: We reserve the right to cancel the tour at any time without notice" }
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                className="flex items-center p-3 bg-white/70 rounded-lg hover:bg-white hover:shadow-md transition-all duration-300"
-              >
-                <item.icon className="text-xl text-red-500 mr-3 flex-shrink-0" />
-                <span className="text-gray-700">{item.text}</span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </div>
+        </div>
 
 
       </div>
