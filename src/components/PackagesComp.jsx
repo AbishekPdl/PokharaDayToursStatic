@@ -1,0 +1,107 @@
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { fadeIn } from '../varient';
+import axios from 'axios';
+import { Loading } from './Admin';
+
+export default function PackagesComp() {
+    const [packages, setPackages] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    // Data fetching effect
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axios.get("http://localhost:8086/api/v1/add-package");
+                console.log(response);
+                setPackages(response.data);
+            } catch (err) {
+                setError("Error fetching packages");
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchData();
+    }, []);
+
+    // Loading and error states
+    if (loading) return <div className="flex justify-center p-8">Loading...</div>;
+    if (error) return <div className="flex justify-center p-8 text-red-600">{error}</div>;
+
+    return (
+        <div className="container py-2 -mt-14">
+            <motion.div
+                variants={fadeIn("up", 0.2)}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.5 }}
+            >
+                <p className="section-subtitle font-bold">Popular Packages</p>
+                <motion.h2
+                    className="h2 section-title"
+                    variants={fadeIn("up", 0.4)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.5 }}
+                >
+                    Checkout Our Packages
+                </motion.h2>
+
+                <motion.p
+                    className="section-text"
+                    variants={fadeIn("up", 0.6)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, amount: 0.5 }}
+                >
+                    Discover our carefully curated travel packages designed to make your trip to Pokhara unforgettable. Whether you're seeking adventure, relaxation, or cultural experiences, we have the perfect itinerary for you.
+                </motion.p>
+            </motion.div>
+
+            <ul className="package-list">
+                {packages.slice(0,4).map((pkg, index) => (
+                    <motion.li
+                        key={pkg.id || index} 
+                        variants={fadeIn(index % 2 === 0 ? "right" : "left", 0.2)}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true, amount: 0.5 }}
+                    >
+                        <div className="package-card w-full h-[350px] flex flex-col overflow-hidden">
+
+                            <figure className="card-banner w-full h-[200px] overflow-hidden">
+                                <img src={`http://localhost:8086${pkg.packageImageUrl}`} 
+                                alt={pkg.packagetitle} 
+                                loading="lazy" 
+                                className="w-full h-full object-cover"
+                                />
+                            </figure>
+                            <div className="card-content">
+                                <h3 className="h3 card-title">{pkg.packageTitle}</h3>
+                                <p className="card-text">{pkg.packageTitleDescription}</p>
+                            </div>
+                            <div className="card-price">
+                                <div className="wrapper">
+                                    <p className="reviews">(24)reviews</p>
+                                    <div className="card-rating">
+                                        {[...Array(5)].map((_, i) => (
+                                            <span key={i}>★</span>
+                                        ))}
+                                    </div>
+                                </div>
+                                <p className="price">
+                                    ${pkg.packagePrice}
+                                    <span>/ per person</span>
+                                </p>
+                                <button className="btn btn-secondary">Book Now</button>
+                            </div>
+                        </div>
+                    </motion.li>
+                ))}
+            </ul>
+        </div>
+    );
+}

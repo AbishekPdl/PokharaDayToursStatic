@@ -2,34 +2,33 @@ import React from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Home from "./pages/Home"
 import Login from "./pages/Login";
-import {SuperPanel} from './pages/SuperPanel'
 import 'react-tooltip/dist/react-tooltip.css';
-import SinglePage from './pages/SinglePage';
-import BookingForm from './pages/BookingForm';
+import SinglePackages from './pages/SinglePackages';
+import BookingForm from './components/BookingForm';
 import Allpackage from './pages/Allpackage';
+import Allactivities from './pages/Allactivities';
+import SingleActivity from './pages/SingleActivity';
+import {SuperPanel} from "./pages/SuperPanel"
 function App() {
 
   return (
     <div className=''>
 
       <BrowserRouter>
-
       <Routes>
         <Route  path="/" element={<Home/>}/>
         <Route path="/login" element={<Login/>}/>
-        <Route path="/all-activities/:id" element={<SinglePage/>} />
-        <Route path="/all-activities" element={<Allpackage/>}/>
+        <Route path="/all-activities/:id" element={<SingleActivity/>} />
+        <Route path="/all-activities" element={<Allactivities/>}/>
+        <Route path="/all-packages/:id" element={<SinglePackages/>} />
+        <Route path="/all-packages" element={<Allpackage/>}/>
+        <Route path="/booking-form" element={<BookingForm/>}/>
       </Routes>
-
       </BrowserRouter>
       
       {/* <SuperPanel/> */}
 
-      {/* <SinglePage/> */}
-
-      {/* <BookingForm/> */}
-
-      {/* <Allpackage/> */}
+ 
     </div>
   )
 }

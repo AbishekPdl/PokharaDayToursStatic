@@ -46,6 +46,11 @@ export default function Allpackage() {
 
   return (
     <MainpageWrapper>
+                   {/* Banner Image */}
+        <div className="w-full h-[30vh] bg-cover bg-center relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/70" 
+            style={{ backgroundImage: 'url(/images/ff.jpeg)' }}>
+        </div>
+
         <div className="max-w-7xl mx-auto px-4 py-16 bg-gradient-to-b from-gray-50 to-white rounded-2xl">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {allPackage.map((pkg, id) => (
@@ -94,7 +99,7 @@ export default function Allpackage() {
           </motion.div>
         ))}
       </div>
-    </div>
+        </div>
     </MainpageWrapper>
 
   );

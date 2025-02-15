@@ -1,12 +1,12 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll } from 'framer-motion';
 import { fadeIn } from '../varient';
 import PopularCarousel from '../components/PopularCarousel';
+import PackagesComp from '../components/PackagesComp';
 
 function Travel() {
     const { scrollYProgress } = useScroll();
-
 
     return (
         <>
@@ -139,169 +139,29 @@ function Travel() {
                             viewport={{ once: true, amount: 0.5 }}>
                             <Link to="/all-activities">
                             <motion.button className="btn btn-primary -mb-4">
-                                More destinations
+                                More Activities
                                 </motion.button>
                                 </Link>
                             </motion.div>
+
                         </motion.div>
                     </section>
 
 
                     {/* - #PACKAGE */}
                     <section className="package  mb-1 " id="package">
-                        <div className="container py-2 -mt-14">
-                            <motion.div
-                                variants={fadeIn("up", 0.2)}
-                                initial="hidden"
-                                whileInView="show"
-                                viewport={{ once: true, amount: 0.5 }}
-                                
-                            >
-                                <p className="section-subtitle font-bold">Popular Packages</p>
-                                <motion.h2
-                                    className="h2 section-title"
-                                    variants={fadeIn("up", 0.4)}
-                                    initial="hidden"
-                                    whileInView="show"
-                                    viewport={{ once: true, amount: 0.5 }}
-                                >
-                                    Checkout Our Packages
-                                </motion.h2>
-
-                                <motion.p
-                                    className="section-text"
-                                    variants={fadeIn("up", 0.6)}
-                                    initial="hidden"
-                                    whileInView="show"
-                                    viewport={{ once: true, amount: 0.5 }}
-                                >
-                                    Discover our carefully curated travel packages designed to make your trip to Pokhara unforgettable. Whether you're seeking adventure, relaxation, or cultural experiences, we have the perfect itinerary for you.
-                                </motion.p>
-                            </motion.div>
-
-                            <ul className="package-list">
-                                {/* Package 1 */}
-                                <motion.li
-                                    variants={fadeIn("right", 0.2)}
-                                    initial="hidden"
-                                    whileInView="show"
-                                    viewport={{ once: true, amount: 0.5 }}
-                                >
-                                    <div className="package-card">
-                                        <figure className="card-banner">
-                                            <img src="/images/home/muktinath.jpg" alt="" loading="lazy" />
-                                        </figure>
-                                        <div className="card-content">
-                                            <h3 className="h3 card-title">Experience The Great Holiday On Beach</h3>
-                                            <p className="card-text">
-                                            Picture yourself basking in the sun, with the sound of waves in the background. Discover the perfect beach getaway, offering relaxation, adventure, and unforgettable moments by the sea.
-
-                                            </p>
-                                        </div>
-                                        <div className="card-price">
-                                            <div className="wrapper">
-                                                <p className="reviews">(25 reviews)</p>
-                                                <div className="card-rating">
-                                                    {[...Array(5)].map((_, i) => (
-                                                        <span key={i}>★</span>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                            <p className="price">
-                                                $550
-                                                <span>/ per person</span>
-                                            </p>
-                                            <button className="btn btn-secondary">Book Now</button>
-                                        </div>
-                                    </div>
-                                </motion.li>
-
-                                {/* Package 2 */}
-                                <motion.li
-                                    variants={fadeIn("left", 0.2)}
-                                    initial="hidden"
-                                    whileInView="show"
-                                    viewport={{ once: true, amount: 0.5 }}
-                                >
-                                    <div className="package-card">
-                                        <figure className="card-banner">
-                                            <img src="/images/home/mardi.jpg" alt="" loading="lazy" />
-                                        </figure>
-                                        <div className="card-content">
-                                            <h3 className="h3 card-title">Summer Holiday To The Oxolotan River</h3>
-                                            <p className="card-text">
-                                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque, cras, aspernatur.
-                                            </p>
-                                        </div>
-                                        <div className="card-price">
-                                            <div className="wrapper">
-                                                <p className="reviews">(20 reviews)</p>
-                                                <div className="card-rating">
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                </div>
-                                            </div>
-                                            <p className="price">
-                                                $520
-                                                <span>/ per person</span>
-                                            </p>
-                                            <button className="btn btn-secondary">Book Now</button>
-                                        </div>
-                                    </div>
-                                </motion.li>
-
-                                {/* Package 3 */}
-                                <motion.li
-                                    variants={fadeIn("right", 0.2)}
-                                    initial="hidden"
-                                    whileInView="show"
-                                    viewport={{ once: true, amount: 0.5 }}
-                                >
-                                    <div className="package-card">
-                                        <figure className="card-banner">
-                                            <img src="/images/home/annapurna.jpg" alt="" loading="lazy" />
-                                        </figure>
-                                        <div className="card-content">
-                                            <h3 className="h3 card-title">Santorini Island's Weekend Vacation</h3>
-                                            <p className="card-text">
-                                                Laoreet, voluptatum nihil dolor esse quaerat mattis explicabo maiores, est aliquet porttitor! Eaque, cras, aspernatur.
-                                            </p>
-                                        </div>
-                                        <div className="card-price">
-                                            <div className="wrapper">
-                                                <p className="reviews">(40 reviews)</p>
-                                                <div className="card-rating">
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                </div>
-                                            </div>
-                                            <p className="price">
-                                                $660
-                                                <span>/ per person</span>
-                                            </p>
-                                            <button className="btn btn-secondary">Book Now</button>
-                                        </div>
-                                    </div>
-                                </motion.li>
-
-                            </ul>
-
-                            <motion.button
-                                className="btn btn-primary -mb-5 "
-                                variants={fadeIn("up", 0.8)}
-                                initial="hidden"
-                                whileInView="show"
-                                viewport={{ once: true, amount: 0.5 }}
-                            >
+                        <PackagesComp/>
+                        <motion.div 
+                            variants={fadeIn("up", 0.8)} 
+                            initial="hidden" 
+                            whileInView="show" 
+                            viewport={{ once: true, amount: 0.5 }}>
+                            <Link to="/all-packages">
+                            <motion.button className="btn btn-primary -mb-4">
                                 View All Packages
                             </motion.button>
-                        </div>
+                            </Link>
+                        </motion.div>
                     </section>
 
                     {/* #GALLERY */}

@@ -1,6 +1,7 @@
 import React ,{useState, useEffect} from 'react'
 import { motion } from 'framer-motion';
 import { FaCar, FaUser, FaSuitcase, FaTicketAlt, FaUtensils, FaMoneyBill, FaMapMarkerAlt, FaClock, FaMountain, FaCalendarDay, FaHotel, FaCheck, FaTimes, FaHiking, FaChevronDown,  FaChevronUp,  FaArrowRight, FaMapMarkedAlt,FaExclamationTriangle} from 'react-icons/fa';
+import { LuPackage2 } from "react-icons/lu";
 import { FiMap } from "react-icons/fi";
 import K from '/images/khalti.png';
 import { fadeIn, containerVariants, itemVariants } from '../varient';
@@ -33,7 +34,7 @@ export default function SingleActivities() {
           throw new Error("No packages found.");
         }
         console.log('Setting package data:', response.data);
-        setsingleActivities(response.data);
+        setSingleActivities(response.data);
       } catch (error) {
         setError(error.message || "Error fetching packages");
       } finally {
@@ -80,8 +81,8 @@ export default function SingleActivities() {
         >
           <img
             className="w-full h-96 object-cover rounded-lg shadow-md hover:scale-105 transition-transform duration-500"
-            src={`http://localhost:8086${singleActivities.packageImageUrl}`}
-            alt="Pokhara Day Tour"
+            src={`http://localhost:8086${singleActivities.activitiesImageUrl}`}
+            alt={singleActivities.activitiesImageUrl}
           />
         </motion.div>
 
@@ -101,7 +102,7 @@ export default function SingleActivities() {
               <FaClock className="text-blue-500 mr-3 text-2xl" />
               <div>
                 <p className="text-lg font-semibold text-gray-700">Trip Duration</p>
-                <p className="text-gray-600">{singleActivities.packageDuration} hours</p>
+                <p className="text-gray-600">{singleActivities.activitiesDuration} hours</p>
               </div>
             </div>
 
@@ -119,7 +120,7 @@ export default function SingleActivities() {
               <FaCalendarDay className="text-blue-500 mr-3 text-2xl" />
               <div>
                 <p className="text-lg font-semibold text-gray-700">Trip Type</p>
-                <p className="text-gray-600">Tour</p>
+                <p className="text-gray-600">Activities</p>
               </div>
             </div>
 
@@ -128,7 +129,7 @@ export default function SingleActivities() {
               <FaMapMarkerAlt className="text-blue-500 mr-3 text-2xl" />
               <div>
                 <p className="text-lg font-semibold text-gray-700">Destination</p>
-                <p className="text-gray-600">{singleActivities.destination}</p>
+                <p className="text-gray-600">{singleActivities.activitiesDestination}</p>
               </div>
             </div>
 
@@ -179,7 +180,7 @@ export default function SingleActivities() {
         viewport={{ once: true, amount: 0.5 }}
         className="bg-white p-6 rounded-lg shadow-lg border border-gray-200"
       >
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">{singleActivities.packageTitle} Overview</h2>
+        <h2 className="text-3xl font-bold text-gray-900 mb-4">{singleActivities.activitiesTitle} Overview</h2>
         <p className="text-lg text-gray-700 mb-4">
           Experience the best of travel with our exclusive package designed to provide comfort, adventure, and unforgettable memories. Our package ensures a hassle-free experience, covering all essential aspects of your journey.
         </p>
@@ -327,44 +328,57 @@ export default function SingleActivities() {
 
       {/* Right Side*/}
 
-      <div className="lg:col-span-1 lg:sticky lg:top-8 lg:h-screen lg:overflow-y-auto ">
-      <motion.div
-        variants={fadeIn("left", 0.6)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="booking-section  p-6 rounded-lg shadow-lg border bg-amber-100 border-gray-200"
-      >
-        <h3 className="text-2xl font-bold text-gray-900 mb-4 ">Booking Details</h3>
-        <div className="space-y-4">
-          <div className="price">
-            <p className="text-lg text-gray-700">
-              Price per Person: <span className="font-bold text-orange-500">NPR [Insert Price]</span>
-            </p>
-            <p className="text-lg text-gray-700 font-medium">Group Discount Available!</p>
-          </div>
-          <div className="captcha border p-4 rounded-lg bg-gray-100">
-            {/* Add your CAPTCHA component here */}
-            <p className="text-gray-700">CAPTCHA Placeholder</p>
-          </div>
-          <div className="payment-methods">
-            <h4 className="text-xl font-semibold text-gray-900 mb-3">Payment Methods</h4>
-            <ul className="space-y-3">
+      <div className="lg:col-span-1 lg:sticky lg:top-8 lg:h-screen lg:overflow-y-auto">
+        <motion.div
+          variants={fadeIn("left", 0.6)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="booking-section p-8 rounded-lg shadow-xl border border-gray-200 bg-gradient-to-br from-yellow-100 to-purple-50"
+        >
+          <h3 className="text-3xl font-bold text-gray-900 mb-6">Booking Details</h3>
+          <div className="space-y-6">
+            {/* Activity Details */}
+            <div className="price bg-white p-4 rounded-lg shadow-sm">
+              <p className="text-xl font-bold text-gray-800 flex gap-2 items-center">
+                <LuPackage2 className="w-6 h-6 text-blue-600" />
+                {singleActivities.activitiesTitle}
+              </p>
+              <p className="text-lg text-gray-700 mt-3">
+                Price per Person: <span className="font-bold text-4xl pt-3 text-blue-600">$ {singleActivities.activitiesPrice}</span>
+              </p>
+              <p className="text-lg text-gray-700 font-medium mt-3 bg-blue-100 px-3 py-2 rounded-lg">
+                🎉 Group Discount Available! (applied upon arrival)
+              </p>
+            </div>
 
-              <li className="flex items-center text-gray-700 text-lg font-medium">
-                <img src={K} alt="Khalti" className="w-[50%] mr-2" /> Khalti
-              </li>
+            {/* CAPTCHA Section */}
+            <div className="captcha border p-4 rounded-lg bg-white shadow-sm text-center">
+              <p className="text-gray-700">Please complete the CAPTCHA to proceed.</p>
+              {/* CAPTCHA Component Goes Here */}
+            </div>
 
-            </ul>
+            {/* Payment Methods */}
+            <div className="payment-methods">
+              <h4 className="text-2xl font-semibold text-gray-900 mb-4">Payment Methods</h4>
+              <ul className="space-y-4">
+                <li className="flex  justify-center items-center text-gray-700 text-lg font-medium bg-white px-4 py-3 rounded-lg shadow-sm">
+                  <img src={K} alt="Khalti" className="w-[50%] h-full mr-3 flex " /> 
+                </li>
+                {/* Add more payment methods if needed */}
+              </ul>
+            </div>
+
+            {/* Booking Button */}
+            <button
+              className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 focus:outline-none transition duration-300 shadow-lg transform hover:scale-105"
+            >
+              Confirm & Book Now
+            </button>
           </div>
-          <button
-            className="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none transition duration-300 shadow-md"
-          >
-            Book Now
-          </button>
-        </div>
-      </motion.div>
-    </div>
+        </motion.div>
+      </div>
+
 
     </div>
     </MainpageWrapper>

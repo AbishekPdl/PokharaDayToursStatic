@@ -46,6 +46,10 @@ export default function allActivities() {
 
   return (
     <MainpageWrapper>
+             {/* Banner Image */}
+        <div className="w-full h-[30vh] bg-cover bg-center relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/70" 
+            style={{ backgroundImage: 'url(/images/h2.jpg)' }}>
+        </div>
         <div className="max-w-7xl mx-auto px-4 py-16 bg-gradient-to-b from-gray-50 to-white rounded-2xl">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {allActivities.map((act, id) => (
@@ -59,23 +63,23 @@ export default function allActivities() {
             {/* Image */}
             <div className="relative aspect-w-16 aspect-h-12 overflow-hidden">
               <img
-                src={`http://localhost:8086${act.packageImageUrl}`}
-                alt={act.packageTitle}
+                src={`http://localhost:8086${act.activitiesImageUrl}`}
+                alt={act.activitiesTitle}
                 className="w-full h-56 object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               {/* Price */}
               <div className="absolute top-4 right-4 bg-white/90 px-4 py-2 rounded-full shadow-lg transform translate-x-8 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500">
-                <span className="font-bold text-blue-600">${act.packagePrice.toFixed(2)}</span>
-                <span className="text-sm text-gray-600"> / {act.packageDuration} days</span>
+                <span className="font-bold text-blue-600">${act.activitiesPrice.toFixed(2)}</span>
+                <span className="text-sm text-gray-600"> / {act.activitiesDuration} days</span>
               </div>
             </div>
             {/* Content */}
             <div className="p-6">
               <div className="flex items-center justify-between mb-3">
                 <span className="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-sm font-medium">
-                  {act.destination}
+                  {act.activitiesDestination}
                 </span>
                 <div className="flex gap-1 text-yellow-400">
                   {[...Array(5)].map((_, i) => (
@@ -84,7 +88,7 @@ export default function allActivities() {
                 </div>
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">
-                {act.packageTitle}
+                {act.activitiesTitle}
               </h3>
               <p className="text-gray-600 text-sm mb-4 line-clamp-2" dangerouslySetInnerHTML={{ __html: act.packageDescription }} />
               <button className="w-full py-3 bg-gray-100 text-gray-700 rounded-xl font-medium group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 transform group-hover:scale-105">
@@ -94,7 +98,7 @@ export default function allActivities() {
           </motion.div>
         ))}
       </div>
-    </div>
+        </div>
     </MainpageWrapper>
 
   );

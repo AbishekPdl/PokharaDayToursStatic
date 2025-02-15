@@ -87,7 +87,7 @@ const prevSlide = () => {
 
 // Loading and error states
 if (loading) return <div className="flex justify-center p-8">Loading...</div>;
-if (error) return <div className="flex justify-center p-8 text-red-600">{error}</div>;
+if (error) return <div className="flex justify-center p-8 text-red-600"> <Loading/>{error}</div>;
 
 
 
@@ -160,7 +160,7 @@ return (
                         <span className="font-bold text-blue-600">
                           ${act.activitiesPrice.toFixed(2)}
                         </span>
-                        <span className="text-sm text-gray-600"> / {act.packageDuration} days</span>
+                        <span className="text-sm text-gray-600"> / {act.activitiesDuration} days</span>
                       </div>
                     </div>
                     
@@ -169,7 +169,7 @@ return (
                       {/* Location & Rating */}
                       <div className="flex items-center justify-between mb-3">
                         <span className="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-sm font-medium">
-                          {act.destination}
+                          {act.activitiesDestination}
                         </span>
                         <div className="flex gap-1 text-yellow-400">
                            {[...Array(5)].map((_, i) => (
