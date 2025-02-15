@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
@@ -89,6 +89,17 @@ const AddActivities = ({showAddActivities, setShowAddActivities , setReloadTrigg
     console.log(formData);
   };
 
+  useEffect(() => {
+    if (showAddActivities) {
+      document.body.style.overflow = 'hidden'; 
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+  
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [showAddActivities]);
 
   return (
     <div className={`  w-full h-full fixed top-20 lg:top-0 left-0 ${showAddActivities ? 'scale-100' :'scale-0'} flex justify-center items-center transition-all duration-500 origin-top-right  z-10`}>

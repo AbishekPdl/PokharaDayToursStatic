@@ -9,6 +9,7 @@ import { Loading } from '../components/Admin';
 import { useParams } from 'react-router-dom';
 import axios from "axios";
 import MainpageWrapper from '../components/MainpageWrapper';
+import BookingForm from '../components/BookingForm';
 
 
 
@@ -18,6 +19,7 @@ export default function SinglePage() {
   const [singlePackage, setSinglePackage] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showBookingForm, setShowBookingForm] = useState(false);  
 
   const toggleDay = (day) => {
     setOpenDay(openDay === day ? null : day);
@@ -394,10 +396,12 @@ export default function SinglePage() {
       
                   {/* Booking Button */}
                   <button
+                  onClick={()=>setShowBookingForm(true)}
                     className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 focus:outline-none transition duration-300 shadow-lg transform hover:scale-105"
                   >
                     Confirm & Book Now
                   </button>
+                  <BookingForm setShowBookingForm={setShowBookingForm} showBookingForm={showBookingForm}/>
                 </div>
               </motion.div>
             </div>

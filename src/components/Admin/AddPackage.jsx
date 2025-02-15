@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
@@ -87,6 +87,18 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
     }
     console.log(formData);
   };
+
+  useEffect(() => {
+    if (showAddPackage) {
+      document.body.style.overflow = 'hidden'; 
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+  
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [showAddPackage]);
 
 
   return (

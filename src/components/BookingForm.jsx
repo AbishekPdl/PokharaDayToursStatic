@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaUser, FaEnvelope, FaUsers, FaCalendarAlt, FaClock, FaGlobe, FaCar, FaCommentAlt } from 'react-icons/fa';
 import { fadeIn, itemVariants, formVariants } from '../varient';
+import { MdClose } from 'react-icons/md';
 
-const BookingForm = () => {
+const BookingForm = ({showBookingForm, setShowBookingForm}) => {
   const countries = [
     "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", 
     "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", 
@@ -57,21 +58,38 @@ const BookingForm = () => {
     ""
   };
 
-
+  useEffect(() => {
+    if (showBookingForm) {
+      document.body.style.overflow = 'hidden'; 
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+  
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [showBookingForm]);
 
   return (
-    <motion.div 
+    <div className={`w-full h-full fixed top-20 lg:top-0 left-0 ${showBookingForm ? 'scale-100' :'scale-0'} flex justify-center items-center transition-all duration-500 origin-top-right  z-20`}>
+
+      <div>
+         <motion.div 
       initial="hidden"
       animate="visible"
       variants={formVariants}
-      className="max-w-4xl mx-auto p-6 bg-gradient-to-br from-white to-blue-50 rounded-2xl mt-6 shadow-2xl border border-blue-100"
+      className={`max-w-4xl relative mx-auto p-6 bg-gradient-to-br from-white to-blue-50 rounded-2xl mt-6 shadow-2xl border border-blue-100`}
     >
+      <button onClick={()=>setShowBookingForm(false)} 
+      className='absolute top-5 right-5 my-auto transition-transform duration-200 hover:scale-90 hover:bg-gray-200 p-2 rounded-full'><MdClose/>
+      </button>
       <motion.h2 
         variants={itemVariants}
         className="text-3xl font-bold text-center mb-6 text-gray-800 border-b-2 border-blue-200 pb-3"
       >
         Confirm Your Booking
       </motion.h2>
+      
       
       <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4">
         {/* Name Fields */}
@@ -246,7 +264,11 @@ const BookingForm = () => {
           </button>
         </motion.div>
       </form>
-    </motion.div>
+      </motion.div>
+      </div>
+   
+    </div>
+
   );
 };
 

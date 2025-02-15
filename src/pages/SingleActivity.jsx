@@ -9,6 +9,7 @@ import { Loading } from '../components/Admin';
 import { useParams } from 'react-router-dom';
 import axios from "axios";
 import MainpageWrapper from '../components/MainpageWrapper';
+import BookingForm from '../components/BookingForm';
 
 export default function SingleActivities() {
   const { id } = useParams();
@@ -16,6 +17,7 @@ export default function SingleActivities() {
   const [singleActivities, setSingleActivities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showBookingForm, setShowBookingForm] = useState(false);
 
 
   const toggleDay = (day) => {
@@ -409,8 +411,8 @@ export default function SingleActivities() {
             <div className="payment-methods">
               <h4 className="text-2xl font-semibold text-gray-900 mb-4">Payment Methods</h4>
               <ul className="space-y-4">
-                <li className="flex  justify-center items-center text-gray-700 text-lg font-medium bg-white px-4 py-3 rounded-lg shadow-sm">
-                  <img src={K} alt="Khalti" className="w-[50%] h-full mr-3 flex " /> 
+                <li className="flex  justify-center items-center text-gray-700 text-lg font-medium bg-white  py-6 rounded-lg shadow-sm">
+                  <img src={K} alt="Khalti" className="w-[50%] h-full mr-3 flex animate-bounce" /> 
                 </li>
                 {/* Add more payment methods if needed */}
               </ul>
@@ -418,10 +420,12 @@ export default function SingleActivities() {
 
             {/* Booking Button */}
             <button
-              className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 focus:outline-none transition duration-300 shadow-lg transform hover:scale-105"
+            onClick={()=>setShowBookingForm(true)}
+            className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 focus:outline-none transition duration-300 shadow-lg transform hover:scale-105"
             >
               Confirm & Book Now
             </button>
+            <BookingForm setShowBookingForm={setShowBookingForm} showBookingForm={showBookingForm}/>
           </div>
         </motion.div>
       </div>
