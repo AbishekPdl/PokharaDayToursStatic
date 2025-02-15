@@ -7,6 +7,7 @@ import PopularCarousel from '../components/PopularCarousel';
 function Travel() {
     const { scrollYProgress } = useScroll();
 
+
     return (
         <>
             <main>
@@ -15,7 +16,7 @@ function Travel() {
                                 style={{
                                     scaleX:scrollYProgress
                                 }}
-                                className="w-full h-2 bg-blue-600 mx-auto rounded-full  fixed top-0 left-0"></motion.div>
+                                className="w-full h-2 bg-blue-600 mx-auto rounded-full  fixed top-0 left-0 "></motion.div>
 
                     {/* #HERO */}
                     <section className="hero" id="home">
@@ -145,6 +146,7 @@ function Travel() {
                         </motion.div>
                     </section>
 
+
                     {/* - #PACKAGE */}
                     <section className="package  mb-1 " id="package">
                         <div className="container py-2 -mt-14">
@@ -200,11 +202,9 @@ function Travel() {
                                             <div className="wrapper">
                                                 <p className="reviews">(25 reviews)</p>
                                                 <div className="card-rating">
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
-                                                    <ion-icon name="star"></ion-icon>
+                                                    {[...Array(5)].map((_, i) => (
+                                                        <span key={i}>★</span>
+                                                    ))}
                                                 </div>
                                             </div>
                                             <p className="price">

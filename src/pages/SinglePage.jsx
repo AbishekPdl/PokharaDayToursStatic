@@ -62,7 +62,7 @@ export default function SinglePage() {
   return (
     <MainpageWrapper>
        {/* Banner Image */}
-  <div className="w-full h-96 bg-cover bg-center rounded-lg shadow-md mb-8 relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/50" 
+  <div className="w-full h-[30vh] bg-cover bg-center relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/70" 
        style={{ backgroundImage: 'url(/images/bg4.png)' }}>
   </div>
 

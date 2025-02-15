@@ -16,7 +16,7 @@ const [scrollLeft, setScrollLeft] = useState(0);
 const [isPaused, setIsPaused] = useState(false);
 const [loading, setLoading] = useState(true);
 const [error, setError] = useState(null);
-const [packages, setPackages] = useState([]);
+const [activities, setActivities] = useState([]);
 
 // Refs after state
 const carouselRef = useRef(null);
@@ -25,10 +25,10 @@ const carouselRef = useRef(null);
 useEffect(() => {
   const fetchData = async () => {
     try {
-      const response = await axios.get("http://localhost:8086/api/v1/add-package");
-      setPackages(response.data);
+      const response = await axios.get("http://localhost:8086/api/v1/activities");
+      setActivities(response.data);
     } catch (err) {
-      setError("Error fetching packages");
+      setError("Error fetching activities");
       console.error(err);
     } finally {
       setLoading(false);
@@ -39,16 +39,16 @@ useEffect(() => {
 
 // Auto-slide effect
 useEffect(() => {
-  if (isPaused || isDragging || packages.length === 0) return;
+  if (isPaused || isDragging || activities.length === 0) return;
   
   const interval = setInterval(() => {
     if (!isDragging) {
-      setCurrentIndex((prev) => (prev + 1) % packages.length);
+      setCurrentIndex((prev) => (prev + 1) % activities.length);
     }
   }, 3000);
   
   return () => clearInterval(interval);
-}, [isDragging, isPaused, packages.length]);
+}, [isDragging, isPaused, activities.length]);
 
 // Event handlers
 const handleDragStart = (e) => {
@@ -70,17 +70,17 @@ const handleDragMove = (e) => {
 };
 
 const nextSlide = () => {
-  if (isAnimating || packages.length === 0) return;
+  if (isAnimating || activities.length === 0) return;
   setIsAnimating(true);
-  setCurrentIndex((prev) => (prev + 1) % packages.length);
+  setCurrentIndex((prev) => (prev + 1) % activities.length);
   setTimeout(() => setIsAnimating(false), 500);
 };
 
 const prevSlide = () => {
-  if (isAnimating || packages.length === 0) return;
+  if (isAnimating || activities.length === 0) return;
   setIsAnimating(true);
   setCurrentIndex((prev) => 
-    (prev - 1 + packages.length) % packages.length
+    (prev - 1 + activities.length) % activities.length
   );
   setTimeout(() => setIsAnimating(false), 500);
 };
@@ -133,7 +133,7 @@ return (
                 transform: `translateX(-${currentIndex * (100 / 3)}%)`,
               }}
             >
-            {packages.map((pkg, id) => (
+            {activities.map((act, id) => (
                 <div 
                   key={id}
                   className="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-4 transform transition-all duration-500"
@@ -143,8 +143,8 @@ return (
                     {/* Image Container */}
                     <div className="relative aspect-w-16 aspect-h-12 overflow-hidden">
                       <img 
-                        src={`http://localhost:8086${pkg.packageImageUrl}`}
-                        alt={pkg.packageTitle}
+                        src={`http://localhost:8086${act.activitiesImageUrl}`}
+                        alt={act.activitiesImageUrl}
                         className="w-full h-56 object-cover transform group-hover:scale-110 
                                   transition-transform duration-700 ease-out"
                         loading="lazy"
@@ -158,9 +158,9 @@ return (
                                       shadow-lg transform translate-x-8 opacity-0 group-hover:translate-x-0 
                                       group-hover:opacity-100 transition-all duration-500">
                         <span className="font-bold text-blue-600">
-                          ${pkg.packagePrice.toFixed(2)}
+                          ${act.activitiesPrice.toFixed(2)}
                         </span>
-                        <span className="text-sm text-gray-600"> / {pkg.packageDuration} days</span>
+                        <span className="text-sm text-gray-600"> / {act.packageDuration} days</span>
                       </div>
                     </div>
                     
@@ -169,7 +169,7 @@ return (
                       {/* Location & Rating */}
                       <div className="flex items-center justify-between mb-3">
                         <span className="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-sm font-medium">
-                          {pkg.destination}
+                          {act.destination}
                         </span>
                         <div className="flex gap-1 text-yellow-400">
                            {[...Array(5)].map((_, i) => (
@@ -181,14 +181,18 @@ return (
                       {/* Title */}
                       <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 
                                   transition-colors duration-300">
-                        {pkg.packageTitle}
+                        {act.activitiesTitle}
                       </h3>
                       
                       {/* Description (renders HTML properly) */}
-                      <p 
+                      {/* <p 
                         className="text-gray-600 text-sm mb-4 line-clamp-2"
-                        dangerouslySetInnerHTML={{ __html: pkg.packageDescription }}
-                      />
+                        dangerouslySetInnerHTML={{ __html: act.packageDescription }}
+                      /> */}
+                      <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                        {act.activitiesTitleDescription}
+                      </p>
+
 
                       {/* Action Button */}
                       <button className="w-full py-3 bg-gray-100 text-gray-700 rounded-xl font-medium
@@ -217,11 +221,11 @@ return (
 
       {/* Dots Navigation */}
       <div className="flex justify-center mt-8 gap-2">
-        {packages.map((_, idx) => (
+        {activities.map((_, idx) => (
           <button
             key={idx}
             className={`w-2 h-2 rounded-full transition-all duration-300 
-                       ${currentIndex % packages.length === idx 
+                       ${currentIndex % activities.length === idx 
                          ? 'w-6 bg-blue-600' 
                          : 'bg-gray-300 hover:bg-gray-400'}`}
             onClick={() => setCurrentIndex(idx)}
