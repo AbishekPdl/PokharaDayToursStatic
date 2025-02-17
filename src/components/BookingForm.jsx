@@ -153,30 +153,24 @@ const BookingForm = ({showBookingForm, setShowBookingForm}) => {
               className="w-full pl-10 pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md"
             />
           </div>
-          <div className="relative group">
-            <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-              <FaCalendarAlt className="text-blue-500 group-hover:text-blue-600 transition-colors" />
+
+          <div className=" flex items-center w-[400px] space-x-2">
+            <label htmlFor="arrivalDate" className="text-gray-400 ">Arrival Date:</label>
+            <div className="relative group">
+              <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                <FaCalendarAlt className="text-blue-500 group-hover:text-blue-600 transition-colors" />
+              </div>
+              <input 
+                type="date"
+                id="arrivalDate"
+                name="arrivalDate"
+                value={formData.arrivalDate}
+                onChange={handleChange}
+                className="pl-10  pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md min-w-[300px]"
+              />
             </div>
-            <input 
-              type="date"
-              name="arrivalDate"
-              value={formData.arrivalDate}
-              onChange={handleChange}
-              className="w-full pl-10 pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md"
-            />
           </div>
-          <div className="relative group">
-            <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-              <FaClock className="text-blue-500 group-hover:text-blue-600 transition-colors" />
-            </div>
-            <input 
-              type="time"
-              name="arrivalTime"
-              value={formData.arrivalTime}
-              onChange={handleChange}
-              className="w-full pl-10 pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md"
-            />
-          </div>
+
         </motion.div>
 
         {/* Country Selection */}

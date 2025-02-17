@@ -15,7 +15,7 @@ function App() {
   return (
     <div className=''>
 
-      {/* <BrowserRouter>
+      <BrowserRouter>
       <Routes>
         <Route  path="/" element={<Home/>}/>
         <Route path="/login" element={<Login/>}/>
@@ -25,9 +25,9 @@ function App() {
         <Route path="/all-packages" element={<Allpackage/>}/>
         <Route path="/booking-form" element={<BookingForm/>}/>
       </Routes>
-      </BrowserRouter> */}
+      </BrowserRouter>
       
-      <SuperPanel/>
+      {/* <SuperPanel/> */}
 
  
     </div>

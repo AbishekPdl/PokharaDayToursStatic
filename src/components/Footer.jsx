@@ -3,7 +3,7 @@ import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'; // Impo
 
 function Footer() {
     return (
-        <>
+        <div className=''>
             <footer className="footer">
 
                 <div className="footer-top">
@@ -21,9 +21,9 @@ function Footer() {
 
                         </div>
 
-                        <div className="footer-contact">
+                        <div className="footer-contact ">
 
-                            <h4 className="contact-title text-xl md:text-2xl">Contact Us</h4>
+                            <h4 className="contact-title text-xl md:text-2xl ">Contact Us</h4>
 
                             <p className="contact-text text-lg md:text-xl">
                                 Feel free to contact us for any inquiries!
@@ -94,7 +94,7 @@ function Footer() {
                 </div>
 
             </footer>
-        </>
+        </div>
     );
 }
 
