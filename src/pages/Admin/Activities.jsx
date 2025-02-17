@@ -133,9 +133,8 @@ const Activities = () => {
         <table className="min-w-full table-auto border-collapse">
           <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white">
             <tr>
-              <th className="px-6 py-3 border-b text-center">Activities ID</th>
+              <th className="px-6 py-3 border-b text-center">Activities</th>
               <th className="px-6 py-3 border-b text-center">Title</th>
-              <th className="px-6 py-3 border-b text-center">Title Description</th>
               <th className="px-6 py-3 border-b text-center">Price</th>
               <th className="px-6 py-3 border-b text-center">Duration (Days)</th>
               <th className="px-6 py-3 border-b text-center">Destination</th>
@@ -149,9 +148,8 @@ const Activities = () => {
                 key={act.activitiesId} 
                 className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${index % 2 === 0 ? "bg-gray-50" : "bg-white"}`}
               >
-                <td className="px-6 py-3 border-b text-center">{act.activitiesId}</td>
+                <td className="px-6 py-3 border-b text-center">{index+1}</td>
                 <td className="px-6 py-3 border-b text-center">{act.activitiesTitle}</td>
-                <td className="px-6 py-3 border-b text-center text-sm sm:text-base">{act.activitiesTitleDescription}</td>
                 <td className="px-6 py-3 border-b text-center">{act.activitiesPrice}</td>
                 <td className="px-6 py-3 border-b text-center">{act.activitiesDuration}</td>
                 <td className="px-6 py-3 border-b text-center">{act.activitiesDestination}</td>

@@ -10,8 +10,8 @@ import { useParams } from 'react-router-dom';
 import axios from "axios";
 import MainpageWrapper from '../components/MainpageWrapper';
 import BookingForm from '../components/BookingForm';
-
-
+import parse from 'html-react-parser';
+import * as cheerio from 'cheerio';
 
 export default function SinglePage() {
   const { id } = useParams();
@@ -21,9 +21,193 @@ export default function SinglePage() {
   const [error, setError] = useState(null);
   const [showBookingForm, setShowBookingForm] = useState(false);  
 
+
+  const [parsedContent, setParsedContent] = useState(null);
+    const [itineraryParsedContent, setItineraryParsedContent] = useState(null);
+  
+    
+    useEffect(() => {
+      if (singlePackage?.packageDescription) {
+        try {
+          const cleanContent = singlePackage.packageDescription.toString();
+          const parsed = parse(cleanContent, {
+            replace: (domNode) => {
+              if (!domNode.name) return;
+  
+              // Helper function to render children properly
+              const renderChildren = (node) => {
+                if (!node.children) return null;
+                
+                return node.children.map((child, index) => {
+                  if (child.type === 'text') return child.data;
+                  
+                  if (child.name) {
+                    switch (child.name) {
+                      case 'strong':
+                        return (
+                          <strong key={index} className="font-bold">
+                            {renderChildren(child)}
+                          </strong>
+                        );
+                      case 'br':
+                        return <br key={index} />;
+                      default:
+                        return renderChildren(child);
+                    }
+                  }
+                  
+                  if (typeof child === 'string') return child;
+                  return null;
+                });
+              };
+  
+              // Wrap each element with motion.custom
+              switch (domNode.name) {
+                case 'h1':
+                  return (
+                    <motion.h1
+                    variants={fadeIn("down", 0.5)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true }}
+                      className="text-3xl font-bold text-gray-600 mt-5 mb-3 border-b-2 border-blue-100 pb-2 transition-colors duration-300 hover:text-blue-500"
+                    >
+                      {renderChildren(domNode)}
+                    </motion.h1>
+                  );
+                case 'h2':
+                  return (
+                    <motion.h2
+                    variants={fadeIn("left", 0.5)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true }}
+                      className="text-xl font-semibold text-gray-600 mt-4 pb-2 transition-colors duration-300 hover:text-blue-500"
+                    >
+                      {renderChildren(domNode)}
+                    </motion.h2>
+                  );
+                case 'p':
+                  return (
+                    <motion.p
+                    variants={fadeIn("right", 0.7)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true }}
+                      className="text-lg text-gray-500 mb-4 leading-relaxed hover:text-gray-800 "
+                    >
+                      {renderChildren(domNode)}
+                    </motion.p>
+                  );
+                case 'ul':
+                  return (
+                    <motion.ul
+                    variants={fadeIn("left", 0.4)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true }}
+                      className="list-disc pl-6 mb-4 text-gray-700"
+                    >
+                      {renderChildren(domNode)}
+                    </motion.ul>
+                  );
+                case 'li':
+                  return (
+                    <motion.li
+                      variants={itemVariants}
+                      className="mb-2"
+                    >
+                      {renderChildren(domNode)}
+                    </motion.li>
+                  );
+                case 'a':
+                  return (
+                    <motion.a
+                    variants={fadeIn("right", 0.4)}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true }}
+                      href={domNode.attribs?.href}
+                      className="text-blue-600 hover:text-blue-800 underline"
+                    >
+                      {renderChildren(domNode)}
+                    </motion.a>
+                  );
+                default:
+                  return null;
+              }
+            }
+          });
+          setParsedContent(parsed);
+        } catch (error) {
+          console.error('Parsing error:', error);
+        }
+      }
+    }, [singlePackage?.packageDescription]);
+  
+  
+    useEffect(() => {
+      if (singlePackage?.itinerary) {
+        try {
+          const $ = cheerio.load(singlePackage.itinerary);
+          const days = [];
+          
+          // Extract each h1 and its subsequent ul
+          $('h1').each((index, element) => {
+            const title = $(element).text();
+            const ul = $(element).next('ol , ul');
+            const activities = [];
+            
+            ul.find('li').each((i, li) => {
+              // Extract text and remove markdown bold syntax
+              const text = $(li).text().replace(/\*\*/g, '').trim();
+              activities.push(text);
+            });
+            
+            days.push({ title, activities });
+          });
+    
+          // Generate JSX for each day
+          const parsedDays = days.map((day, index) => (
+            <div key={index} className="bg-gray-50 p-6 rounded-lg shadow-sm hover:bg-blue-50 mt-4">
+              <div 
+                className="flex justify-between items-center cursor-pointer" 
+                onClick={() => toggleDay(index + 1)} // Ensure toggleDay handles dynamic indexes
+              >
+                <h3 className="text-2xl font-semibold text-gray-800">{day.title}</h3>
+                {openDay === (index + 1) ? (
+                  <FaChevronUp className="text-blue-500" />
+                ) : (
+                  <FaChevronDown className="text-blue-500" />
+                )}
+              </div>
+              {openDay === (index + 1) && (
+                <ul className="space-y-2 mt-4">
+                  {day.activities.map((activity, i) => (
+                    <li key={i} className="text-lg text-gray-700 flex items-center">
+                      <FaArrowRight className="text-blue-500 mr-2" />
+                      {activity}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ));
+          console.log(days);
+          console.log(parsedDays);
+          setItineraryParsedContent(parsedDays);
+        } catch (error) {
+          console.error('Parsing error:', error);
+        }
+      }
+    }, [singlePackage?.itinerary, openDay]);
+  
+
   const toggleDay = (day) => {
     setOpenDay(openDay === day ? null : day);
   };
+
+
 
   useEffect(() => {
     const fetchPackages = async () => {
@@ -199,88 +383,50 @@ export default function SinglePage() {
           
         </motion.div>
 
-        <div className="bg-gray-50 p-6 rounded-lg shadow-sm">
-      <motion.div
-        variants={fadeIn("right", 0.2)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.5 }}
-        className="bg-white p-6 rounded-lg shadow-lg border border-gray-200"
-      >
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">{singlePackage.packageTitle} Overview</h2>
-        <p className="text-lg text-gray-700 mb-4">
-          Experience the best of travel with our exclusive package designed to provide comfort, adventure, and unforgettable memories. Our package ensures a hassle-free experience, covering all essential aspects of your journey.
-        </p>
-        
-        <p className="text-lg text-gray-700 mb-4">
-          This package offers premium accommodation, guided sightseeing tours, and luxurious transportation to make your trip seamless. Whether you're traveling solo or in a group, we tailor our services to fit your needs.
-        </p>
-        
-        <p className="text-lg text-gray-700 mb-4">
-          Explore breathtaking landscapes, historic landmarks, and vibrant cultures while enjoying world-class hospitality. Our well-planned itinerary ensures that you make the most out of your time, covering top attractions and hidden gems alike.
-        </p>
-        
-        <p className="text-lg text-gray-700 mb-4">
-          Safety and convenience are our top priorities. We provide expert guides, 24/7 customer support, and flexible options to cater to your preferences. Rest assured, our team is dedicated to making your trip an extraordinary experience.
-        </p>
-        
-        <button
-          className="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none transition duration-300 shadow-md"
-        >
-          Learn More
-        </button>
-      </motion.div>
-    </div>
-
+        <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="bg-gray-50 p-3 rounded-lg shadow-sm"
+            >
+              <motion.div 
+                variants={containerVariants}
+                className="bg-white p-3 rounded-lg shadow-lg border border-gray-200"
+              >
+                <motion.h2
+                  variants={fadeIn("up", 0.1)}
+                  initial="hidden"
+                  animate="show"
+                  className="text-3xl font-bold text-gray-900 mb-2"
+                >
+                  {singlePackage?.packageTitle} Overview
+                </motion.h2>
+                <motion.div
+                  variants={containerVariants}
+                  className="prose max-w-none"
+                >
+                  {parsedContent}
+                </motion.div>
+              </motion.div>
+        </motion.div>
 
         {/* Itinerary */}
-        <motion.div
-        variants={fadeIn("up", 0.4)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.5 }}
-      className="package-itinerary"
-    >
-      <h2 className="text-2xl font-bold text-gray-900 mb-1 flex items-center gap-4"><FiMap /> Travel Itinerary</h2>
-      <div className='bg-blue-400 h-1 w-20 mb-9'></div>
-      <div className="space-y-4">
-        {/* Day 1 */}
-        <div className="bg-gray-50 p-6 rounded-lg shadow-sm hover:bg-blue-50">
-          <div className="flex justify-between items-center cursor-pointer" onClick={() => toggleDay(1)}>
-            <h3 className="text-2xl font-semibold text-gray-800">Day 1: Arrival and Sightseeing</h3>
-            {openDay === 1 ? <FaChevronUp className="text-blue-500" /> : <FaChevronDown className="text-blue-500" />}
-          </div>
-          {openDay === 1 && (
-            <ul className="space-y-2 mt-4">
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 9:00 AM - Pick-up from hotel</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 9:30 AM - Pumdikot Shiva Statue</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 10:00 AM - Peace Stupa</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 10:30 AM - Devi's Fall</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 11:00 AM - Gupteswar Cave</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 11:30 AM - Bindabasini Temple</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 12:00 PM - Seti River Gorge</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 12:30 PM - International Mountain Museum</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 1:00 PM - Drop-off at hotel</li>
-            </ul>
-          )}
-        </div>
-
-        {/* Day 2 */}
-        <div className="bg-gray-50 p-6 rounded-lg shadow-sm hover:bg-blue-50">
-          <div className="flex justify-between items-center cursor-pointer" onClick={() => toggleDay(2)}>
-            <h3 className="text-2xl font-semibold text-gray-800">Day 2: Exploration and Departure</h3>
-            {openDay === 2 ? <FaChevronUp className="text-blue-500" /> : <FaChevronDown className="text-blue-500" />}
-          </div>
-          {openDay === 2 && (
-            <ul className="space-y-2 mt-4">
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 8:00 AM - Morning Hike</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 12:00 PM - Return to Kathmandu</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 2:00 PM - Check-out and Departure</li>
-            </ul>
-          )}
-        </div>
-      </div>
-        </motion.div>
+            <motion.div
+                  // variants={fadeIn("up", 0.4)}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true, amount: 0.5 }}
+                  className="activity-itinerary"
+                >
+                  <h2 className="text-2xl font-bold text-gray-900 mb-1 flex items-center gap-4">
+                    <FiMap /> Travel Itinerary
+                  </h2>
+                  <div className="bg-blue-400 h-1 w-20 mb-9"></div>
+                  <div className="space-y-4">
+                    {itineraryParsedContent}
+                  </div>
+              </motion.div>
+        
 
         <div className="max-w-7xl mx-auto p-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -387,17 +533,16 @@ export default function SinglePage() {
                   <div className="payment-methods">
                     <h4 className="text-2xl font-semibold text-gray-900 mb-4">Payment Methods</h4>
                     <ul className="space-y-4">
-                      <li className="flex  justify-center items-center text-gray-700 text-lg font-medium bg-white px-4 py-3 rounded-lg shadow-sm">
-                        <img src={K} alt="Khalti" className="w-[50%] h-full mr-3 flex " /> 
+                      <li className="flex  justify-center items-center text-gray-700 text-lg font-medium bg-white  py-6 rounded-lg shadow-sm">
+                        <img src={K} alt="Khalti" className="w-[50%] h-full mr-3 flex animate-bounce" /> 
                       </li>
-                      {/* Add more payment methods if needed */}
                     </ul>
                   </div>
       
                   {/* Booking Button */}
                   <button
                   onClick={()=>setShowBookingForm(true)}
-                    className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 focus:outline-none transition duration-300 shadow-lg transform hover:scale-105"
+                  className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 focus:outline-none transition duration-300 shadow-lg transform hover:scale-105"
                   >
                     Confirm & Book Now
                   </button>

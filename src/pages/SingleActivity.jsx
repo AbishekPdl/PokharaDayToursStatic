@@ -144,520 +144,6 @@ export default function SingleActivities() {
   }, [singleActivities?.activitiesDescription]);
 
 
-  // useEffect(() => {
-  //   if (singleActivities?.activitiesItinerary) {
-  //     try {
-  //       const cleanContent = singleActivities.activitiesItinerary.toString();
-  //       let dayCounter = 0;
-
-  //       const iParsed = parse(cleanContent, {
-  //         replace: (domNode) => {
-  //           if (!domNode.name) return;
-
-  //           const renderChildren = (node) => {
-  //             if (!node.children) return null;
-              
-  //             return node.children.map((child, index) => {
-  //               if (child.type === 'text') return child.data;
-                
-  //               if (child.name === 'strong') {
-  //                 return (
-  //                   <strong key={index} className="font-bold">
-  //                     {renderChildren(child)}
-  //                   </strong>
-  //                 );
-  //               }
-                
-  //               if (typeof child === 'string') return child;
-  //               return renderChildren(child);
-  //             });
-  //           };
-
-  //           switch (domNode.name) {
-  //             case 'h1':
-  //               dayCounter++;
-  //               const currentDay = dayCounter;
-  //               return (
-  //                 <div className="bg-gray-50 p-6 rounded-lg shadow-sm hover:bg-blue-50">
-  //                   <div 
-  //                     className="flex justify-between items-center cursor-pointer" 
-  //                     onClick={() => toggleDay(currentDay)}
-  //                   >
-  //                     <h3 className="text-2xl font-semibold text-gray-800">
-  //                       {renderChildren(domNode)}
-  //                     </h3>
-  //                     {openDay === currentDay ? 
-  //                       <FaChevronUp className="text-blue-500" /> : 
-  //                       <FaChevronDown className="text-blue-500" />
-  //                     }
-  //                   </div>
-  //                   <motion.div
-  //                     initial={{ height: 0, opacity: 0 }}
-  //                     animate={{ 
-  //                       height: openDay === currentDay ? 'auto' : 0,
-  //                       opacity: openDay === currentDay ? 1 : 0
-  //                     }}
-  //                     className="overflow-hidden"
-  //                   >
-  //                     {domNode.next && (
-  //                       <ul className="space-y-2 mt-4">
-  //                         {domNode.next.children?.map((child, index) => {
-  //                           if (child.name === 'li') {
-  //                             return (
-  //                               <motion.li
-  //                                 key={index}
-  //                                 variants={{
-  //                                   hidden: { opacity: 0, x: -20 },
-  //                                   visible: { 
-  //                                     opacity: 1, 
-  //                                     x: 0,
-  //                                     transition: { delay: index * 0.1 }
-  //                                   }
-  //                                 }}
-  //                                 initial="hidden"
-  //                                 animate="visible"
-  //                                 className="text-lg text-gray-700 flex items-center"
-  //                               >
-  //                                 <FaArrowRight className="text-blue-500 mr-2 flex-shrink-0" />
-  //                                 <span className="flex-1">
-  //                                   {renderChildren(child)}
-  //                                 </span>
-  //                               </motion.li>
-  //                             );
-  //                           }
-  //                           return null;
-  //                         })}
-  //                       </ul>
-  //                     )}
-  //                   </motion.div>
-  //                 </div>
-  //               );
-
-  //             default:
-  //               return null;
-  //           }
-
-  //         }
-  //       });
-  //       setItineraryParsedContent(iParsed);
-  //     } catch (error) {
-  //       console.error('Parsing error:', error);
-  //     }
-  //   }
-  // }, [singleActivities?.activitiesItinerary, openDay]);
-
-  
-  //   if (singleActivities?.activitiesItinerary) {
-  //     try {
-  //       const cleanContent = singleActivities.activitiesItinerary.toString();
-  //       const iParsed = parse(cleanContent, {
-  //         replace: (domNode) => {
-  //           if (!domNode.name) return;
-  
-  //           const renderChildren = (node) => {
-  //             if (!node.children) return null;
-              
-  //             return node.children.map((child, index) => {
-  //               if (child.type === 'text') return child.data;
-                
-  //               if (child.name) {
-  //                 switch (child.name) {
-  //                   case 'strong':
-  //                     return (
-  //                       <strong key={index} className="font-bold">
-  //                         {renderChildren(child)}
-  //                       </strong>
-  //                     );
-  //                   case 'br':
-  //                     return <br key={index} />;
-  //                   default:
-  //                     return renderChildren(child);
-  //                 }
-  //               }
-                
-  //               if (typeof child === 'string') return child;
-  //               return null;
-  //             });
-  //           };
-  
-  //           switch (domNode.name) {
-  //             case 'h1':
-  //               return (
-  //                 <div className="bg-gray-50 p-6 rounded-lg shadow-sm hover:bg-blue-50">
-  //                   <div className="flex justify-between items-center cursor-pointer" onClick={() => toggleDay(1)}>
-  //                     <h3 className="text-2xl font-semibold text-gray-800">
-  //                       {renderChildren(domNode)}
-  //                     </h3>
-  //                     <FaChevronDown className="text-blue-500" />
-  //                   </div>
-  //                   <ul className="space-y-2 mt-4">
-  //                     {renderChildren(domNode)}
-  //                   </ul>
-  //                 </div>
-  //               );
-                
-  //             case 'p':
-  //               return (
-  //                 <p className="text-lg text-gray-700">
-  //                   {renderChildren(domNode)}
-  //                 </p>
-  //               );
-  
-  //             case 'ul':
-  //               return (
-  //                 <ul className="space-y-2 mt-4">
-  //                   {renderChildren(domNode)}
-  //                 </ul>
-  //               );
-  
-  //             case 'li':
-  //               return (
-  //                 <li className="text-lg text-gray-700 flex items-center">
-  //                   <FaArrowRight className="text-blue-500 mr-2" />
-  //                   {renderChildren(domNode)}
-  //                 </li>
-  //               );
-  
-  //             default:
-  //               return null;
-  //           }
-  //         }
-  //       });
-  //       setItineraryParsedContent(iParsed);
-  //     } catch (error) {
-  //       console.error('Parsing error:', error);
-  //     }
-  //   }
-  // }, [singleActivities?.activitiesItinerary]);
-  
-  
-  // useEffect(() => {
-  //   if (singleActivities?.activitiesItinerary) {
-  //     try {
-  //       const cleanContent = singleActivities.activitiesItinerary.toString();
-  //       let dayCounter = 0;
-  //       let processedNodes = new Set();
-
-  //       const iParsed = parse(cleanContent, {
-  //         replace: (domNode) => {
-  //           if (!domNode.name || processedNodes.has(domNode)) return;
-
-  //           const renderChildren = (node) => {
-  //             if (!node.children) return null;
-              
-  //             return node.children.map((child, index) => {
-  //               if (child.type === 'text') return child.data;
-                
-  //               if (child.name === 'strong') {
-  //                 return (
-  //                   <strong key={index} className="font-bold">
-  //                     {renderChildren(child)}
-  //                   </strong>
-  //                 );
-  //               }
-                
-  //               if (typeof child === 'string') return child;
-  //               return renderChildren(child);
-  //             });
-  //           };
-
-  //           if (domNode.name === 'h1') {
-  //             dayCounter++;
-  //             const currentDay = dayCounter;
-              
-  //             // Find the next sibling that's a list (ol/ul)
-  //             const listNode = domNode.next;
-  //             if (listNode) {
-  //               processedNodes.add(listNode); // Mark the list as processed
-  //             }
-
-  //             return (
-  //               <div className="bg-gray-50 p-6 rounded-lg shadow-sm hover:bg-blue-50">
-  //                 <div 
-  //                   className="flex justify-between items-center cursor-pointer" 
-  //                   onClick={() => toggleDay(currentDay)}
-  //                 >
-  //                   <h3 className="text-2xl font-semibold text-gray-800">
-  //                     {renderChildren(domNode)}
-  //                   </h3>
-  //                   {openDay === currentDay ? 
-  //                     <FaChevronUp className="text-blue-500" /> : 
-  //                     <FaChevronDown className="text-blue-500" />
-  //                   }
-  //                 </div>
-  //                 {openDay === currentDay && listNode && (
-  //                   <motion.ul
-  //                     initial={{ height: 0, opacity: 0 }}
-  //                     animate={{ height: 'auto', opacity: 1 }}
-  //                     className="space-y-2 mt-4"
-  //                   >
-  //                     {listNode.children
-  //                       .filter(child => child.name === 'li')
-  //                       .map((child, index) => (
-  //                         <motion.li
-  //                           key={index}
-  //                           initial={{ opacity: 0, x: -20 }}
-  //                           animate={{ 
-  //                             opacity: 1, 
-  //                             x: 0,
-  //                             transition: { delay: index * 0.1 }
-  //                           }}
-  //                           className="text-lg text-gray-700 flex items-center"
-  //                         >
-  //                           <FaArrowRight className="text-blue-500 mr-2 flex-shrink-0" />
-  //                           <span className="flex-1">
-  //                             {renderChildren(child)}
-  //                           </span>
-  //                         </motion.li>
-  //                       ))}
-  //                   </motion.ul>
-  //                 )}
-  //               </div>
-  //             );
-  //           }
-
-  //           return null;
-  //         }
-  //       });
-  //       setItineraryParsedContent(iParsed);
-  //     } catch (error) {
-  //       console.error('Parsing error:', error);
-  //     }
-  //   }
-  // }, [singleActivities?.activitiesItinerary, openDay]);
-
-
-  // useEffect(() => {
-  //   if (singleActivities?.activitiesItinerary) {
-  //     try {
-  //       const cleanContent = singleActivities.activitiesItinerary.toString();
-  //       let dayCounter = 0;
-  //       const processedNodes = new Set();
-
-  //       // const parseContent = () => {
-  //       //   return parse(cleanContent, {
-  //       //     replace: (domNode) => {
-  //       //       // Skip if not an element or already processed
-  //       //       if (!domNode.name || processedNodes.has(domNode)) {
-  //       //         return null;
-  //       //       }
-
-  //       //       const renderChildren = (node) => {
-  //       //         if (!node?.children) return null;
-                
-  //       //         return node.children.map((child, index) => {
-  //       //           // Handle text nodes
-  //       //           if (child.type === 'text') {
-  //       //             return child.data;
-  //       //           }
-                  
-  //       //           // Handle strong tags
-  //       //           if (child.name === 'strong') {
-  //       //             return (
-  //       //               <strong key={index} className="font-bold">
-  //       //                 {renderChildren(child)}
-  //       //               </strong>
-  //       //             );
-  //       //           }
-                  
-  //       //           // Handle direct string content
-  //       //           if (typeof child === 'string') {
-  //       //             return child;
-  //       //           }
-
-  //       //           return renderChildren(child);
-  //       //         });
-  //       //       };
-
-  //       //       // Only process h1 tags as main containers
-  //       //       if (domNode.name === 'h1') {
-  //       //         dayCounter++;
-  //       //         const currentDay = dayCounter;
-
-  //       //         // Find the next sibling that's a list
-  //       //         let listNode = domNode.next;
-  //       //         while (listNode && !['ol', 'ul'].includes(listNode.name)) {
-  //       //           listNode = listNode.next;
-  //       //         }
-
-  //       //         // Mark both h1 and list as processed
-  //       //         processedNodes.add(domNode);
-  //       //         if (listNode) {
-  //       //           processedNodes.add(listNode);
-  //       //         }
-
-  //       //         return (
-  //       //           <div key={currentDay} className="mb-4">
-  //       //             <div className="bg-gray-50 p-6 rounded-lg shadow-sm hover:bg-blue-50 transition-colors">
-  //       //               <div 
-  //       //                 className="flex justify-between items-center cursor-pointer" 
-  //       //                 onClick={() => toggleDay(currentDay)}
-  //       //               >
-  //       //                 <h3 className="text-2xl font-semibold text-gray-800">
-  //       //                   {renderChildren(domNode)}
-  //       //                 </h3>
-  //       //                 {openDay === currentDay ? 
-  //       //                   <FaChevronUp className="text-blue-500" /> : 
-  //       //                   <FaChevronDown className="text-blue-500" />
-  //       //                 }
-  //       //               </div>
-  //       //               {openDay === currentDay && listNode && (
-  //       //                 <motion.div
-  //       //                   initial={{ height: 0, opacity: 0 }}
-  //       //                   animate={{ height: 'auto', opacity: 1 }}
-  //       //                   transition={{ duration: 0.3 }}
-  //       //                   className="mt-4"
-  //       //                 >
-  //       //                   <div className="space-y-2">
-  //       //                     {listNode.children
-  //       //                       .filter(child => child.name === 'li')
-  //       //                       .map((child, index) => (
-  //       //                         <motion.div
-  //       //                           key={index}
-  //       //                           initial={{ opacity: 0, x: -20 }}
-  //       //                           animate={{ 
-  //       //                             opacity: 1, 
-  //       //                             x: 0,
-  //       //                             transition: { delay: index * 0.1 }
-  //       //                           }}
-  //       //                           className="flex items-start"
-  //       //                         >
-  //       //                           <FaArrowRight className="text-blue-500 mt-1.5 mr-2 flex-shrink-0" />
-  //       //                           <div className="text-lg text-gray-700 flex-1">
-  //       //                             {renderChildren(child)}
-  //       //                           </div>
-  //       //                         </motion.div>
-  //       //                       ))}
-  //       //                   </div>
-  //       //                 </motion.div>
-  //       //               )}
-  //       //             </div>
-  //       //           </div>
-  //       //         );
-  //       //       }
-
-  //       //       return null;
-  //       //     }
-  //       //   });
-  //       // };
-
-  //       const parseContent = () => {
-  //         return parse(cleanContent, {
-  //           replace: (domNode) => {
-  //             // Skip if not an element or already processed
-  //             if (!domNode.name || processedNodes.has(domNode)) {
-  //               return null;
-  //             }
-        
-  //             const renderChildren = (node) => {
-  //               if (!node?.children) return null;
-        
-  //               return node.children.map((child, index) => {
-  //                 if (child.type === 'text') {
-  //                   return child.data;
-  //                 }
-        
-  //                 if (child.name === 'strong') {
-  //                   return (
-  //                     <strong key={index} className="font-bold">
-  //                       {renderChildren(child)}
-  //                     </strong>
-  //                   );
-  //                 }
-        
-  //                 if (typeof child === 'string') {
-  //                   return child;
-  //                 }
-        
-  //                 return renderChildren(child);
-  //               });
-  //             };
-        
-  //             // Process only h1 tags as main containers
-  //             if (domNode.name === 'h1') {
-  //               dayCounter++;
-  //               const currentDay = dayCounter;
-        
-  //               let listNode = domNode.next;
-  //               while (listNode && !['ol', 'ul'].includes(listNode.name)) {
-  //                 listNode = listNode.next;
-  //               }
-        
-  //               // Mark both h1 and list as processed to prevent duplicate rendering
-  //               processedNodes.add(domNode);
-  //               if (listNode) {
-  //                 processedNodes.add(listNode);
-  //               }
-        
-  //               return (
-  //                 <div key={currentDay} className="mb-4">
-  //                   <div className="bg-gray-50 p-6 rounded-lg shadow-sm hover:bg-blue-50 transition-colors">
-  //                     <div
-  //                       className="flex justify-between items-center cursor-pointer"
-  //                       onClick={() => toggleDay(currentDay)}
-  //                     >
-  //                       <h3 className="text-2xl font-semibold text-gray-800">
-  //                         {renderChildren(domNode)}
-  //                       </h3>
-  //                       {openDay === currentDay ? (
-  //                         <FaChevronUp className="text-blue-500" />
-  //                       ) : (
-  //                         <FaChevronDown className="text-blue-500" />
-  //                       )}
-  //                     </div>
-  //                     {openDay === currentDay && listNode && (
-  //                       <motion.div
-  //                         initial={{ height: 0, opacity: 0 }}
-  //                         animate={{ height: 'auto', opacity: 1 }}
-  //                         transition={{ duration: 0.3 }}
-  //                         className="mt-4"
-  //                       >
-  //                         <div className="space-y-2">
-  //                           {listNode.children
-  //                             .filter((child) => child.name === 'li')
-  //                             .map((child, index) => (
-  //                               <motion.div
-  //                                 key={index}
-  //                                 initial={{ opacity: 0, x: -20 }}
-  //                                 animate={{
-  //                                   opacity: 1,
-  //                                   x: 0,
-  //                                   transition: { delay: index * 0.1 },
-  //                                 }}
-  //                                 className="flex items-start"
-  //                               >
-  //                                 <FaArrowRight className="text-blue-500 mt-1.5 mr-2 flex-shrink-0" />
-  //                                 <div className="text-lg text-gray-700 flex-1">
-  //                                   {renderChildren(child)}
-  //                                 </div>
-  //                               </motion.div>
-  //                             ))}
-  //                         </div>
-  //                       </motion.div>
-  //                     )}
-  //                   </div>
-  //                 </div>
-  //               );
-  //             }
-        
-  //             // Prevent rendering of already processed nodes
-  //             if (processedNodes.has(domNode)) {
-  //               return null;
-  //             }
-        
-  //             return null;
-  //           },
-  //         });
-  //       };
-        
-  //       const parsed = parseContent();
-  //       setItineraryParsedContent(parsed);
-  //     } catch (error) {
-  //       console.error('Parsing error:', error);
-  //     }
-  //   }
-  // }, [singleActivities?.activitiesItinerary, openDay]);
-
   useEffect(() => {
     if (singleActivities?.activitiesItinerary) {
       try {
@@ -667,7 +153,7 @@ export default function SingleActivities() {
         // Extract each h1 and its subsequent ul
         $('h1').each((index, element) => {
           const title = $(element).text();
-          const ul = $(element).next('ol');
+          const ul = $(element).next('ol , ul');
           const activities = [];
           
           ul.find('li').each((i, li) => {
@@ -714,10 +200,6 @@ export default function SingleActivities() {
     }
   }, [singleActivities?.activitiesItinerary, openDay]);
 
-  console.log(itineraryParsedContent)
-  
-console.log(singleActivities.activitiesItinerary);
-
   const toggleDay = (day) => {
     setOpenDay(openDay === day ? null : day);
   };
@@ -729,13 +211,11 @@ console.log(singleActivities.activitiesItinerary);
       setLoading(true);
       try {
         const response = await axios.get(`http://localhost:8086/api/v1/activities/${id}`);
-        console.log('Full API Response:', response);
-
+        
         if (!response.data) {
           console.warn('Response data is empty or null');
           throw new Error("No activity found.");
         }
-        console.log('Setting activity data:', response.data);
         setSingleActivities(response.data);
       } catch (error) {
         setError(error.message || "Error fetching activity");
@@ -760,11 +240,8 @@ console.log(singleActivities.activitiesItinerary);
         </p>
         </>
     );
-  }
-  console.log("Pharsed Content",parsedContent);
-
-  
-console.log(itineraryParsedContent);
+  }  
+console.log(singleActivities.activitiesItinerary);
 
   return (
     <MainpageWrapper>
@@ -928,73 +405,26 @@ console.log(itineraryParsedContent);
           {parsedContent}
         </motion.div>
       </motion.div>
-    </motion.div>
+        </motion.div>
   
 
 
         {/* Itinerary */}
-        {/* <motion.div
-        variants={fadeIn("up", 0.4)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.5 }}
-      className="activity-itinerary"
-    >
-      <h2 className="text-2xl font-bold text-gray-900 mb-1 flex items-center gap-4"><FiMap /> Travel Itinerary</h2>
-      <div className='bg-blue-400 h-1 w-20 mb-9'></div>
-      <div className="space-y-4">
-
-        <div className="bg-gray-50 p-6 rounded-lg shadow-sm hover:bg-blue-50">
-          <div className="flex justify-between items-center cursor-pointer" onClick={() => toggleDay(1)}>
-            <h3 className="text-2xl font-semibold text-gray-800">Day 1: Arrival and Sightseeing</h3>
-            {openDay === 1 ? <FaChevronUp className="text-blue-500" /> : <FaChevronDown className="text-blue-500" />}
+        <motion.div
+          // variants={fadeIn("up", 0.4)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.5 }}
+          className="activity-itinerary"
+        >
+          <h2 className="text-2xl font-bold text-gray-900 mb-1 flex items-center gap-4">
+            <FiMap /> Travel Itinerary
+          </h2>
+          <div className="bg-blue-400 h-1 w-20 mb-9"></div>
+          <div className="space-y-4">
+            {itineraryParsedContent}
           </div>
-          {openDay === 1 && (
-            <ul className="space-y-2 mt-4">
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 9:00 AM - Pick-up from hotel</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 9:30 AM - Pumdikot Shiva Statue</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 10:00 AM - Peace Stupa</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 10:30 AM - Devi's Fall</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 11:00 AM - Gupteswar Cave</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 11:30 AM - Bindabasini Temple</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 12:00 PM - Seti River Gorge</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 12:30 PM - International Mountain Museum</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 1:00 PM - Drop-off at hotel</li>
-            </ul>
-          )}
-        </div>
-
-        <div className="bg-gray-50 p-6 rounded-lg shadow-sm hover:bg-blue-50">
-          <div className="flex justify-between items-center cursor-pointer" onClick={() => toggleDay(2)}>
-            <h3 className="text-2xl font-semibold text-gray-800">Day 2: Exploration and Departure</h3>
-            {openDay === 2 ? <FaChevronUp className="text-blue-500" /> : <FaChevronDown className="text-blue-500" />}
-          </div>
-          {openDay === 2 && (
-            <ul className="space-y-2 mt-4">
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 8:00 AM - Morning Hike</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 12:00 PM - Return to Kathmandu</li>
-              <li className="text-lg text-gray-700 flex items-center"><FaArrowRight className="text-blue-500 mr-2" /> 2:00 PM - Check-out and Departure</li>
-            </ul>
-          )}
-        </div>
-      </div>
-        </motion.div> */}
-
-<motion.div
-      // variants={fadeIn("up", 0.4)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.5 }}
-      className="activity-itinerary"
-    >
-      <h2 className="text-2xl font-bold text-gray-900 mb-1 flex items-center gap-4">
-        <FiMap /> Travel Itinerary
-      </h2>
-      <div className="bg-blue-400 h-1 w-20 mb-9"></div>
-      <div className="space-y-4">
-        {itineraryParsedContent}
-      </div>
-    </motion.div>
+        </motion.div>
 
 
 
@@ -1108,7 +538,6 @@ console.log(itineraryParsedContent);
                 <li className="flex  justify-center items-center text-gray-700 text-lg font-medium bg-white  py-6 rounded-lg shadow-sm">
                   <img src={K} alt="Khalti" className="w-[50%] h-full mr-3 flex animate-bounce" /> 
                 </li>
-                {/* Add more payment methods if needed */}
               </ul>
             </div>
 

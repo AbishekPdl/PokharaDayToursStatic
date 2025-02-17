@@ -109,6 +109,7 @@ const handleDelete = (packageId) => {
       </>
     )
   };
+  console.log(updateFormData)
 
   return (
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
@@ -127,9 +128,8 @@ const handleDelete = (packageId) => {
         <table className="min-w-full table-auto border-collapse">
           <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white">
             <tr>
-              <th className="px-6 py-3 border-b text-center">Package ID</th>
+              <th className="px-6 py-3 border-b text-center">Packages</th>
               <th className="px-6 py-3 border-b text-center">Title</th>
-              <th className="px-6 py-3 border-b text-center">Title Description</th>
               <th className="px-6 py-3 border-b text-center">Price</th>
               <th className="px-6 py-3 border-b text-center">Duration (Days)</th>
               <th className="px-6 py-3 border-b text-center">Destination</th>
@@ -143,9 +143,8 @@ const handleDelete = (packageId) => {
                 key={pkg.packageId} 
                 className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${index % 2 === 0 ? "bg-gray-50" : "bg-white"}`}
               >
-                <td className="px-6 py-3 border-b text-center">{pkg.packageId}</td>
+                <td className="px-6 py-3 border-b text-center">{index+1}</td>
                 <td className="px-6 py-3 border-b text-center">{pkg.packageTitle}</td>
-                <td className="px-6 py-3 border-b text-center text-sm sm:text-base">{pkg.packageTitleDescription}</td>
                 <td className="px-6 py-3 border-b text-center">{pkg.packagePrice}</td>
                 <td className="px-6 py-3 border-b text-center">{pkg.packageDuration}</td>
                 <td className="px-6 py-3 border-b text-center">{pkg.destination}</td>
@@ -165,7 +164,7 @@ const handleDelete = (packageId) => {
                           setUpdatePackageId(pkg.packageId)
                           setUpdateFormData({
                             package_title: pkg.packageTitle,
-                            package_description: pkg.packageTitleDescription,
+                            package_description: pkg.packageDescription,
                             package_price: pkg.packagePrice,
                             package_duration: pkg.packageDuration,
                             destination: pkg.destination,
