@@ -1,6 +1,6 @@
 import React ,{useState, useEffect} from 'react'
 import { motion } from 'framer-motion';
-import { FaCar, FaUser, FaSuitcase, FaTicketAlt, FaUtensils, FaMoneyBill, FaMapMarkerAlt, FaClock, FaMountain, FaCalendarDay, FaHotel, FaCheck, FaTimes, FaHiking, FaChevronDown,  FaChevronUp,  FaArrowRight, FaMapMarkedAlt,FaExclamationTriangle} from 'react-icons/fa';
+import { FaCar, FaUser, FaSuitcase, FaTicketAlt, FaUtensils, FaMoneyBill, FaMapMarkerAlt, FaClock, FaMountain, FaCalendarDay, FaHotel, FaCheck, FaTimes, FaHiking, FaChevronDown,  FaChevronUp,  FaArrowRight, FaMapMarkedAlt,FaExclamationTriangle, FaDollarSign} from 'react-icons/fa';
 import { LuPackage2 } from "react-icons/lu";
 import { FiMap } from "react-icons/fi";
 import K from '/images/khalti.png';
@@ -22,6 +22,12 @@ export default function SingleActivities() {
   const [showBookingForm, setShowBookingForm] = useState(false);
   const [parsedContent, setParsedContent] = useState(null);
   const [itineraryParsedContent, setItineraryParsedContent] = useState(null);
+  const [bookingFormData, setBookingFormData]= useState({
+    activitiesTitle: '',
+    activitiesPrice: '',
+    activitiesDuration:'',
+
+  });
 
   
   useEffect(() => {
@@ -216,6 +222,11 @@ export default function SingleActivities() {
           console.warn('Response data is empty or null');
           throw new Error("No activity found.");
         }
+        setBookingFormData({
+          activitiesTitle: response.data.activitiesTitle,
+          activitiesPrice: response.data.activitiesPrice,
+          activitiesDuration:response.data.activitiesDuration,
+        });
         setSingleActivities(response.data);
       } catch (error) {
         setError(error.message || "Error fetching activity");
@@ -226,7 +237,7 @@ export default function SingleActivities() {
 
     fetchActivity();
   }, []);
-
+  
   if (loading) {
     return <Loading />;
   }
@@ -241,7 +252,6 @@ export default function SingleActivities() {
         </>
     );
   }  
-console.log(singleActivities.activitiesItinerary);
 
   return (
     <MainpageWrapper>
@@ -517,8 +527,8 @@ console.log(singleActivities.activitiesItinerary);
                 <LuPackage2 className="w-6 h-6 text-blue-600" />
                 {singleActivities.activitiesTitle}
               </p>
-              <p className="text-lg text-gray-700 mt-3">
-                Price per Person: <span className="font-bold text-4xl pt-3 text-blue-600">$ {singleActivities.activitiesPrice}</span>
+              <p className="text-lg text-gray-700 mt-3 ">
+                Price per Person: <span className="font-bold text-4xl pt-3 text-blue-600 flex"> <FaDollarSign className="text-red-500 " />{singleActivities.activitiesPrice}</span>
               </p>
               <p className="text-lg text-gray-700 font-medium mt-3 bg-blue-100 px-3 py-2 rounded-lg">
                 🎉 Group Discount Available! (applied upon arrival)
@@ -548,7 +558,13 @@ console.log(singleActivities.activitiesItinerary);
             >
               Confirm & Book Now
             </button>
-            <BookingForm setShowBookingForm={setShowBookingForm} showBookingForm={showBookingForm}/>
+            <BookingForm 
+              setShowBookingForm={setShowBookingForm}
+              showBookingForm={showBookingForm}
+              
+              price={bookingFormData.activitiesPrice}
+              title={bookingFormData.activitiesTitle}
+              duration={bookingFormData.activitiesDuration}/>
           </div>
         </motion.div>
       </div>

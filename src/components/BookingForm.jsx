@@ -1,10 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaUser, FaEnvelope, FaUsers, FaCalendarAlt, FaClock, FaGlobe, FaCar, FaCommentAlt } from 'react-icons/fa';
-import { fadeIn, itemVariants, formVariants } from '../varient';
+import { FaUser, FaEnvelope, FaUsers, FaCalendarAlt, FaGlobe, FaCar, FaCommentAlt, FaTicketAlt, FaArrowRight,FaExclamationTriangle } from 'react-icons/fa';
+import { itemVariants, formVariants } from '../varient';
 import { MdClose } from 'react-icons/md';
+const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, title}) => {
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-const BookingForm = ({showBookingForm, setShowBookingForm}) => {
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    guests: 1,
+    arrivalDate: '',
+    country: '',
+    pickup: 'yes',
+    specialRequests: ''
+  });
+  
+
   const countries = [
     "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", 
     "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", 
@@ -28,242 +42,411 @@ const BookingForm = ({showBookingForm, setShowBookingForm}) => {
     "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", 
     "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Yemen", 
     "Zambia", "Zimbabwe"
-  ];
-  
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    guests: '',
-    arrivalDate: '',
-    arrivalTime: '',
-    country: '',
-    pickup: '',
-    specialRequests: ''
-  });
+  ].sort();
 
-  // Handle input changes
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value
-    });
+    // Validation rules
+  const validateForm = () => {
+    const newErrors = {};
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const today = new Date().toISOString().split('T')[0];
+
+    if (!formData.firstName.trim()) newErrors.firstName = 'First name is required';
+    if (!formData.lastName.trim()) newErrors.lastName = 'Last name is required';
+    if (!emailRegex.test(formData.email)) newErrors.email = 'Invalid email address';
+    if (formData.guests < 1 || formData.guests > 10) newErrors.guests = 'Number of guests must be between 1-10';
+    if (!formData.arrivalDate) newErrors.arrivalDate = 'Arrival date is required';
+    if (formData.arrivalDate < today) newErrors.arrivalDate = 'Date cannot be in the past';
+    if (!formData.country) newErrors.country = 'Country selection is required';
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
-  // Handle form submission
-  const handleSubmit = (e) => {
+   // Handle form submission
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Form Data Submitted:', formData);
-    ""
+    if (!validateForm()) return;
+
+    setIsSubmitting(true);
+    try {
+      // Calculate total price
+      const totalPrice = price * formData.guests;
+      
+      // Prepare submission data
+      const submissionData = {
+        ...formData,
+        totalPrice,
+        activity: title,
+        bookingDate: new Date().toISOString()
+      };
+
+      console.log('Submitting booking:', submissionData);
+
+      alert('Booking submitted successfully!');
+      setShowBookingForm(false);
+    } catch (error) {
+      console.error('Booking submission failed:', error);
+      alert('Booking failed. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   if (!validateForm()) return;
+  
+  //   setIsSubmitting(true);
+  //   try {
+  //     const totalPrice = price * formData.guests;    
+  //     const response = await axios.post('/api/bookings', {
+  //       ...formData,
+  //       totalPrice,
+  //       activity: title,
+  //       duration: duration
+  //     });
+  
+  //     // Redirect to Khalti payment page
+  //     window.location.href = response.data.payment_url;
+      
+  //   } catch (error) {
+  //     console.error('Booking failed:', error);
+  //     alert('Payment initiation failed. Please try again.');
+  //   } finally {
+  //     setIsSubmitting(false);
+  //   }
+  // };
+  
+  // Handle input changes
+  
+  
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+    
+    // Clear error when user starts typing
+    if (errors[name]) {
+      setErrors(prev => ({ ...prev, [name]: '' }));
+    }
   };
 
   useEffect(() => {
     if (showBookingForm) {
-      document.body.style.overflow = 'hidden'; 
+      document.body.style.overflow = 'hidden';
+      // Reset form when opening
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        guests: 1,
+        arrivalDate: '',
+        country: '',
+        pickup: 'yes',
+        specialRequests: ''
+      });
+      setErrors({});
     } else {
       document.body.style.overflow = 'auto';
     }
-  
+
     return () => {
       document.body.style.overflow = 'auto';
     };
   }, [showBookingForm]);
 
   return (
-    <div className={`w-full h-full fixed top-20 lg:top-0 left-0 ${showBookingForm ? 'scale-100' :'scale-0'} flex justify-center items-center transition-all duration-500 origin-top-right  z-20`}>
-
-      <div>
-         <motion.div 
-      initial="hidden"
-      animate="visible"
-      variants={formVariants}
-      className={`max-w-4xl relative mx-auto p-6 bg-gradient-to-br from-white to-blue-50 rounded-2xl mt-6 shadow-2xl border border-blue-100`}
-    >
-      <button onClick={()=>setShowBookingForm(false)} 
-      className='absolute top-5 right-5 my-auto transition-transform duration-200 hover:scale-90 hover:bg-gray-200 p-2 rounded-full'><MdClose/>
-      </button>
-      <motion.h2 
-        variants={itemVariants}
-        className="text-3xl font-bold text-center mb-6 text-gray-800 border-b-2 border-blue-200 pb-3"
+    <div className={`fixed top-0 left-0 w-full h-full ${showBookingForm ? 'scale-100' : 'scale-0'} 
+      flex items-center justify-center transition-all duration-300 z-50 `}>
+      
+      <motion.div 
+        initial="hidden"
+        animate="visible"
+        variants={formVariants}
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-6xl mx-4 max-h-[90vh] overflow-y-auto"
       >
-        Confirm Your Booking
-      </motion.h2>
-      
-      
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4">
-        {/* Name Fields */}
-        <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="relative group">
-            <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-              <FaUser className="text-blue-500 group-hover:text-blue-600 transition-colors" />
+        <div className="p-8">
+          {/* Header Section */}
+          <div className="flex justify-between items-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-800">Confirm Your Booking</h2>
+            <button 
+              onClick={() => setShowBookingForm(false)}
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            >
+              <MdClose className="text-2xl text-gray-600" />
+            </button>
+          </div>
+
+          {/* Main Content Grid */}
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Left Column - Form */}
+            <div className="lg:col-span-2 space-y-6">
+
+              {/* Booking Form */}
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Name Fields */}
+                <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-gray-700">First Name</label>
+                    <div className="relative">
+                      <FaUser className="absolute left-3 top-3 text-gray-400" />
+                      <input
+                        name="firstName"
+                        value={formData.firstName}
+                        onChange={handleChange}
+                        className={`w-full pl-10 pr-4 py-3 rounded-lg border ${errors.firstName ? 'border-red-500' : 'border-gray-200'}`}
+                      />
+                      {errors.firstName && <p className="text-red-500 text-sm">{errors.firstName}</p>}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-gray-700">Last Name</label>
+                    <div className="relative">
+                      <FaUser className="absolute left-3 top-3 text-gray-400" />
+                      <input
+                        name="firstName"
+                        value={formData.lastName}
+                        onChange={handleChange}
+                        className={`w-full pl-10 pr-4 py-3 rounded-lg border ${errors.lastName ? 'border-red-500' : 'border-gray-200'}`}
+                      />
+                      {errors.lastName && <p className="text-red-500 text-sm">{errors.lastName}</p>}
+                    </div>
+                  </div>
+                  
+                </motion.div>
+
+                {/* Email Field */}
+                <motion.div variants={itemVariants} className="space-y-1">
+                  <label className="text-gray-700">Email</label>
+                  <div className="relative">
+                    <FaEnvelope className="absolute left-3 top-3 text-gray-400" />
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className={`w-full pl-10 pr-4 py-3 rounded-lg border ${errors.email ? 'border-red-500' : 'border-gray-200'}`}
+                    />
+                    {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+                  </div>
+                </motion.div>
+
+                {/* Date and Guests */}
+                <motion.div variants={itemVariants} className="space-y-1">
+                <label className="text-gray-700">Guest</label>
+                  <div className="relative">
+                    <FaUsers className="absolute left-3 top-3 text-gray-400" />
+                    <input
+                    type="number"
+                    name="guests"
+                    min="1"
+                    max="10"
+                    placeholder="Number of Guests"
+                    value={formData.guests}
+                    onChange={handleChange}
+                    className={`w-full pl-10 pr-3 py-3 border ${
+                    errors.guests ? 'border-red-500' : 'border-gray-200'
+                  } `}
+                  />
+                    {errors.guests && (
+                    <p className="text-red-500 text-sm">{errors.guests}</p>
+                    )}
+                  </div>
+
+                <label className="text-gray-700">Arrival Date</label>
+                  <div className="relative">
+                  <FaCalendarAlt className="absolute left-3 top-3 text-gray-400" />
+                  <input
+                  type="date"
+                  name="arrivalDate"
+                  min={new Date().toISOString().split('T')[0]}
+                  value={formData.arrivalDate}
+                  onChange={handleChange}
+                  className={`w-full pl-10 pr-3 py-2 bg-white border ${
+                    errors.arrivalDate ? 'border-red-500' : 'border-gray-200'
+                  } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all`}
+                />
+                {errors.arrivalDate && (
+                  <p className="text-red-500 text-sm">{errors.arrivalDate}</p>
+                )}
+                  </div>
+
+                </motion.div>
+
+                {/* Country Selector */}
+                <motion.div variants={itemVariants} className="space-y-1">
+                  <label className="text-gray-700">Country</label>
+                  <div className="relative">
+                    <FaGlobe className="absolute left-3 top-3 text-gray-400" />
+                    <select
+                      name="country"
+                      value={formData.country}
+                      onChange={handleChange}
+                      className={`w-full pl-10 pr-4 py-3 rounded-lg border ${errors.country ? 'border-red-500' : 'border-gray-200'}`}
+                    >
+                      <option value="">Select Country</option>
+                      {countries.map(country => (
+                        <option key={country} value={country}>{country}</option>
+                      ))}
+                    </select>
+                    {errors.country && <p className="text-red-500 text-sm">{errors.country}</p>}
+                  </div>
+                </motion.div>
+
+                {/* Pickup Options */}
+                <motion.div variants={itemVariants} className="space-y-4">
+                  <label className="flex  items-center text-gray-700 gap-2"> <FaCar className="left-3 top-3 text-gray-400" />Pickup Service</label>
+                  <div className="grid grid-cols-2 gap-4">
+                  <label className="flex items-center space-x-2">
+                  <input 
+                  type="radio" 
+                  name="pickup"  
+                  value="yes" 
+                  checked={formData.pickup === 'yes'}
+                  onChange={handleChange}
+                  className="radio radio-primary" />
+                  <span>Yes</span>
+                  </label>
+
+
+                  <label className="flex items-center space-x-2">
+                  <input 
+                  type="radio" 
+                  name="pickup"  
+                  value="no" 
+                  checked={formData.pickup === 'no'}
+                  onChange={handleChange}
+                  className="radio radio-primary" />                    
+                  <span>No</span>
+                  </label>
+                  </div>
+                  <span className='text-red-500'>Note: Only one service is free. If you choose pick-up, there will be no drop-off.</span>
+
+                </motion.div>
+
+                {/* Special Requests */}
+                <motion.div variants={itemVariants} className="space-y-1">
+                  <label className="text-gray-700 flex items-center gap-2"> <FaCommentAlt className="left-3 top-3 text-gray-400"/> Special Requests</label>
+                  <textarea
+                    name="specialRequests"
+                    value={formData.specialRequests}
+                    onChange={handleChange}
+                    className="w-full p-4 rounded-lg border border-gray-200"
+                    rows="4"
+                  />
+                </motion.div>
+
+                {/* Submit Buttons */}
+                <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-4 mt-8">
+                  <button
+                    type="button"
+                    onClick={() => setShowBookingForm(false)}
+                    className="py-3 px-6 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors disabled:opacity-50"
+                  >
+                    {isSubmitting ? 'Processing...' : 'Confirm Booking'}
+                  </button>
+                </motion.div>
+              </form>
+              
+
+
             </div>
-            <input 
-              type="text"
-              name="firstName"
-              placeholder="First Name"
-              value={formData.firstName}
-              onChange={handleChange}
-              className="w-full pl-10 pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md"
-            />
-          </div>
-          <div className="relative group">
-            <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-              <FaUser className="text-blue-500 group-hover:text-blue-600 transition-colors" />
+
+            
+
+            {/* Right Column - Summary */}
+            <div className="lg:col-span-1 lg:sticky lg:top-8 lg:h-fit">
+            <motion.div variants={itemVariants} className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-6">
+                {/* Package Details */}
+                <div className="pb-4 border-b border-gray-200">
+                  <h3 className="text-xl font-bold mb-3 flex items-center">
+                    
+                    <FaTicketAlt className="text-blue-600 mr-2" />
+                    Package Details
+                  </h3>
+                  <div className="space-y-2">
+                    <p className=" text-blue-500 font-bold">{title}</p>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Price per person:</span>
+                      <span className="font-semibold">${price}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Duration:</span>
+                      <span className="font-semibold">{duration} Day </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Price Summary */}
+                <div className="pb-4 border-b border-gray-200">
+                  <h3 className="text-xl font-bold mb-4">Price Summary</h3>
+                  <div className="space-y-4">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Guests:</span>
+                      <span>{formData.guests}</span>
+                    </div>
+                    <div className="flex justify-between font-bold text-lg">
+                      <span>Total Price:</span>
+                      <span className="text-blue-600">
+                        ${(price * formData.guests).toFixed(2)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Important Notes with Cancellation Policy */}
+                <div className="space-y-4 bg-gradient-to-br from-red-50 to-white p-5 rounded-lg border-l-4 border-red-500 shadow-md mt-6 mb-6">
+                  <h4 className="text-lg font-bold flex items-center ">
+                    <FaExclamationTriangle className="text-yellow-600 mr-2" />
+                    Important Notes
+                  </h4>
+                  <ul className="list-disc pl-5 space-y-3 text-sm text-gray-600">
+                    <li>
+                      <span className="font-semibold">Cancellation Policy:</span> 
+                      <ul className="list-[circle] pl-4 mt-1 space-y-2">
+                        <li className='flex items-center gap-2'><FaArrowRight/>Full refund if canceled 5+ days before arrival</li>
+                        <li className='flex items-center gap-2'><FaArrowRight/>50% charge for 3-4 days notice</li>
+                        <li className='flex items-center gap-2'><FaArrowRight/>No refund within 48 hours</li>
+                      </ul>
+                    </li>
+                    <li className='flex items-center gap-2'><FaArrowRight/>Valid ID required at check-in</li>
+                    <li className='flex items-center gap-2'><FaArrowRight/>24/7 customer support</li>
+                  </ul>
+                </div>
+
+                {/* Contact Information */}
+                <div className="pt-4 border-t border-gray-200">
+                  <p className="text-sm text-gray-600">
+                  📩 Need help or Send cancellation requests? Contact us at<br />
+                    <a href="mailto:support@adventure.com" className="text-blue-600 hover:underline">
+                      support@adventure.com
+                    </a> or call 
+                    <a href="tel:+977980710000" className="text-blue-600 hover:underline"> +977980710000</a>
+                  </p>
+
+                </div>
+              </motion.div>
+
             </div>
-            <input 
-              type="text"
-              name="lastName"
-              placeholder="Last Name"
-              value={formData.lastName}
-              onChange={handleChange}
-              className="w-full pl-10 pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md"
-            />
-          </div>
-        </motion.div>
 
-        {/* Email */}
-        <motion.div variants={itemVariants} className="relative group">
-          <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-            <FaEnvelope className="text-blue-500 group-hover:text-blue-600 transition-colors" />
+            
           </div>
-          <input 
-            type="email"
-            name="email"
-            placeholder="Email Address"
-            value={formData.email}
-            onChange={handleChange}
-            className="w-full pl-10 pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md"
-          />
-        </motion.div>
-
-        {/* Guests and Dates */}
-        <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="relative group">
-            <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-              <FaUsers className="text-blue-500 group-hover:text-blue-600 transition-colors" />
-            </div>
-            <input 
-              type="number"
-              name="guests"
-              min="1"
-              placeholder="Number of Guests"
-              value={formData.guests}
-              onChange={handleChange}
-              className="w-full pl-10 pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md"
-            />
-          </div>
-
-          <div className=" flex items-center w-[400px] space-x-2">
-            <label htmlFor="arrivalDate" className="text-gray-400 ">Arrival Date:</label>
-            <div className="relative group">
-              <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-                <FaCalendarAlt className="text-blue-500 group-hover:text-blue-600 transition-colors" />
-              </div>
-              <input 
-                type="date"
-                id="arrivalDate"
-                name="arrivalDate"
-                value={formData.arrivalDate}
-                onChange={handleChange}
-                className="pl-10  pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md min-w-[300px]"
-              />
-            </div>
-          </div>
-
-        </motion.div>
-
-        {/* Country Selection */}
-        <motion.div variants={itemVariants} className="relative group">
-          <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-            <FaGlobe className="text-blue-500 group-hover:text-blue-600 transition-colors" />
-          </div>
-          <select 
-            name="country"
-            value={formData.country}
-            onChange={handleChange}
-            className="w-full pl-10 pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md appearance-none"
-          >
-            <option value="">Select your country</option>
-            {countries.map((country) => (
-              <option key={country} value={country.toLowerCase()}>{country}</option>
-            ))}
-          </select>
-        </motion.div>
-
-        {/* Pickup Option */}
-        <motion.div 
-          variants={itemVariants} 
-          className="bg-white p-3 rounded-lg border border-gray-200 hover:shadow-md transition-all"
-        >
-          <div className="flex items-center mb-2">
-            <FaCar className="text-blue-500 mr-2" />
-            <span className="font-semibold text-gray-700">Free Pickup Service</span>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-            <label className="flex items-center justify-between p-2 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors">
-              <input 
-                type="radio" 
-                name="pickup" 
-                value="yes" 
-                checked={formData.pickup === 'yes'}
-                onChange={handleChange}
-                className="mr-2" 
-              />
-              <span>Yes</span>
-            </label>
-            <label className="flex items-center p-2 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors">
-              <input 
-                type="radio" 
-                name="pickup" 
-                value="no" 
-                checked={formData.pickup === 'no'}
-                onChange={handleChange}
-                className="mr-2" 
-              />
-              <span>No</span>
-            </label>
-          </div>
-          <span className="text-sm text-red-400">Note: One pickup or drop-off is free.</span>
-        </motion.div>
-
-        {/* Special Requests */}
-        <motion.div variants={itemVariants} className="relative group">
-          <div className="absolute top-3 left-3">
-            <FaCommentAlt className="text-blue-500 group-hover:text-blue-600 transition-colors" />
-          </div>
-          <textarea 
-            name="specialRequests"
-            placeholder="Special Requests or Requirements..."
-            value={formData.specialRequests}
-            onChange={handleChange}
-            className="w-full pl-10 pr-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all hover:shadow-md min-h-[100px]"
-          />
-        </motion.div>
-
-        {/* Action Buttons */}
-        <motion.div variants={itemVariants} className="grid grid-cols-2 gap-3">
-          <button 
-            type="button"
-            className="p-2 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors text-gray-700 font-semibold"
-          >
-            Cancel
-          </button>
-          <button 
-            type="submit"
-            className="p-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-lg transition-all transform hover:scale-[1.02] active:scale-[0.98] font-semibold shadow-lg"
-          >
-            Proceed with Khalti
-          </button>
-        </motion.div>
-      </form>
+        </div>
       </motion.div>
-      </div>
-   
     </div>
+  ); 
 
-  );
+
 };
 
 export default BookingForm;

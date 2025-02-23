@@ -20,6 +20,13 @@ export default function SinglePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [showBookingForm, setShowBookingForm] = useState(false);  
+   const [bookingFormData, setBookingFormData]= useState({
+    packageTitle: '',
+    packagePrice: '',
+    packageDuration:'',
+ 
+   });
+  
 
 
   const [parsedContent, setParsedContent] = useState(null);
@@ -223,6 +230,10 @@ export default function SinglePage() {
         }
         console.log('Setting package data:', response.data);
         setSinglePackage(response.data);
+        setBookingFormData({
+          packageTitle: response.data.packageTitle,
+          packagePrice: response.data.packagePrice,
+          packageDuration: response.data.packageDuration});
       } catch (error) {
         setError(error.message || "Error fetching packages");
       } finally {
@@ -232,6 +243,7 @@ export default function SinglePage() {
 
     fetchPackages();
   }, []);
+  console.log(bookingFormData);
 
   if (loading) {
     return <Loading />;
@@ -546,7 +558,12 @@ export default function SinglePage() {
                   >
                     Confirm & Book Now
                   </button>
-                  <BookingForm setShowBookingForm={setShowBookingForm} showBookingForm={showBookingForm}/>
+                  <BookingForm 
+                  setShowBookingForm={setShowBookingForm} 
+                  showBookingForm={showBookingForm} 
+                  price={bookingFormData.packagePrice}
+                  title={bookingFormData.packageTitle}
+                  duration={bookingFormData.packageDuration}/>
                 </div>
               </motion.div>
             </div>
