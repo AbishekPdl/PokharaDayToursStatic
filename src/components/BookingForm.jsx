@@ -1,23 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext} from 'react';
 import { motion } from 'framer-motion';
 import { FaUser, FaEnvelope, FaUsers, FaCalendarAlt, FaGlobe, FaCar, FaCommentAlt, FaTicketAlt, FaArrowRight,FaExclamationTriangle } from 'react-icons/fa';
 import { itemVariants, formVariants } from '../varient';
 import { MdClose } from 'react-icons/md';
+import CryptoJS from 'crypto-js';
+import { v4 as uuidv4 } from 'uuid';
+import { StateContext} from '../contexts/MainContextProvide';
 
 const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, title}) => {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    guests: 1,
-    arrivalDate: '',
-    country: '',
-    pickup: 'yes',
-    specialRequests: ''
-  });
+  const [proceedToPayment, setProceedToPayment] = useState(false);
+  const [esewaFormData, setEsewaFormData] = useState(null);
+  const {formData, setFormData}= useContext(StateContext);
+  // const [formData, setFormData] = useState({
+  //   firstName: '',
+  //   lastName: '',
+  //   email: '',
+  //   guests: 1,
+  //   arrivalDate: '',
+  //   country: '',
+  //   pickup: 'yes',
+  //   specialRequests: ''
+  // });
   
 
   const countries = [
@@ -54,7 +59,7 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
     if (!formData.firstName.trim()) newErrors.firstName = 'First name is required';
     if (!formData.lastName.trim()) newErrors.lastName = 'Last name is required';
     if (!emailRegex.test(formData.email)) newErrors.email = 'Invalid email address';
-    if (formData.guests < 1 || formData.guests > 10) newErrors.guests = 'Number of guests must be between 1-10';
+    if (formData.guests < 1 || formData.guests > 800) newErrors.guests = 'Number of guests must be between 1-10';
     if (!formData.arrivalDate) newErrors.arrivalDate = 'Arrival date is required';
     if (formData.arrivalDate < today) newErrors.arrivalDate = 'Date cannot be in the past';
     if (!formData.country) newErrors.country = 'Country selection is required';
@@ -63,6 +68,13 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
     return Object.keys(newErrors).length === 0;
   };
 
+  const generateSignature = (total_amount, transaction_uuid, product_code, secret) => {
+    const hashString = `total_amount=${total_amount},transaction_uuid=${transaction_uuid},product_code=${product_code}`;
+    const hash = CryptoJS.HmacSHA256(hashString, secret);
+    return CryptoJS.enc.Base64.stringify(hash);
+  };
+
+
    // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -70,27 +82,42 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
 
     setIsSubmitting(true);
     try {
-      // Calculate total price
       const totalPrice = price * formData.guests;
-      
-      // Prepare submission data
-      const submissionData = {
-        ...formData,
+      const transaction_uuid = uuidv4();
+      const product_code = "EPAYTEST";
+      const secret = "8gBm/:&EnhH.1/q"; // Note: In production, handle this securely on backend
+
+      const signature = generateSignature(
         totalPrice,
-        activity: title,
-        bookingDate: new Date().toISOString()
+        transaction_uuid,
+        product_code,
+        secret
+      );
+
+      const esewaData = {
+        amount: totalPrice.toString(),
+        tax_amount: "0",
+        total_amount: totalPrice.toString(),
+        transaction_uuid,
+        product_service_charge: "0",
+        product_delivery_charge: "0",
+        product_code,
+        success_url: "http://localhost:5173/paymentsuccess",
+        failure_url: "http://localhost:5173/paymentfailure",
+        signed_field_names: "total_amount,transaction_uuid,product_code",
+        signature,
       };
 
-      console.log('Submitting booking:', submissionData);
+      setEsewaFormData(esewaData);
+      setProceedToPayment(true);
+      
 
-      alert('Booking submitted successfully!');
-      setShowBookingForm(false);
     } catch (error) {
-      console.error('Booking submission failed:', error);
-      alert('Booking failed. Please try again.');
-    } finally {
+      console.error('Error preparing payment:', error);
+      alert('Payment preparation failed. Please try again.');
       setIsSubmitting(false);
     }
+    localStorage.setItem('formData', JSON.stringify(formData));
   };
 
   
@@ -108,9 +135,27 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
   };
 
   useEffect(() => {
+    if (proceedToPayment && esewaFormData) {
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = 'https://rc-epay.esewa.com.np/api/epay/main/v2/form';
+
+      Object.entries(esewaFormData).forEach(([key, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = value;
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+    }
+  }, [proceedToPayment, esewaFormData]);
+
+  useEffect(() => {
     if (showBookingForm) {
       document.body.style.overflow = 'hidden';
-      // Reset form when opening
       setFormData({
         firstName: '',
         lastName: '',
@@ -130,6 +175,7 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
       document.body.style.overflow = 'auto';
     };
   }, [showBookingForm]);
+
 
   return (
     <div className={`fixed top-0 left-0 w-full h-full ${showBookingForm ? 'scale-100' : 'scale-0'} 
@@ -181,7 +227,7 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
                     <div className="relative">
                       <FaUser className="absolute left-3 top-3 text-gray-400" />
                       <input
-                        name="firstName"
+                        name="lastName"
                         value={formData.lastName}
                         onChange={handleChange}
                         className={`w-full pl-10 pr-4 py-3 rounded-lg border ${errors.lastName ? 'border-red-500' : 'border-gray-200'}`}
@@ -217,7 +263,7 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
                     type="number"
                     name="guests"
                     min="1"
-                    max="10"
+                    max="50"
                     placeholder="Number of Guests"
                     value={formData.guests}
                     onChange={handleChange}

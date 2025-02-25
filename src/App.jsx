@@ -9,13 +9,14 @@ import Allpackage from './pages/Allpackage';
 import Allactivities from './pages/Allactivities';
 import SingleActivity from './pages/SingleActivity';
 import {SuperPanel} from "./pages/SuperPanel"
-import BookingSucess from './pages/BookingSucess';
+import PaymentSuccess from './components/PaymentSuccess';
+import MainContextProvide from './contexts/MainContextProvide';
 function App() {
 
   return (
-    <div className=''>
+    <MainContextProvide>
 
-      {/* <BrowserRouter>
+      <BrowserRouter>
       <Routes>
         <Route  path="/" element={<Home/>}/>
         <Route path="/login" element={<Login/>}/>
@@ -24,12 +25,12 @@ function App() {
         <Route path="/all-packages/:id" element={<SinglePackages/>} />
         <Route path="/all-packages" element={<Allpackage/>}/>
         <Route path="/booking-form" element={<BookingForm/>}/>
+        <Route path="/paymentsuccess" element={<PaymentSuccess/>}/>
       </Routes>
-      </BrowserRouter> */}
+      </BrowserRouter>
 {/*       
       <SuperPanel/> */}
-      <BookingSucess/>
-    </div>
+    </MainContextProvide>
   )
 }
 
