@@ -9,13 +9,13 @@ import Allpackage from './pages/Allpackage';
 import Allactivities from './pages/Allactivities';
 import SingleActivity from './pages/SingleActivity';
 import {SuperPanel} from "./pages/SuperPanel"
-
+import BookingSucess from './pages/BookingSucess';
 function App() {
 
   return (
     <div className=''>
 
-      <BrowserRouter>
+      {/* <BrowserRouter>
       <Routes>
         <Route  path="/" element={<Home/>}/>
         <Route path="/login" element={<Login/>}/>
@@ -25,10 +25,10 @@ function App() {
         <Route path="/all-packages" element={<Allpackage/>}/>
         <Route path="/booking-form" element={<BookingForm/>}/>
       </Routes>
-      </BrowserRouter>
+      </BrowserRouter> */}
 {/*       
       <SuperPanel/> */}
- 
+      <BookingSucess/>
     </div>
   )
 }

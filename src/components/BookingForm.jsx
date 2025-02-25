@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaUser, FaEnvelope, FaUsers, FaCalendarAlt, FaGlobe, FaCar, FaCommentAlt, FaTicketAlt, FaArrowRight,FaExclamationTriangle } from 'react-icons/fa';
 import { itemVariants, formVariants } from '../varient';
 import { MdClose } from 'react-icons/md';
+
 const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, title}) => {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -92,33 +93,6 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
     }
   };
 
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
-  //   if (!validateForm()) return;
-  
-  //   setIsSubmitting(true);
-  //   try {
-  //     const totalPrice = price * formData.guests;    
-  //     const response = await axios.post('/api/bookings', {
-  //       ...formData,
-  //       totalPrice,
-  //       activity: title,
-  //       duration: duration
-  //     });
-  
-  //     // Redirect to Khalti payment page
-  //     window.location.href = response.data.payment_url;
-      
-  //   } catch (error) {
-  //     console.error('Booking failed:', error);
-  //     alert('Payment initiation failed. Please try again.');
-  //   } finally {
-  //     setIsSubmitting(false);
-  //   }
-  // };
-  
-  // Handle input changes
-  
   
   const handleChange = (e) => {
     const { name, value } = e.target;
