@@ -13,17 +13,7 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
   const [proceedToPayment, setProceedToPayment] = useState(false);
   const [esewaFormData, setEsewaFormData] = useState(null);
   const {formData, setFormData}= useContext(StateContext);
-  // const [formData, setFormData] = useState({
-  //   firstName: '',
-  //   lastName: '',
-  //   email: '',
-  //   guests: 1,
-  //   arrivalDate: '',
-  //   country: '',
-  //   pickup: 'yes',
-  //   specialRequests: ''
-  // });
-  
+
 
   const countries = [
     "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", 
@@ -117,7 +107,8 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
       alert('Payment preparation failed. Please try again.');
       setIsSubmitting(false);
     }
-    localStorage.setItem('formData', JSON.stringify(formData));
+    const newFormData= {...formData, packageName:title}
+    localStorage.setItem('formData', JSON.stringify(newFormData));
   };
 
   

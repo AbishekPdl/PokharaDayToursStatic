@@ -29,25 +29,72 @@ const PaymentSuccess = () => {
   const [data, setData] = useState({});
   const [loading, setLoading] = useState(true);
   const {formData, setFormData} = useContext(StateContext);
-  
+
   useEffect(() => {
-    if (dataQuery) {
+    let localFormData = {};
+    const storedFormData = localStorage.getItem("formData");
+    // Parse storedFormData if it exists
+    if (storedFormData) {
+      try {
+        localFormData = JSON.parse(storedFormData);
+        setFormData(localFormData);
+        // console.log(localFormData); 
+      } catch (error) {
+        console.error("Error parsing stored form data:", error);
+      }
+    }
+    const processedDataQueries = JSON.parse(sessionStorage.getItem('processedDataQueries') || '[]');
+
+    if (dataQuery&& !processedDataQueries.includes(dataQuery)) {
       try {
         const resData = atob(dataQuery);
         const resObject = JSON.parse(resData);
-        console.log(resObject);
-        setData(resObject);
+        console.log("Payment Data:", resObject);
+  
+        // Merge localStorage data with payment response
+        const finalData = { ...localFormData, ...resObject };
+        setData(finalData); // Update any additional state if necessary
+        console.log(finalData);
+        // Send the merged data to the backend
+        saveBookingToDatabase(finalData);
 
-
-
+        processedDataQueries.push(dataQuery);
+        sessionStorage.setItem('processedDataQueries', JSON.stringify(processedDataQueries));
+        
       } catch (error) {
-        console.error("Error parsing payment data:", error);
+        console.error("Error processing payment data:", error);
       }
     }
+    
     setLoading(false);
   }, [dataQuery]);
+  
 
-  console.log(formData);
+  // Function to save successful booking in the database
+  const saveBookingToDatabase = async (bookingData) => {
+    try {
+      const response = await fetch("http://localhost:8086/api/v1/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(bookingData),
+        
+      });
+      console.log("Sending booking data:", bookingData);
+
+
+      if (response.ok) {
+        console.log("Booking saved successfully!");
+        
+      } else {
+        console.error("Failed to save booking");
+      }
+    } catch (error) {
+      console.error("Error saving booking:", error);
+    }
+  };
+
 
   if (loading) {
     return (
