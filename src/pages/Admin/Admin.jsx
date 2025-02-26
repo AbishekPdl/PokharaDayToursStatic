@@ -10,6 +10,7 @@ import { useStateContext } from "../../contexts/ContextProvider";
 
 import '../../App.css';
 import Activities from './Activities';
+import Bookings from './Bookings';
 
 export const Admin = () => {
   const { activeMenu, themeSettings, setThemeSettings, handleClick, currentColor, currentMode } = useStateContext();
@@ -17,7 +18,7 @@ export const Admin = () => {
   return (
     <div className={currentMode === 'Dark' ? 'dark' : ''}>
       <BrowserRouter>
-        <div className="flex relative dark:bg-main-dark-bg">
+        <div className="flex relative dark:bg-main-dark-bg ">
           <div className="fixed right-4 bottom-4" style={{ zIndex: "1000" }}>
             <button
               type="button"
@@ -42,7 +43,7 @@ export const Admin = () => {
           )}
 
           <div
-            className={`dark:bg-main-dark-bg bg-main-bg min-h-screen w-full 
+            className={`dark:bg-main-dark-bg bg-main-bg min-h-screen w-full overflow-hidden
             ${activeMenu ? "md:ml-56" : "flex-2"}`}
           >
             <div className="fixed md:static bg-main-bg dark:bg-main-dark-bg navbar w-full">
@@ -56,11 +57,9 @@ export const Admin = () => {
                 {/* Dashboard */}
                 <Route path="/" element={<DashBoard />} />
                 <Route path="/dashboard" element={<DashBoard />} />
+                <Route path="/bookings" element={<Bookings />} />
                 <Route path="/packages" element={<Packages />} />
-
-
                 <Route path="/activities" element={<Activities />} />
-
 
                 {/* Charts */}
                 <Route path="/pie" element={<Pie />} />

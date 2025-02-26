@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { FaCar, FaUser, FaSuitcase, FaTicketAlt, FaUtensils, FaMoneyBill, FaMapMarkerAlt, FaClock, FaMountain, FaCalendarDay, FaHotel, FaCheck, FaTimes, FaHiking, FaChevronDown,  FaChevronUp,  FaArrowRight, FaMapMarkedAlt,FaExclamationTriangle, FaDollarSign} from 'react-icons/fa';
 import { LuPackage2 } from "react-icons/lu";
 import { FiMap } from "react-icons/fi";
-import K from '/images/khalti.png';
+import e from '/images/eLogo.png';
 import { fadeIn, containerVariants, itemVariants, titleAnimation } from '../varient';
 import { Loading } from '../components/Admin';
 import { useParams } from 'react-router-dom';
@@ -534,19 +534,12 @@ export default function SingleActivities() {
                 🎉 Group Discount Available! (applied upon arrival)
               </p>
             </div>
-
-            {/* CAPTCHA Section */}
-            <div className="captcha border p-4 rounded-lg bg-white shadow-sm text-center">
-              <p className="text-gray-700">Please complete the CAPTCHA to proceed.</p>
-              {/* CAPTCHA Component Goes Here */}
-            </div>
-
             {/* Payment Methods */}
             <div className="payment-methods">
               <h4 className="text-2xl font-semibold text-gray-900 mb-4">Payment Methods</h4>
               <ul className="space-y-4">
                 <li className="flex  justify-center items-center text-gray-700 text-lg font-medium bg-white  py-6 rounded-lg shadow-sm">
-                  <img src={K} alt="Khalti" className="w-[50%] h-full mr-3 flex animate-bounce" /> 
+                  <img src={e} alt="Khalti" className="w-[50%] h-full mr-3 flex animate-bounce" /> 
                 </li>
               </ul>
             </div>

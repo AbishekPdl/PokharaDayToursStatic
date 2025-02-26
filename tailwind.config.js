@@ -51,10 +51,4 @@ module.exports = {
   },
   plugins: [require("tailwindcss")],
 
-  daisyui: {
-    themes: false,
-    styled:true,
-    utils:true,
-    prefix:"" 
-  },
 };

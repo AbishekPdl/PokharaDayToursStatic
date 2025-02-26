@@ -129,7 +129,7 @@ const Activities = () => {
         <AddActivities showAddActivities={showAddActivities} setShowAddActivities={setShowAddActivities} setReloadTrigger={setReloadTrigger}/>
 
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto custom-scrollbar">
         <table className="min-w-full table-auto border-collapse">
           <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white">
             <tr>

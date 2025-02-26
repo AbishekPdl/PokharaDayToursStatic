@@ -11,7 +11,6 @@ const Sidebar = () => {
   const [showVendor, setShowVendor]= useState(false); 
   const [showBookings, setBookings] = useState(false);
   const [showPackage, setPackage] = useState(false);
-  const [showPages, setPages] = useState(false);
   
 
   const handleCloseSideBar = () => {
@@ -140,8 +139,9 @@ const Sidebar = () => {
               <FaHotel />
               <span>Hotel Booking</span>
             </NavLink>
+
             <NavLink
-              to='/package-booking'
+              to='/bookings'
               onClick={handleCloseSideBar}
               className={({ isActive }) => isActive ? activeLink : normalLink}
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -149,19 +149,9 @@ const Sidebar = () => {
               data-tooltip-content="Package Booking"
             >
               <FaBox />
-              <span>Package Booking</span>
+              <span>Package Bookings</span>
             </NavLink>
 
-            <NavLink
-              to='/activities-booking'
-              onClick={handleCloseSideBar}
-              className={({ isActive }) => isActive ? activeLink : normalLink}
-              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
-             
-            >
-              <FaBox />
-              <span>Activities Booking</span>
-            </NavLink>
 
             </div>
           </div>

@@ -11,11 +11,11 @@ import SingleActivity from './pages/SingleActivity';
 import {SuperPanel} from "./pages/SuperPanel"
 import PaymentSuccess from './components/PaymentSuccess';
 import MainContextProvide from './contexts/MainContextProvide';
+import PaymentFailure from './components/PaymentFailure';
 function App() {
 
   return (
     <MainContextProvide>
-
       <BrowserRouter>
       <Routes>
         <Route  path="/" element={<Home/>}/>
@@ -26,11 +26,14 @@ function App() {
         <Route path="/all-packages" element={<Allpackage/>}/>
         <Route path="/booking-form" element={<BookingForm/>}/>
         <Route path="/paymentsuccess" element={<PaymentSuccess/>}/>
+        <Route path="/paymentfailure" element={<PaymentFailure/>}/>
+
       </Routes>
       </BrowserRouter>
-{/*       
-      <SuperPanel/> */}
     </MainContextProvide>
+
+        
+      // <SuperPanel/> 
   )
 }
 
