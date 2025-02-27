@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import { motion } from 'framer-motion';
 import { FaCheckCircle, FaCalendarAlt, FaEnvelope, FaUsers, FaTicketAlt, FaArrowLeft } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import e from '/images/eLogo.png';
 import { StateContext } from "../contexts/MainContextProvide";
 
 const containerVariants = {
@@ -29,7 +30,6 @@ const PaymentSuccess = () => {
   const [data, setData] = useState({});
   const [loading, setLoading] = useState(true);
   const {formData, setFormData} = useContext(StateContext);
-  console.log(dataQuery);
 
   useEffect(() => {
     let localFormData = {};
@@ -39,7 +39,6 @@ const PaymentSuccess = () => {
       try {
         localFormData = JSON.parse(storedFormData);
         setFormData(localFormData);
-        // console.log(localFormData); 
       } catch (error) {
         console.error("Error parsing stored form data:", error);
       }
@@ -143,8 +142,8 @@ const PaymentSuccess = () => {
             </h3>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div className="flex flex-col">
-                <span className="text-gray-500">Transaction ID</span>
-                <span className="font-medium">{data?.transaction_uuid || 'N/A'}</span>
+                <span className="text-gray-500">Transaction Code</span>
+                <span className="font-medium">{data?.transaction_code|| 'N/A'}</span>
               </div>
               <div className="flex flex-col">
                 <span className="text-gray-500">Product Code</span>
@@ -152,7 +151,11 @@ const PaymentSuccess = () => {
               </div>
               <div className="flex flex-col">
                 <span className="text-gray-500">Payment Method</span>
-                <span className="font-medium">eSewa</span>
+                <img 
+                      src={e} 
+                      alt="Card type" 
+                      className="max-w-[50%] object-contain"
+                    />
               </div>
               <div className="flex flex-col">
                 <span className="text-gray-500">Date & Time</span>

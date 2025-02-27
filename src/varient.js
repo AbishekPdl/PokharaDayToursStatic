@@ -4,11 +4,13 @@ export const fadeIn = (direction, delay) => {
         opacity: 0,
         y: direction === "up" ? 40 : direction === "down" ? -40 : 0,
         x: direction === "left" ? 40 : direction === "right" ? -40 : 0,
+        blur:10,
       },
       show: {
         opacity: 1,
         y: 0,
         x: 0,
+        blur:0,
         transition: {
           type: "spring",
           stiffness: 100,
@@ -19,6 +21,7 @@ export const fadeIn = (direction, delay) => {
       },
     };
   };
+
 
 
 export const containerVariants = {
@@ -54,5 +57,10 @@ export const formVariants = {
       x: 0,
       transition: { type: "spring", stiffness: 100, damping: 25, duration: 0.1, delay: i * 0.1 },
     }),
+  };
+
+  export const blurVariants = {
+    hidden: { filter: "blur(10px)", opacity: 0 },
+    visible: { filter: "blur(0px)", opacity: 1, transition: { duration: 0.8 } },
   };
   
