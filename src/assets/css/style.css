@@ -177,7 +177,7 @@ body { background: var(--white); }
 
 .section-subtitle {
   color: var(--bright-navy-blue);
-  font-size: var(--fs-5);
+  /* font-size: var(--fs-5); */
   text-transform: uppercase;
   font-family: var(--ff-montserrat);
   margin-bottom: 8px;

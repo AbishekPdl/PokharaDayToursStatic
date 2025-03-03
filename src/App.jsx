@@ -12,10 +12,15 @@ import {SuperPanel} from "./pages/SuperPanel"
 import PaymentSuccess from './components/PaymentSuccess';
 import MainContextProvide from './contexts/MainContextProvide';
 import PaymentFailure from './components/PaymentFailure';
+import Hotel from "./pages/Hotel/Hotel"
+import { RoomContext } from './contexts/RoomContext';
+import Room from './components/Hotel/Room';
+import RoomDetails from './pages/Hotel/RoomDetails';
 function App() {
 
   return (
     <MainContextProvide>
+      <RoomContext>
       <BrowserRouter>
       <Routes>
         <Route  path="/" element={<Home/>}/>
@@ -27,12 +32,14 @@ function App() {
         <Route path="/booking-form" element={<BookingForm/>}/>
         <Route path="/paymentsuccess" element={<PaymentSuccess/>}/>
         <Route path="/paymentfailure" element={<PaymentFailure/>}/>
+        <Route path="/hotel" element={<Hotel/>}/>
+        <Route path="/room/:id" element={<RoomDetails/>}/>
+
       </Routes>
       </BrowserRouter>
+      </RoomContext>
     </MainContextProvide>
 
-        
-      // <SuperPanel/> 
   )
 }
 

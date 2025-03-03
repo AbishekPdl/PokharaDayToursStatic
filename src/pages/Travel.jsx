@@ -110,7 +110,7 @@ function Travel() {
                             viewport={{ once: true, amount: 0.5 }}
                             className="container"
                         >
-                            <p className="section-subtitle font-bold">Explore New Horizons</p>
+                            <p className="font-tertiary uppercase text-[20px] tracking-[6px] section-subtitle font-bold">Explore New Horizons</p>
                             <motion.h2
                                 className="h2 section-title"
                                 variants={fadeIn("up", 0.4)}
@@ -168,7 +168,7 @@ function Travel() {
                     {/* #GALLERY */}
                     <section className="gallery " id="gallery">
                         <div className="container -mt-7">
-                            <p className="section-subtitle font-bold">Photo Gallery</p>
+                            <p className="section-subtitle font-tertiary uppercase text-[20px] tracking-[6px] font-bold">Photo Gallery</p>
                             <motion.h2
                                 className="h2 section-title"
                                 variants={fadeIn("up", 0.2)}
