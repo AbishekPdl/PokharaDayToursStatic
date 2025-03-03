@@ -27,7 +27,6 @@ function App() {
         <Route path="/booking-form" element={<BookingForm/>}/>
         <Route path="/paymentsuccess" element={<PaymentSuccess/>}/>
         <Route path="/paymentfailure" element={<PaymentFailure/>}/>
-
       </Routes>
       </BrowserRouter>
     </MainContextProvide>
