@@ -14,7 +14,6 @@ import MainContextProvide from './contexts/MainContextProvide';
 import PaymentFailure from './components/PaymentFailure';
 import Hotel from "./pages/Hotel/Hotel"
 import { RoomContext } from './contexts/RoomContext';
-import Room from './components/Hotel/Room';
 import RoomDetails from './pages/Hotel/RoomDetails';
 function App() {
 

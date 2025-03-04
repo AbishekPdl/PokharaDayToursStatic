@@ -562,7 +562,6 @@ export default function SingleActivities() {
         </motion.div>
       </div>
 
-
     </div>
     </MainpageWrapper>
   );

@@ -73,20 +73,24 @@ const RoomDetails = () => {
                 <h3 className='text-2xl font-primary text-gray-800 mb-1'>Your Reservation</h3>
                 <p className='text-sm text-gray-500'>Book your perfect stay</p>
               </div>
+ 
               
-              <div className='p-6 bg-white space-y-4'>
-                <div className='shadow-sm rounded-md overflow-hidden'><CheckIn /></div>
-                <div className='shadow-sm rounded-md overflow-hidden'><CheckOut /></div>
-                <div className='shadow-sm rounded-md overflow-hidden'><AdultsDropdown /></div>
-                <div className='shadow-sm rounded-md overflow-hidden'><KidsDropdown /></div>
-                
-                <div className='pt-4'>
+              <div className='py-8 px-6 bg-accent/20 mb-12'>
+              <div className='flex flex-col space-y-4 mb-4'>
+                <div className='h-[60px]'> <CheckIn /> </div>
+                <div className='h-[60px]'> <CheckOut /> </div>
+                <div className='h-[60px]'> <AdultsDropdown /> </div>
+                <div className='h-[60px]'> <KidsDropdown /> </div>
+              </div>
+              
+              <div className='pt-4'>
                   <button className='w-full py-4 bg-accent hover:bg-accent/90 text-white rounded-md font-medium tracking-wide transition-colors duration-300 flex items-center justify-center gap-2 shadow-md hover:shadow-lg'>
                     <span>Book Now</span>
                     <span className='font-bold'>${price}</span>
                   </button>
                 </div>
-              </div>
+            </div>
+              
             </div>
 
             {/* Hotel Rules */}
