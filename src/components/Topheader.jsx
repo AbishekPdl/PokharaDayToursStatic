@@ -1,6 +1,9 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import {React, useState}  from 'react'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 function Topheader() {
+
+const location = useLocation();
+console.log(location.pathname)
   return (
     <>
 
@@ -83,29 +86,112 @@ function Topheader() {
               </div>
 
               <ul className="navbar-list">
-
                 <li>
-                  <a href="/" className="navbar-link" data-nav-link>home</a>
+                  <Link
+                    to="/"
+                    className={`
+                      uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
+                      relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
+                      ${location.pathname === "/" ? "text-[hsl(214,57%,51%)]" : ""}
+                      after:content-[''] after:absolute after:left-0 after:bottom-2 
+                      after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
+                      hover:after:w-[50px]
+                      ${location.pathname === "/" ? "after:w-[50px]" : ""}
+                    `}
+                    data-nav-link
+                  >
+                    home
+                  </Link>
                 </li>
 
                 <li>
-                  <a href="/" className="navbar-link" data-nav-link>destination</a>
+                  <Link
+                    to="/all-activities"
+                    className={`
+                      uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
+                      relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
+                      ${location.pathname === "/all-activities" ? "text-[hsl(214,57%,51%)]" : ""}
+                      after:content-[''] after:absolute after:left-0 after:bottom-2 
+                      after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
+                      hover:after:w-[80px]
+                      ${location.pathname === "/all-activities" ? "after:w-[80px]" : ""}
+                    `}
+                    data-nav-link
+                  >
+                    activities
+                  </Link>
                 </li>
 
                 <li>
-                  <a href="/" className="navbar-link" data-nav-link>packages</a>
+                  <Link
+                    to="/all-packages"
+                    className={`
+                      uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
+                      relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
+                      ${location.pathname === "/all-packages" ? "text-[hsl(214,57%,51%)]" : ""}
+                      after:content-[''] after:absolute after:left-0 after:bottom-2 
+                      after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
+                      hover:after:w-[80px]
+                      ${location.pathname === "/all-packages" ? "after:w-[80px]" : ""}
+                    `}
+                    data-nav-link
+                  >
+                    packages
+                  </Link>
                 </li>
 
                 <li>
-                  <a href="/" className="navbar-link" data-nav-link>gallery</a>
+                  <Link
+                    to="/hotel"
+                    className={`
+                      uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
+                      relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
+                      ${location.pathname === "/hotel" ? "text-[hsl(214,57%,51%)]" : ""}
+                      after:content-[''] after:absolute after:left-0 after:bottom-2 
+                      after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
+                      hover:after:w-[50px]
+                      ${location.pathname === "/hotel" ? "after:w-[50px]" : ""}
+                    `}
+                    data-nav-link
+                  >
+                    hotel
+                  </Link>
                 </li>
 
                 <li>
-                  <a href="/" className="navbar-link" data-nav-link>about us</a>
+                  <Link
+                    to="/about-us"
+                    className={`
+                      uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
+                      relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
+                      ${location.pathname === "/about-us" ? "text-[hsl(214,57%,51%)]" : ""}
+                      after:content-[''] after:absolute after:left-0 after:bottom-2 
+                      after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
+                      hover:after:w-[80px]
+                      ${location.pathname === "/about-us" ? "after:w-[80px]" : ""}
+                    `}
+                    data-nav-link
+                  >
+                    about us
+                  </Link>
                 </li>
 
                 <li>
-                  <a href="/" className="navbar-link" data-nav-link>contact us</a>
+                  <Link
+                    to="/contact-us"
+                    className={`
+                      uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
+                      relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
+                      ${location.pathname === "/contact-us" ? "text-[hsl(214,57%,51%)]" : ""}
+                      after:content-[''] after:absolute after:left-0 after:bottom-2 
+                      after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
+                      hover:after:w-[80px]
+                      ${location.pathname === "/contact-us" ? "after:w-[80px]" : ""}
+                    `}
+                    data-nav-link
+                  >
+                    contact us
+                  </Link>
                 </li>
               </ul>
 

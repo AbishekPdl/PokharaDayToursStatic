@@ -20,7 +20,7 @@ function Travel() {
                                 className="w-full h-2 bg-blue-600 mx-auto rounded-full  fixed top-0 left-0 "></motion.div>
 
                     {/* #HERO */}
-                    <section className="hero" id="home">
+                    <section className="hero relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/40" id="home">
                         <div className="container">
                             <motion.h2
                                 className="h1 hero-title"
@@ -33,7 +33,7 @@ function Travel() {
                             </motion.h2>
 
                             <motion.p
-                                className="hero-text"
+                                className="hero-text font-tertiary  tracking-[1px]"
                                 variants={fadeIn("up", 0.4)}
                                 initial="hidden"
                                 whileInView="show"
@@ -64,7 +64,6 @@ function Travel() {
                             </div>
                         </div>
                     </section>
-
 
                     {/* - #TOUR SEARCH */}
                     <section className="tour-search ">
