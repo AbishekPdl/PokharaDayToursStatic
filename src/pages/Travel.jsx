@@ -66,6 +66,54 @@ function Travel() {
                     </section>
 
 
+                    {/* - #POPULAR*/}
+                    <section className="popular" id="destination">
+                        <motion.div
+                            variants={fadeIn("up", 0.2)}
+                            initial="hidden"
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.5 }}
+                            className="container"
+                        >
+                            <p className="font-tertiary uppercase text-[20px] tracking-[6px] section-subtitle font-bold">Explore New Horizons</p>
+                            <motion.h2
+                                className="h2 section-title"
+                                variants={fadeIn("up", 0.4)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
+                                Top Activities
+                                <div className="w-24 h-1 bg-blue-600 mx-auto rounded-full mb-4"></div>
+                            </motion.h2>
+
+                            <motion.p
+                                className="section-text"
+                                variants={fadeIn("up", 0.6)}
+                                initial="hidden"
+                                whileInView="show"
+                                viewport={{ once: true, amount: 0.5 }}
+                            >
+                                  Embark on a journey through the world's most breathtaking locations. From serene lakes to towering mountains, discover places that inspire awe and adventure.
+                            </motion.p>
+
+                            <PopularCarousel />
+
+                            <motion.div 
+                            variants={fadeIn("up", 0.7)} 
+                            initial="hidden" whileInView="show" 
+                            viewport={{ once: true, amount: 0.5 }}>
+                            <Link to="/all-activities">
+                            <motion.button className="btn btn-primary -mb-4">
+                                More Activities
+                                </motion.button>
+                                </Link>
+                            </motion.div>
+
+                        </motion.div>
+                    </section>
+
+
                     {/* - #PACKAGE */}
                     <section className="package  mb-1 " id="package">
                         <PackagesComp/>

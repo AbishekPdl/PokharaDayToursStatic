@@ -102,12 +102,30 @@ const AddActivities = ({showAddActivities, setShowAddActivities , setReloadTrigg
   }, [showAddActivities]);
 
   return (
-    <div className={`  w-full h-full fixed top-20 lg:top-0 left-0 ${showAddActivities ? 'scale-100' :'scale-0'} flex justify-center items-center transition-all duration-500 origin-top-right  z-10`}>
+    <div className={`
+      fixed 
+      inset-0 
+      z-50 
+      flex 
+      items-center 
+      justify-center 
+      bg-black 
+      bg-opacity-50 
+      transition-all 
+      duration-300 
+      ${showAddActivities 
+        ? 'opacity-100 visible' 
+        : 'opacity-0 invisible'}
+    `}
+    style={{ 
+      backdropFilter: showAddActivities ? 'blur(5px)' : 'blur(0px)',
+      pointerEvents: showAddActivities ? 'auto' : 'none'
+    }}>
 
     <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
       <button onClick={()=>setShowAddActivities(false)} 
-
-      className='absolute top-3 right-3 transition-transform duration-200 hover:scale-90 hover:bg-gray-200 p-2 rounded-full'><MdClose/></button>
+      className='absolute top-3 right-3 transition-transform duration-200 hover:scale-90 hover:bg-gray-200 p-2 rounded-full'><MdClose/>
+      </button>
 
       {/* TITLE - More Visible */}
       <h2 className="text-4xl font-extrabold text-center text-gray-900 mb-6 pb-2 border-b-4  border-customCyan">

@@ -5,12 +5,11 @@ import { Tooltip } from "react-tooltip";
 
 import { Navbar, Sidebar, ThemeSettings } from "../../components/Admin";
 import { DashBoard, Packages, Pie } from '.';
-
 import { useStateContext } from "../../contexts/ContextProvider";
-
 import '../../App.css';
 import Activities from './Activities';
 import Bookings from './Bookings';
+import MyVendor from './MyVendor';
 
 export const Admin = () => {
   const { activeMenu, themeSettings, setThemeSettings, handleClick, currentColor, currentMode } = useStateContext();
@@ -60,6 +59,7 @@ export const Admin = () => {
                 <Route path="/bookings" element={<Bookings />} />
                 <Route path="/packages" element={<Packages />} />
                 <Route path="/activities" element={<Activities />} />
+                <Route path="/my-vendor" element={<MyVendor />} />
 
                 {/* Charts */}
                 <Route path="/pie" element={<Pie />} />

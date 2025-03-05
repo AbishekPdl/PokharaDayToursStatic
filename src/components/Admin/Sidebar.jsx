@@ -80,30 +80,6 @@ const Sidebar = () => {
               <FaUser />
               <span>My Vendor</span>
             </NavLink>
-
-            <NavLink
-              to='/create-vendor'
-              onClick={handleCloseSideBar}
-              className={({ isActive }) => isActive ? activeLink : normalLink}
-              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
-              data-tooltip-id="create-vendor-tooltip"
-              data-tooltip-content="Create Vendor"
-            >
-              <MdAdd />
-              <span>Create Vendor</span>
-            </NavLink>
-            
-            <NavLink
-              to='/edit-vendor'
-              onClick={handleCloseSideBar}
-              className={({ isActive }) => isActive ? activeLink : normalLink}
-              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
-              data-tooltip-id="edit-vendor-tooltip"
-              data-tooltip-content="Edit Vendor"
-            >
-              <MdEdit />
-              <span>Edit Vendor</span>
-            </NavLink>
             </div>
           </div>
           

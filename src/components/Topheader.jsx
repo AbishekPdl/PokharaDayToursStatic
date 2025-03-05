@@ -1,5 +1,5 @@
-import {React, useState}  from 'react'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
+import {React}  from 'react'
+import { Link, useLocation } from 'react-router-dom'
 function Topheader() {
 
 const location = useLocation();
@@ -96,7 +96,7 @@ console.log(location.pathname)
                       after:content-[''] after:absolute after:left-0 after:bottom-2 
                       after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
                       hover:after:w-[50px]
-                      ${location.pathname === "/" ? "after:w-[50px]" : ""}
+                      ${location.pathname === "/" ? "after:w-[50px] text-[hsl(214,57%,51%)]" : ""}
                     `}
                     data-nav-link
                   >
@@ -196,7 +196,6 @@ console.log(location.pathname)
               </ul>
 
             </nav>
-              <Link to="/login" className="btn btn-primary">Login</Link>
           </div>
         </div>
 

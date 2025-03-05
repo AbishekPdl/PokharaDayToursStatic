@@ -102,7 +102,25 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
 
 
   return (
-    <div className={`  w-full h-full fixed top-20 lg:top-0 left-0 ${showAddPackage ? 'scale-100' :'scale-0'} flex justify-center items-center transition-all duration-500 origin-top-right  z-10`}>
+    <div className={`
+      fixed 
+      inset-0 
+      z-50 
+      flex 
+      items-center 
+      justify-center 
+      bg-black 
+      bg-opacity-50 
+      transition-all 
+      duration-300 
+      ${showAddPackage 
+        ? 'opacity-100 visible' 
+        : 'opacity-0 invisible'}
+    `}
+    style={{ 
+      backdropFilter: showAddPackage ? 'blur(5px)' : 'blur(0px)',
+      pointerEvents: showAddPackage? 'auto' : 'none'
+    }}>
 
     <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
       <button onClick={()=>setShowAddPackage(false)} 

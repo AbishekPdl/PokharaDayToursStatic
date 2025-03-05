@@ -31,10 +31,6 @@ const Packages = () => {
     package_titleDescription: '',
   });
   
-  // State for pagination
-  const [currentPage, setCurrentPage] = useState(1);
-  const packagesPerPage = 6; // Number of packages to display per page
-
   useEffect(() => {
     const fetchPackages = async () => {
       try {
@@ -87,18 +83,6 @@ const handleDelete = (packageId) => {
   setSelectedPackageId(packageId);
 };
   
-  // Calculate the index of the first and last package to display based on the current page
-  const indexOfLastPackage = currentPage * packagesPerPage;
-  const indexOfFirstPackage = indexOfLastPackage - packagesPerPage;
-  const currentPackages = packages.slice(indexOfFirstPackage, indexOfLastPackage);
-
-  // Pagination handler functions
-  const paginate = (pageNumber) => setCurrentPage(pageNumber);
-
-  // Get total pages
-  const totalPages = Math.ceil(packages.length / packagesPerPage);
-
-
 
   if (loading) return <Loading />;
   if (error) {
@@ -109,7 +93,8 @@ const handleDelete = (packageId) => {
       </>
     )
   };
-  console.log(updateFormData)
+
+  // console.log(updateFormData)
 
   return (
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
@@ -124,9 +109,9 @@ const handleDelete = (packageId) => {
         <AddPackage showAddPackage={showAddPackage} setShowAddPackage={setShowAddPackage} setReloadTrigger={setReloadTrigger}/>
 
 
-      <div className="overflow-x-auto custom-scrollbar">
+      <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">
         <table className="min-w-full table-auto border-collapse">
-          <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white">
+          <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white sticky top-0 w-full z-30">
             <tr>
               <th className="px-6 py-3 border-b text-center">Packages</th>
               <th className="px-6 py-3 border-b text-center">Title</th>
@@ -138,7 +123,7 @@ const handleDelete = (packageId) => {
             </tr>
           </thead>
           <tbody>
-            {currentPackages.map((pkg, index) => (
+            {packages.map((pkg, index) => (
               <tr 
                 key={pkg.packageId} 
                 className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${index % 2 === 0 ? "bg-gray-50" : "bg-white"}`}
@@ -203,32 +188,6 @@ const handleDelete = (packageId) => {
         </table>
       </div>
 
-      {/* Pagination Controls */}
-      <div className="flex justify-center mt-4">
-        <button
-          onClick={() => paginate(currentPage - 1)}
-          disabled={currentPage === 1}
-          className="px-4 py-2 mx-1 bg-cyan-500 text-white rounded-md disabled:opacity-50 transition-all duration-300 hover:bg-cyan-700"
-        >
-          Previous
-        </button>
-        {[...Array(totalPages)].map((_, index) => (
-          <button
-            key={index}
-            onClick={() => paginate(index + 1)}
-            className={`px-4 py-2 mx-1 ${currentPage === index + 1 ? "bg-orange-400 text-white" : "bg-gray-200 text-gray-700"} rounded-md transition-all duration-300 hover:bg-orange-500`}
-          >
-            {index + 1}
-          </button>
-        ))}
-        <button
-          onClick={() => paginate(currentPage + 1)}
-          disabled={currentPage === totalPages}
-          className="px-4 py-2 mx-1 bg-cyan-500 text-white rounded-md disabled:opacity-50 transition-all duration-300 hover:bg-cyan-700"
-        >
-          Next
-        </button>
-      </div>
     </div>
   );
 };
