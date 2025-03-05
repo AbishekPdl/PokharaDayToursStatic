@@ -4,12 +4,10 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 function Login() {
-
-  // const [id, setUserId]= useState("");
-  const [name, setUserName]= useState("");
-  const [email, setUserEmail]= useState("");
-  const [password, setUserPassword]= useState("");
-
+  const [name, setVendorName]= useState("");
+  const [email, setVendorEmail]= useState("");
+  const [password, setVendorPassword]= useState("");
+  const [vendorType, setVendorType]= useState("hotel");
   const [loginEmail, setLoginEmail]= useState("");
   const [loginPassword, setLoginPassword]= useState("");
 
@@ -18,63 +16,62 @@ function Login() {
     event.preventDefault();
   try
       {
-        await axios.post("http://localhost:8086/api/v1/users/save",
+        await axios.post("http://localhost:8086/api/v1/vendors/save",
        
       {
       
-      userName: name,
-      userEmail : email,
-      userPassword : password
+      vendorName: name,
+      vendorEmail : email,
+      vendorPassword : password,
+      vendorType: vendorType,
       
       });
-        alert("User Registation Successfully");
-        // setUserId("");
-        setUserName("");
-        setUserEmail("");
-        setUserPassword("");
-      
-      
+        alert("vendor Registation Successfully");
+        setVendorName("");
+        setVendorEmail("");
+        setVendorPassword("");
+        setVendorType("hotel");
       }
   catch(err)
       {
-        alert("User Registation Failed");
+        alert("vendor Registation Failed");
       }
  }
 
 
 
 
- async function userLogin(event)
+ async function vendorLogin(event)
   {
     event.preventDefault();
   try
       {
-        await axios.post("http://localhost:8086/api/v1/users/login",
+        await axios.post("http://localhost:8086/api/v1/vendors/login",
        
       {
       
-      userEmail : loginEmail,
-      userPassword : loginPassword
+      vendorEmail : loginEmail,
+      vendorPassword : loginPassword
       
       });
 
-      alert("User Login Successfully");
+      alert("vendor Login Successfully");
       navigate("/"); 
       setLoginEmail("");
       setLoginPassword("");
-      
+      setVendorType("hotel");
       
       }
   catch(err)
       {
-        alert("User login Failed");
+        alert("vendor login Failed");
       }
  }
 
 
 
   const [isSignUpActive, setIsSignUpActive] = useState(false);
-  const navigate = useNavigate(); // Initialize navigate
+  const navigate = useNavigate(); 
 
   const handleSignUpClick = () => {
     setIsSignUpActive(true);
@@ -105,33 +102,40 @@ function Login() {
 
           value={name}
           onChange={(event)=>{
-            setUserName(event.target.value)
+            setVendorName(event.target.value)
           }} required
 
           />
           <input type="email" placeholder="Email" 
             value={email}
             onChange={(event)=>{
-              setUserEmail(event.target.value)
+              setVendorEmail(event.target.value)
             }}
             required
           />
           <input type="password" placeholder="Password" 
             value={password}
             onChange={(event)=>{
-              setUserPassword(event.target.value)
+              setVendorPassword(event.target.value)
 
             }}
-
           required
-
           />
+            <select
+              value={vendorType}
+              onChange={(e) => setVendorType(e.target.value)}
+              className="bg-[#eee] border-none my-2 px-4 py-2 text-sm rounded-lg w-full outline-none text-gray-400"
+            >
+              <option value="hotel">Hotel</option>
+              <option value="bus">Bus</option>
+            </select>
+
           <button type='submit'>Sign Up</button>
         </form>
       </div>
 
       <div className="form-lcontainer sign-in">
-        <form onSubmit={userLogin}>
+        <form onSubmit={vendorLogin}>
           <h1>Sign In</h1>
           <div className="social-icons">
             <a href="/" className="icon"><i className="fa-brands fa-google-plus-g"></i></a>

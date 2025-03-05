@@ -7,6 +7,7 @@ import CheckIn from '../../components/Hotel/CheckIn';
 import CheckOut from '../../components/Hotel/CheckOut';
 import { RoomInfo } from '../../contexts/RoomContext';
 import KidsDropdown from '../../components/Hotel/KidsDropdown';
+import MainpageWrapper from '../../components/MainpageWrapper';
 
 const RoomDetails = () => {
   const { id } = useParams(); // id get form url (/room/:id) as string...
@@ -16,7 +17,8 @@ const RoomDetails = () => {
   const { name, description, facilities, price, imageLg } = room ?? {};
 
   return (
-    <section className="font-sans">
+    <MainpageWrapper>
+        <section className="font-sans">
       {/* Hero Banner */}
       <div 
         className='relative flex justify-center items-center bg-cover bg-center h-[60vh] md:h-[70vh]'
@@ -113,6 +115,8 @@ const RoomDetails = () => {
         </div>
       </div>
     </section>
+    </MainpageWrapper>
+
   );
 };
 
