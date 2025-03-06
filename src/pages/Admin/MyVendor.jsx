@@ -5,7 +5,7 @@ import { Loading } from "../../components/Admin";
 import AddVendor from "../../components/Admin/AddVendor";
 import { Plus } from "lucide-react";
 import { Pencil, Trash2 } from "lucide-react";
-// import EditVendor from "../../components/Admin/EditVendor";
+import EditVendor from "../../components/Admin/EditVendor";
 import Confirm from "../../components/Confirm";
 
  
@@ -17,20 +17,13 @@ const MyVendor = () => {
   const [vendor, setVendor] = useState([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
-  const [showConfirm, setShowConfirm] = useState(false);
-  const [seLectedVendorId, setSelectedVendorId]=useState(null);
     const [updateFormData, setUpdateFormData] = useState({
-    package_title: '',
-    package_description: '',
-    package_price: '',
-    package_duration: '',
-    destination: '',
-    tour_image_url: '',
-    package_itinerary: '',
-    package_titleDescription: '',
+    vendorName: '',
+    vendorEmail: '',
+    vendorType: '',
+    vendorActive: '',
   });
-
-
+  
   useEffect(() => {
     const fetchVendor = async () => {
       try {
@@ -47,8 +40,6 @@ const MyVendor = () => {
     fetchVendor();
   }, [reloadTrigger]);
 
-  console.log(vendor);
-
   if (loading) return <Loading />;
   if (error) {
     return(
@@ -58,7 +49,6 @@ const MyVendor = () => {
       </>
     )
   };
-  console.log(updateFormData)
 
   return (
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
@@ -73,91 +63,77 @@ const MyVendor = () => {
     
         <AddVendor showAddVendor={showAddVendor} setShowAddVendor={setShowAddVendor} setReloadTrigger={setReloadTrigger}/>
 
-      <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar ">
-        <table className="min-w-full table-auto border-collapse ">
-          <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white sticky top-0 w-full z-30">
-            <tr>
-              <th className="px-6 py-3 border-b text-center">Vendor</th>
-              <th className="px-6 py-3 border-b text-center">Name</th>
-              <th className="px-6 py-3 border-b text-center">Email</th>
-              <th className="px-6 py-3 border-b text-center">Type</th>
-             <th className="px-6 py-3 border-b text-center">Status</th>
-             <th className="px-6 py-3 border-b text-center">Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {vendor.map((ven, index) => (
-              <tr 
-                key={ven.vendorId} 
-                className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${index % 2 === 0 ? "bg-gray-50" : "bg-white"}`}
+        <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">
+  <table className="min-w-full table-auto border-collapse">
+    <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white sticky top-0 w-full z-30">
+      <tr>
+        <th className="px-6 py-3 border-b text-center">Vendor</th>
+        <th className="px-6 py-3 border-b text-center">Name</th>
+        <th className="px-6 py-3 border-b text-center">Email</th>
+        <th className="px-6 py-3 border-b text-center">Type</th>
+        <th className="px-6 py-3 border-b text-center">Status</th>
+        <th className="px-6 py-3 border-b text-center">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {vendor.map((ven, index) => (
+        <tr 
+          key={ven.vendorId} 
+          className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${index % 2 === 0 ? "bg-gray-50" : "bg-white"}`}
+        >
+          <td className="px-6 py-3 border-b text-center">{index + 1}</td>
+          <td className="px-6 py-3 border-b text-center capitalize">{ven.vendorName}</td>
+          <td className="px-6 py-3 border-b text-center">{ven.vendorEmail}</td>
+          <td className="px-6 py-3 border-b text-center capitalize">{ven.vendorType}</td>
+          <td className="px-6 py-3 border-b text-center">
+            <div className="flex items-center justify-center gap-2">
+              {ven.active ? (
+                <FaCheckCircle className="text-green-500" size={18} />
+              ) : (
+                <FaTimesCircle className="text-red-500" size={18} />
+              )}
+              <span>{ven.active ? "Active" : "Inactive"}</span>
+            </div>
+          </td>
+          <td className="px-6 py-3 border-b text-center">
+            <div className="flex justify-center gap-4">
+              <button 
+                onClick={() => {
+                  setUpdateVendorId(ven.vendorId);
+                  setUpdateFormData({
+                    vendorName: ven.vendorName,
+                    vendorEmail: ven.vendorEmail,
+                    vendorType: ven.vendorType,
+                    vendorActive: ven.active,
+                  });
+                  setShowEditVendor(true);
+                }} 
+                className="text-blue-500 hover:text-blue-700 transition"
               >
-                <td className="px-6 py-3 border-b text-center">{index+1}</td>
-                <td className="px-6 py-3 border-b text-center">{ven.vendorName}</td>
-                <td className="px-6 py-3 border-b text-center">{ven.vendorEmail}</td>
-                <td className="px-6 py-3 border-b text-center">{ven.vendorType}</td>
-                <td className="px-6 py-3 border-b text-center">{ven.active ?"Enabled" :"Disabled" }</td>
-                    {/* Action Buttons */}
-                  <td className="px-6 py-3 border-b text-center">
-                    <div className="flex justify-center gap-4">
-                      {/* Edit Button */}
-                      <button 
-                        onClick={() => {
-                          setUpdateVendorId(ven.vendorId)
-                          setUpdateFormData({
-                            package_title: ven.packageTitle,
-                            package_description: ven.packageDescription,
-                            package_price: ven.packagePrice,
-                            package_duration: ven.packageDuration,
-                            destination: ven.destination,
-                            package_itinerary: ven.itinerary,
-                            package_titleDescription: ven.packageTitleDescription,
-                            tour_image_url: ven.packageImageUrl,
-                          });
-                          setShowEditVendor(true)}} 
-                        className="text-blue-500 hover:text-blue-700 transition"
-                      >
-                        <Pencil size={18} />
-                      </button>
+                <Pencil size={18} />
+              </button>
 
-                      {/* <EditVendor showEditVendor={showEditVendor} setShowEditVendor={setShowEditVendor} formData={updateFormData} packageId={updateVendorId} setFormData={setUpdateFormData} setReloadTrigger={setReloadTrigger}/> */}
-                      
-                    </div>
-                  </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Pagination Controls */}
-      {/* <div className="flex justify-center mt-4">
-        <button
-          onClick={() => paginate(currentPage - 1)}
-          disabled={currentPage === 1}
-          className="px-4 py-2 mx-1 bg-cyan-500 text-white rounded-md disabled:opacity-50 transition-all duration-300 hover:bg-cyan-700"
-        >
-          Previous
-        </button>
-        {[...Array(totalPages)].map((_, index) => (
-          <button
-            key={index}
-            onClick={() => paginate(index + 1)}
-            className={`px-4 py-2 mx-1 ${currentPage === index + 1 ? "bg-orange-400 text-white" : "bg-gray-200 text-gray-700"} rounded-md transition-all duration-300 hover:bg-orange-500`}
-          >
-            {index + 1}
-          </button>
-        ))}
-        <button
-          onClick={() => paginate(currentPage + 1)}
-          disabled={currentPage === totalPages}
-          className="px-4 py-2 mx-1 bg-cyan-500 text-white rounded-md disabled:opacity-50 transition-all duration-300 hover:bg-cyan-700"
-        >
-          Next
-        </button>
-      </div> */}
+              <EditVendor 
+                showEditVendor={showEditVendor} 
+                setShowEditVendor={setShowEditVendor} 
+                formData={updateFormData} 
+                vendorId={updateVendorId}  
+                setFormData={setUpdateFormData} 
+                setReloadTrigger={setReloadTrigger}
+              />                      
+            </div>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
 
     </div>
   );
 };
 
 export default MyVendor;
+
+import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa'; // Import icons from react-icons
+
