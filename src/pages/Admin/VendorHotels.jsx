@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
-import AddPackage from "../../components/Admin/AddPackage";
 import { Plus } from "lucide-react";
+import AddHotels from "../../components/Hotel/AddHotels";
 import { Pencil, Trash2 } from "lucide-react";
 import EditPackage from "../../components/Admin/EditPackage";
 import Confirm from "../../components/Confirm";
@@ -98,44 +98,46 @@ const handleDelete = (packageId) => {
   return (
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
       <div className=" lg:pt-2 pt-20">
-      <Header category="Dashboard" title="Packages" />
+      <Header category="Dashboard" title="Hotels" />
       <button className="px-4 py-2 flex items-center mx-1 mb-1 ml-auto bg-cyan-500 text-white rounded-md disabled:opacity-50 transition-all duration-300 hover:bg-cyan-700"
         onClick={() => setShowAddHotel(true)}>
           <Plus className="mr-2" size={18} /> 
-          Add Package</button>
+          Add Hotel</button>
       </div>
     
-        <AddPackage showAddHotel={showAddHotel} setShowAddHotel={setShowAddHotel} setReloadTrigger={setReloadTrigger}/>
+        <AddHotels showAddHotel={showAddHotel} setShowAddHotel={setShowAddHotel} setReloadTrigger={setReloadTrigger}/>
 
 
       <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">
         <table className="min-w-full table-auto border-collapse">
           <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white sticky top-0 w-full z-30">
             <tr>
-              <th className="px-6 py-3 border-b text-center">Packages</th>
-              <th className="px-6 py-3 border-b text-center">Title</th>
+              <th className="px-6 py-3 border-b text-center">Hotels</th>
+              <th className="px-6 py-3 border-b text-center">Name</th>
+              <th className="px-6 py-3 border-b text-center">Description</th>
               <th className="px-6 py-3 border-b text-center">Price</th>
-              <th className="px-6 py-3 border-b text-center">Duration (Days)</th>
-              <th className="px-6 py-3 border-b text-center">Destination</th>
+              <th className="px-6 py-3 border-b text-center">Locaion</th>
+              <th className="px-6 py-3 border-b text-center">Contact</th>
               <th className="px-6 py-3 border-b text-center">Image</th>
               <th className="px-6 py-3 border-b text-center">Action</th>
             </tr>
           </thead>
           <tbody>
-            {vendorHotels.map((pkg, index) => (
+            {vendorHotels.map((venHotel, index) => (
               <tr 
-                key={pkg.packageId} 
+                key={venHotel.hotelId} 
                 className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${index % 2 === 0 ? "bg-gray-50" : "bg-white"}`}
               >
                 <td className="px-6 py-3 border-b text-center">{index+1}</td>
-                <td className="px-6 py-3 border-b text-center">{pkg.packageTitle}</td>
-                <td className="px-6 py-3 border-b text-center">{pkg.packagePrice}</td>
-                <td className="px-6 py-3 border-b text-center">{pkg.packageDuration}</td>
-                <td className="px-6 py-3 border-b text-center">{pkg.destination}</td>
+                <td className="px-6 py-3 border-b text-center">{venHotel.hotelName}</td>
+                <td className="px-6 py-3 border-b text-center">{venHotel.hotelDescription}</td>
+                <td className="px-6 py-3 border-b text-center">{venHotel.hotelPrice}</td>
+                <td className="px-6 py-3 border-b text-center">{venHotel.hotelDestination}</td>
+                <td className="px-6 py-3 border-b text-center">{venHotel.hotelContact}</td>
                 <td className="px-6 py-3 border-b text-center">
                   <img
-                    src={`http://localhost:8086${pkg.packageImageUrl}`}
-                    alt={pkg.packageImageUrl}
+                    src={`http://localhost:8086${venHotel.hotelImageUrl}`}
+                    alt={venHotel.hotelImageUrl}
                     className="w-12 h-12 object-cover rounded-md mx-auto transition-all duration-300 transform hover:scale-110"
                   />
                 </td>
@@ -145,16 +147,15 @@ const handleDelete = (packageId) => {
                       {/* Edit Button */}
                       <button 
                         onClick={() => {
-                          setUpdatePackageId(pkg.packageId)
+                          setUpdatePackageId(venHotel.hotelId)
                           setUpdateFormData({
-                            package_title: pkg.packageTitle,
-                            package_description: pkg.packageDescription,
-                            package_price: pkg.packagePrice,
-                            package_duration: pkg.packageDuration,
-                            destination: pkg.destination,
-                            package_itinerary: pkg.itinerary,
-                            package_titleDescription: pkg.packageTitleDescription,
-                            tour_image_url: pkg.packageImageUrl,
+                            hotel_name: venHotel.hotelName,
+                            hotel_description: venHotel.hotelDescription,
+                            hotel_price: venHotel.hotelPrice,
+                            hotel_image_url: venHotel.hotelImageUrl,
+                            hotel_destination: venHotel.hotelDestination,
+                            hotel_contact: venHotel.hotelContact,
+                            vendor_id:'1',
                           });
                           setShowEditHotel(true)}} 
                         className="text-blue-500 hover:text-blue-700 transition"
@@ -166,7 +167,7 @@ const handleDelete = (packageId) => {
                       
                       {/* Delete Button */}
                       <button 
-                        onClick={() => handleDelete(pkg.packageId)} 
+                        onClick={() => handleDelete(venHotel.packageId)} 
                         className="text-red-500 hover:text-red-700 transition"
                       >
                         <Trash2 size={18} /> 

@@ -43,13 +43,13 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
       hotelDescription: formData.hotel_description,
       hotelPrice: formData.hotel_price,
       hotelDestination: formData.hotel_destination,
-      hotelItinerary: formData.hotel_contact,
+      hotelContact: formData.hotel_contact,
       vendorId: formData.vendor_id,
     };
     console.log(formDataToSend);
     console.log(formData);
     // Convert object to JSON string
-    formDataToSend.append("hotelData", JSON.stringify(hotelData)); 
+    formDataToSend.append("hotelsData", JSON.stringify(hotelData)); 
     
     // Append the image file (Ensure formData hotel_image_url is a File object)
     if (formData.hotel_image_url instanceof File) {
@@ -196,6 +196,20 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
               id="hotelDestination"
               name="hotel_destination"
               value={formData.hotel_destination}
+              onChange={handleChange}
+              required
+              className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
+            />
+          </div>
+
+          {/* Contact */}
+          <div>
+            <label htmlFor="hotelContact" className="block text-lg font-semibold text-gray-800">Contact:</label>
+            <input
+              type="text"
+              id="hotelContact"
+              name="hotel_contact"
+              value={formData.hotel_contact}
               onChange={handleChange}
               required
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
