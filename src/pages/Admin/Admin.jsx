@@ -10,6 +10,7 @@ import '../../App.css';
 import Activities from './Activities';
 import Bookings from './Bookings';
 import MyVendor from './MyVendor';
+import VendorHotels from './VendorHotels';
 
 export const Admin = () => {
   const { activeMenu, themeSettings, setThemeSettings, handleClick, currentColor, currentMode } = useStateContext();
@@ -60,6 +61,7 @@ export const Admin = () => {
                 <Route path="/packages" element={<Packages />} />
                 <Route path="/activities" element={<Activities />} />
                 <Route path="/my-vendor" element={<MyVendor />} />
+                <Route path="/vendor-hotels" element={<VendorHotels />} />
 
                 {/* Charts */}
                 <Route path="/pie" element={<Pie />} />

@@ -166,7 +166,7 @@ const Sidebar = () => {
             </NavLink>
 
             <NavLink
-              to='/hotel-packages'
+              to='/vendor-hotels'
               onClick={handleCloseSideBar}
               className={({ isActive }) => isActive ? activeLink : normalLink}
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
