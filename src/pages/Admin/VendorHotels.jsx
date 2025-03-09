@@ -5,7 +5,7 @@ import { Loading } from "../../components/Admin";
 import { Plus } from "lucide-react";
 import AddHotels from "../../components/Hotel/AddHotels";
 import { Pencil, Trash2 } from "lucide-react";
-import EditPackage from "../../components/Admin/EditPackage";
+import EditHotels from "../../components/Hotel/EditHotels";
 import Confirm from "../../components/Confirm";
 import { toast } from "react-toastify";
 
@@ -163,7 +163,7 @@ const handleDelete = (packageId) => {
                         <Pencil size={18} />
                       </button>
 
-                      <EditPackage showEditHotel={showEditHotel} setShowEditHotel={setShowEditHotel} formData={updateFormData} packageId={updateVendorHotelId} setFormData={setUpdateFormData} setReloadTrigger={setReloadTrigger}/>
+                      <EditHotels showEditHotel={showEditHotel} setShowEditHotel={setShowEditHotel} formData={updateFormData} hotelId={updateVendorHotelId} setFormData={setUpdateFormData} setReloadTrigger={setReloadTrigger}/>
                       
                       {/* Delete Button */}
                       <button 
