@@ -12,7 +12,6 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
     room_price: '',
     room_image: null,
     room_capacity: '',
-    available_rooms: ''
   });
 
   useEffect(() => {
@@ -48,40 +47,53 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    try {
-      const formDataToSend = new FormData();
-      Object.keys(formData).forEach(key => {
-        formDataToSend.append(key, formData[key]);
-      });
 
+    const formDataToSend = new FormData();
+    const roomData = {
+      hotelId: formData.hotel_id,
+      roomType: formData.room_type,
+      roomDescription: formData.room_description,
+      roomPrice: formData.room_price,
+      roomCapacity: formData.room_capacity,
+    };
+
+    // Convert object to JSON string
+    formDataToSend.append("roomTypeData", JSON.stringify(roomData)); 
+    
+    // Append the image file
+    if (formData.room_image instanceof File) {
+      formDataToSend.append("file", formData.room_image);
+    } else {
+      console.error("No valid file selected");
+      return;
+    }
+
+    try {
       const response = await axios.post(
-        'http://localhost:8086/api/v1/room-types/add',
-        formDataToSend,
+        "http://localhost:8086/api/v1/room-types/create", 
+        formDataToSend, 
         {
           headers: {
-            'Content-Type': 'multipart/form-data',
+            'Content-Type': 'multipart/form-data', 
           },
         }
       );
-
-      if (response.status === 201) {
-        toast.success('Room type added successfully!');
-        setShowAddRoomType(false);
-        setReloadTrigger(prev => !prev);
-        setFormData({
-          hotel_id: '',
-          room_type: '',
-          room_description: '',
-          room_price: '',
-          room_image: null,
-          room_capacity: '',
-          available_rooms: ''
-        });
-      }
-    } catch (error) {
-      console.error('Error adding room type:', error);
-      toast.error('Failed to add room type');
+      
+      console.log(response);
+      toast.success("Room Added successfully");
+      setFormData({
+        hotel_id: '',
+        room_type: '',
+        room_description: '',
+        room_price: '',
+        room_capacity: '',
+        room_image: null,
+      });
+      setReloadTrigger(prev => !prev);
+      setShowAddRoom(false);
+    } catch (e) {
+      console.log(e);
+      toast.error("Failed to Add Room. Please try again later..."); 
     }
   };
 
@@ -183,20 +195,7 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
             </div>
           </div>
 
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-gray-700">
-              Available Rooms
-            </label>
-            <input
-              type="number"
-              name="available_rooms"
-              value={formData.available_rooms}
-              onChange={handleInputChange}
-              className="w-full p-2 border rounded-md focus:ring-2 focus:ring-cyan-500"
-              required
-              min="0"
-            />
-          </div>
+
 
           <div className="space-y-2">
             <label className="block text-sm font-medium text-gray-700">
