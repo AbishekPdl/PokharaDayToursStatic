@@ -2,15 +2,15 @@ import React, {useState} from 'react';
 import { Link, NavLink } from "react-router-dom";
 import { MdDashboard, MdOutlineCancel } from "react-icons/md";
 import { AiOutlinePieChart } from "react-icons/ai";
-import { FaBus, FaHotel, FaBox, FaUser} from "react-icons/fa";
-import { MdAdd, MdEdit } from "react-icons/md";
+import { FaBus, FaHotel, FaBox, FaUser, FaChevronDown, FaListAlt, FaPlusSquare} from "react-icons/fa";
 import { useStateContext } from "../../contexts/ContextProvider";
-import { FaChevronDown } from 'react-icons/fa';
 const Sidebar = () => {
   const { activeMenu, setActiveMenu, screenSize, currentColor } = useStateContext();
   const [showVendor, setShowVendor]= useState(false); 
   const [showBookings, setBookings] = useState(false);
   const [showPackage, setPackage] = useState(false);
+  const [showHotels, setShowHotels] = useState(false);
+  const [showBus, setShowBus] = useState(false);
   
 
   const handleCloseSideBar = () => {
@@ -74,8 +74,6 @@ const Sidebar = () => {
               onClick={handleCloseSideBar}
               className={({ isActive }) => isActive ? activeLink : normalLink}
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
-              data-tooltip-id="my-vendor-tooltip"
-              data-tooltip-content="My Vendor"
             >
               <FaUser />
               <span>My Vendor</span>
@@ -83,9 +81,7 @@ const Sidebar = () => {
             </div>
           </div>
           
-
-
-
+          
           {/* Bookings Section */}
           <div>
           <div className='flex justify-between w-full items-center pr-2' onClick={()=>setBookings(prev=>!prev)}>
@@ -109,8 +105,7 @@ const Sidebar = () => {
               onClick={handleCloseSideBar}
               className={({ isActive }) => isActive ? activeLink : normalLink}
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
-              data-tooltip-id="hotel-booking-tooltip"
-              data-tooltip-content="Hotel Booking"
+
             >
               <FaHotel />
               <span>Hotel Booking</span>
@@ -151,9 +146,7 @@ const Sidebar = () => {
             >
               <FaBox />
               <span>Packages</span>
-            </NavLink>
-
-            
+            </NavLink>      
             <NavLink
               to='/activities'
               onClick={handleCloseSideBar}
@@ -165,16 +158,61 @@ const Sidebar = () => {
               <span>Activities</span>
             </NavLink>
 
-            <NavLink
-              to='/vendor-hotels'
-              onClick={handleCloseSideBar}
-              className={({ isActive }) => isActive ? activeLink : normalLink}
-              style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
-            
-            >
-              <FaHotel />
-              <span>Hotel</span>
-            </NavLink>
+            </div>
+          </div>
+
+          {/* Hotels section */}
+          <div>
+          <div className='flex justify-between w-full items-center pr-2' onClick={() => setShowHotels(prev => !prev)}>
+          <p className='text-gray-400 m-3 mt-4 uppercase'>Hotels</p>
+          <FaChevronDown className={`${showHotels ? 'text-orange-700 ' : 'rotate-180 text-gray-400'} transition-all duration-500 text-xl `} />
+          </div>
+
+          <div className={`w-full ${showHotels ? 'max-h-[300px]' : 'max-h-0'} overflow-hidden transition-all duration-500`}>
+
+          <NavLink
+          to='/vendor-hotels'
+          onClick={handleCloseSideBar}
+          className={({ isActive }) => isActive ? activeLink : normalLink}
+          style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+          >
+          <FaHotel />
+          <span>Hotel</span>
+          </NavLink>
+
+          <NavLink
+          to='/vendor-hotels-hotelroomtypes'
+          onClick={handleCloseSideBar}
+          className={({ isActive }) => isActive ? activeLink : normalLink}
+          style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+          >
+          <FaListAlt /> {/* Icon for Add Room Types */}
+          <span>Add Room Types</span>
+          </NavLink>
+
+          <NavLink
+          to='/vendor-addhotels-rooms'
+          onClick={handleCloseSideBar}
+          className={({ isActive }) => isActive ? activeLink : normalLink}
+          style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
+          >
+          <FaPlusSquare /> {/* Icon for Add Rooms */}
+          <span>Add Room</span>
+          </NavLink>
+
+          </div>
+          </div>
+
+
+          {/* bus */}
+          <div>
+          <div className='flex justify-between w-full items-center pr-2' onClick={()=>setShowBus(prev=>!prev)}>
+            <p className='text-gray-400 m-3 mt-4 uppercase'>Bus</p>
+            <FaChevronDown className={`${showBus ?'text-orange-700 ':'rotate-180 text-gray-400'} transition-all duration-500 text-xl `}/>
+            </div>
+
+            <div className={`w-full ${showBus ? 'max-h-[300px]' : 'max-h-0'} overflow-hidden transition-all duration-500`}>
+
             <NavLink
               to='/bus-packages'
               onClick={handleCloseSideBar}
@@ -187,11 +225,9 @@ const Sidebar = () => {
               <span>Bus</span>
             </NavLink>
 
-
             </div>
 
           </div>
-
 
           {/* Charts Section */}
           <div>
