@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { X, User, Mail, Briefcase, ChevronDown, CheckCircle2, AlertCircle, ToggleLeft, ToggleRight } from 'lucide-react';
+import { X, User, Mail, Briefcase, ChevronDown, CheckCircle2, AlertCircle} from 'lucide-react';
 import { toast } from "react-toastify";
 
 const EditVendor = ({ showEditVendor, setShowEditVendor, formData, vendorId, setFormData, setReloadTrigger }) => {
@@ -154,6 +154,7 @@ const EditVendor = ({ showEditVendor, setShowEditVendor, formData, vendorId, set
                 </button>
               </div>
             </div>
+
           </div>
 
           {/* Error Message */}

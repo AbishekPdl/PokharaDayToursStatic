@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 import { Pencil, Trash2 } from "lucide-react";
 import Confirm from "../../components/Confirm";
 import { toast } from "react-toastify";
+import EditRooms from "../../components/Hotel/EditRooms";
 import AddRoom from "../../components/Hotel/AddRoom";
 import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
  
@@ -93,7 +94,7 @@ const AllRooms = () => {
                     <td className="px-6 py-3 border-b text-center">{room.roomType.roomType}</td>
                     <td className="px-6 py-3 border-b text-center">{room.roomNumber}</td>
                     <td className="px-6 py-3 border-b text-center">
-                      <div div className="flex items-center justify-center gap-2 ">
+                      <div className="flex items-center justify-center gap-2">
                         {room.roomAvailability ? (
                           <FaCheckCircle className="text-green-500" size={18} />
                         ) : (
@@ -101,7 +102,7 @@ const AllRooms = () => {
                         )}
                         <span>{room.roomAvailability ? "Available" : "Unavailable"}</span>
                       </div>
-                    </td>
+              </td>
                     <td className="px-6 py-3 border-b text-center">
                       <div className="flex justify-center gap-4">
                       <button 
@@ -121,14 +122,14 @@ const AllRooms = () => {
                       </button>
 
                             {/* Edit Room  Modal */}
-                          {/* <EditRooms
+                          <EditRooms
                             showEditRoom={showEditRoom}
                             setShowEditRoom={setShowEditRoom}
                             formData={updateFormData}
                             setFormData={setUpdateFormData}
                             roomId={updateRoomId}
                             setReloadTrigger={setReloadTrigger}
-                          />      */}
+                          />     
 
                         <button onClick={() => handleDelete(room.roomId)} className="text-red-500 hover:text-red-700 transition">
                           <Trash2 size={18} />
