@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { X } from 'lucide-react';
 import { toast } from 'react-toastify';
+import { MdClose } from 'react-icons/md';
 
 const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger }) => {
   const [hotels, setHotels] = useState([]);
@@ -30,18 +30,23 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
     }
   }, [showAddRoomType]);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
+  useEffect(() => {
+    if (showAddRoomType) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
 
-  const handleImageChange = (e) => {
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [showAddRoomType]);
+
+  const handleChange = (e) => {
+    const { name, value, type, files } = e.target;
     setFormData(prev => ({
       ...prev,
-      room_image: e.target.files[0]
+      [name]: type === "file" ? files[0] : value
     }));
   };
 
@@ -57,10 +62,8 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
       roomCapacity: formData.room_capacity,
     };
 
-    // Convert object to JSON string
-    formDataToSend.append("roomTypeData", JSON.stringify(roomData)); 
-    
-    // Append the image file
+    formDataToSend.append("roomTypeData", JSON.stringify(roomData));
+
     if (formData.room_image instanceof File) {
       formDataToSend.append("file", formData.room_image);
     } else {
@@ -70,15 +73,15 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
 
     try {
       const response = await axios.post(
-        "http://localhost:8086/api/v1/room-types/create", 
-        formDataToSend, 
+        "http://localhost:8086/api/v1/room-types/create",
+        formDataToSend,
         {
           headers: {
-            'Content-Type': 'multipart/form-data', 
+            'Content-Type': 'multipart/form-data',
           },
         }
       );
-      
+
       console.log(response);
       toast.success("Room Added successfully");
       setFormData({
@@ -90,138 +93,153 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
         room_image: null,
       });
       setReloadTrigger(prev => !prev);
-      setShowAddRoom(false);
+      setShowAddRoomType(false);
     } catch (e) {
       console.log(e);
-      toast.error("Failed to Add Room. Please try again later..."); 
+      toast.error("Failed to Add Room. Please try again later...");
     }
   };
 
-  if (!showAddRoomType) return null;
-
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-lg w-full max-w-2xl">
-        <div className="flex justify-between items-center p-6 border-b">
-          <h2 className="text-2xl font-semibold text-gray-800">Add Room Type</h2>
-          <button
-            onClick={() => setShowAddRoomType(false)}
-            className="text-gray-500 hover:text-gray-700"
-          >
-            <X size={24} />
-          </button>
-        </div>
+    <div
+      className={`
+        fixed 
+        inset-0 
+        z-50 
+        flex 
+        items-center 
+        justify-center 
+        bg-black 
+        bg-opacity-50 
+        transition-all 
+        duration-300 
+        ${showAddRoomType ? "opacity-100 visible" : "opacity-0 invisible"}
+      `}
+      style={{
+        backdropFilter: showAddRoomType ? "blur(5px)" : "blur(0px)",
+        pointerEvents: showAddRoomType ? "auto" : "none",
+      }}
+    >
+      <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
+        <button
+          onClick={() => setShowAddRoomType(false)}
+          className="absolute top-3 right-3 transition-transform duration-200 hover:scale-90 hover:bg-gray-200 p-2 rounded-full"
+        >
+          <MdClose />
+        </button>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-gray-700">
-              Select Hotel
-            </label>
-            <select
-              name="hotel_id"
-              value={formData.hotel_id}
-              onChange={handleInputChange}
-              className="w-full p-2 border rounded-md focus:ring-2 focus:ring-cyan-500"
-              required
-            >
-              <option value="">Select a hotel</option>
-              {hotels.map(hotel => (
-                <option key={hotel.hotelId} value={hotel.hotelId}>
-                  {hotel.hotelName}
-                </option>
-              ))}
-            </select>
-          </div>
+        <h2 className="text-4xl font-extrabold text-center text-gray-900 mb-6 pb-2 border-b-4 border-customCyan">
+          Add New Room Type
+        </h2>
 
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-gray-700">
-              Room Type
-            </label>
-            <input
-              type="text"
-              name="room_type"
-              value={formData.room_type}
-              onChange={handleInputChange}
-              className="w-full p-2 border rounded-md focus:ring-2 focus:ring-cyan-500"
-              required
-              placeholder="e.g., Deluxe, Suite, Standard"
-            />
-          </div>
+        <form onSubmit={handleSubmit}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Hotel Selection */}
+            <div>
+              <label className="block text-lg font-semibold text-gray-800">
+                Select Hotel
+              </label>
+              <select
+                name="hotel_id"
+                value={formData.hotel_id}
+                onChange={handleChange}
+                className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
+                required
+              >
+                <option value="">Select a hotel</option>
+                {hotels.map(hotel => (
+                  <option key={hotel.hotelId} value={hotel.hotelId}>
+                    {hotel.hotelName}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-gray-700">
-              Description
-            </label>
-            <textarea
-              name="room_description"
-              value={formData.room_description}
-              onChange={handleInputChange}
-              className="w-full p-2 border rounded-md focus:ring-2 focus:ring-cyan-500"
-              required
-              rows="3"
-              placeholder="Room description..."
-            />
-          </div>
+            {/* Room Type */}
+            <div>
+              <label className="block text-lg font-semibold text-gray-800">
+                Room Type
+              </label>
+              <input
+                type="text"
+                name="room_type"
+                value={formData.room_type}
+                onChange={handleChange}
+                className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
+                required
+                placeholder="e.g., Deluxe, Suite, Standard"
+              />
+            </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-gray-700">
+            {/* Description */}
+            <div>
+              <label className="block text-lg font-semibold text-gray-800">
+                Description
+              </label>
+              <textarea
+                name="room_description"
+                value={formData.room_description}
+                onChange={handleChange}
+                className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
+                required
+                rows="3"
+                placeholder="Room description..."
+              />
+            </div>
+
+            {/* Price */}
+            <div>
+              <label className="block text-lg font-semibold text-gray-800">
                 Price per Night
               </label>
               <input
                 type="number"
                 name="room_price"
                 value={formData.room_price}
-                onChange={handleInputChange}
-                className="w-full p-2 border rounded-md focus:ring-2 focus:ring-cyan-500"
+                onChange={handleChange}
+                className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
                 required
                 min="0"
               />
             </div>
 
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-gray-700">
+            {/* Room Capacity */}
+            <div>
+              <label className="block text-lg font-semibold text-gray-800">
                 Room Capacity
               </label>
               <input
                 type="number"
                 name="room_capacity"
                 value={formData.room_capacity}
-                onChange={handleInputChange}
-                className="w-full p-2 border rounded-md focus:ring-2 focus:ring-cyan-500"
+                onChange={handleChange}
+                className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
                 required
                 min="1"
               />
             </div>
+
+            {/* Room Image */}
+            <div>
+              <label className="block text-lg font-semibold text-gray-800">
+                Room Image
+              </label>
+              <input
+                type="file"
+                name="room_image"
+                onChange={handleChange}
+                className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
+                accept="image/*"
+                required
+              />
+            </div>
           </div>
 
-
-
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-gray-700">
-              Room Image
-            </label>
-            <input
-              type="file"
-              name="room_image"
-              onChange={handleImageChange}
-              className="w-full p-2 border rounded-md focus:ring-2 focus:ring-cyan-500"
-              accept="image/*"
-              required
-            />
-          </div>
-
-          <div className="flex justify-end space-x-4 pt-4">
-            <button
-              type="button"
-              onClick={() => setShowAddRoomType(false)}
-              className="px-4 py-2 text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300"
-            >
-              Cancel
-            </button>
+          {/* Submit Button */}
+          <div className="mt-6 text-center">
             <button
               type="submit"
-              className="px-4 py-2 text-white bg-cyan-500 rounded-md hover:bg-cyan-600"
+              className="px-6 py-3 bg-gray-100 text-gray-500 font-semibold text-lg rounded-lg shadow-md hover:bg-customCyan focus:outline-none focus:ring-2 focus:ring-customCyan"
             >
               Add Room Type
             </button>

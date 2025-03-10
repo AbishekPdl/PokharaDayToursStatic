@@ -65,7 +65,7 @@ const EditHotels = ({ showEditHotel, setShowEditHotel, hotelId, formData, setFor
           flex 
           items-center 
           justify-center 
-          bg-black 
+          bg-black/15 
           bg-opacity-50 
           transition-all 
           duration-300 
