@@ -7,7 +7,7 @@ import { Plus } from "lucide-react";
 import { Pencil, Trash2 } from "lucide-react";
 import EditVendor from "../../components/Admin/EditVendor";
 import Confirm from "../../components/Confirm";
-
+import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
  
 const MyVendor = () => {
   const [showAddVendor, setShowAddVendor] = useState(false);
@@ -135,5 +135,4 @@ const MyVendor = () => {
 
 export default MyVendor;
 
-import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa'; // Import icons from react-icons
 
