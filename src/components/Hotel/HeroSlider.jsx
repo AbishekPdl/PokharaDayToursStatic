@@ -35,9 +35,6 @@ const HeroSlider = () => {
             <h1 className='font-primary text-3xl md:text-5xl lg:text-7xl uppercase tracking-wide max-w-5xl mx-auto leading-tight mb-8 font-bold'>
               {slider.title}
             </h1>
-            <button className='px-8 py-3 md:px-10 md:py-4 bg-primary hover:bg-primary/90 text-white uppercase tracking-wider font-medium transition-all duration-300 text-sm md:text-base rounded-sm mx-auto'>
-              {slider.btnNext}
-            </button>
           </div>
   
           {/* Background Image */}

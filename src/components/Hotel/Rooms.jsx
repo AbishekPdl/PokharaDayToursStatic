@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { RoomInfo } from '../../contexts/RoomContext';
 import { SpinnerDotted } from 'spinners-react';
 import Room from "../../components/Hotel/Room";
+import OldRoom from './OldRoom';
 
 const Rooms = () => {
 
@@ -29,7 +30,7 @@ const Rooms = () => {
         <div className='grid grid-cols-1 max-w-sm mx-auto gap-[30px] lg:grid-cols-3 lg:max-w-none lg:mx-0'>
           {
             rooms.map(room =>
-              <Room key={room.id} room={room} />
+              <OldRoom key={room.id} room={room} />
             )
           }
         </div>

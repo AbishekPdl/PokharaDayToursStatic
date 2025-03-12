@@ -58,7 +58,7 @@ const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomI
     };
 
     try {
-      await axios.put(`http://localhost:8086/api/rooms/update/${roomId}`, dataToSend);
+      await axios.put(`http://localhost:8086/api/v1/rooms/update/${roomId}`, dataToSend);
       toast.success("Room updated successfully!");
       setReloadTrigger(prev => !prev);
       setShowEditRoom(false);

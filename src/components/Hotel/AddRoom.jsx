@@ -72,7 +72,7 @@ const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger }) => {
     }
 
     try {
-      await axios.post('http://localhost:8086/api/rooms/create', dataToSend);
+      await axios.post('http://localhost:8086/api/v1/rooms/create', dataToSend);
       setSuccess('Room added successfully!');
       setFormData({
         room_type_id: '',

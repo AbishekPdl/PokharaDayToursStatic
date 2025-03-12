@@ -10,11 +10,9 @@ import KidsDropdown from '../../components/Hotel/KidsDropdown';
 import MainpageWrapper from '../../components/MainpageWrapper';
 
 const RoomDetails = () => {
-  const { id } = useParams(); // id get form url (/room/:id) as string...
+  const { names } = useParams(); // id get form url (/room/:id) as string...
   const { rooms } = useContext(RoomInfo);
 
-  const room = rooms.find(room => room.id === +id);
-  const { name, description, facilities, price, imageLg } = room ?? {};
 
   return (
     <MainpageWrapper>
