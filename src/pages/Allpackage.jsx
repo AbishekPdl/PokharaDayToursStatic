@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Loading } from "../components/Admin";
 import { motion } from "framer-motion";
 import MainpageWrapper from "../components/MainpageWrapper";
 export default function Allpackage() {
@@ -29,29 +28,25 @@ export default function Allpackage() {
     fetchPackages();
   }, []);
 
-  if (loading) {
-    return <Loading />;
-  }
-
-  if (error) {
-    return (
-        <>
-        <Loading />
-        <p className=" text-red-500 font-medium flex justify-center pt-36 ">
-        ❌ {error}
-        </p>
-        </>
-    );
-  }
-
   return (
-    <MainpageWrapper>
-                   {/* Banner Image */}
-        <div className="w-full h-[30vh] bg-cover bg-center relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/70" 
-            style={{ backgroundImage: 'url(/images/ff.jpeg)' }}>
-        </div>
+<MainpageWrapper>
+  {/* Banner Image */}
+  <div className="w-full h-[30vh] bg-cover bg-center relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/70" 
+      style={{ backgroundImage: 'url(/images/ff.jpeg)' }}>
+  </div>
 
-        <div className="max-w-7xl mx-auto px-4 py-16 bg-gradient-to-b from-gray-50 to-white rounded-2xl">
+  <div className="max-w-7xl mx-auto px-4 py-16 bg-gradient-to-b from-gray-50 to-white rounded-2xl">
+    {loading ? (
+      <div className="flex flex-col items-center justify-center h-64 w-full gap-5">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500 "></div>
+        <p className="text-gray-600 font-medium">Loading packages...</p>
+      </div>
+    ) : error ? (
+      <div className="flex flex-col items-center justify-center h-64 w-full gap-5">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500 "></div>
+        <p className="text-red-500 bg-red-50 px-4 py-3 rounded-lg">{error}, Package Not Found</p>
+      </div>
+    ) : (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {allPackage.map((pkg, id) => (
           <motion.div
@@ -99,8 +94,9 @@ export default function Allpackage() {
           </motion.div>
         ))}
       </div>
-        </div>
-    </MainpageWrapper>
+    )}
+  </div>
+</MainpageWrapper>
 
   );
 }

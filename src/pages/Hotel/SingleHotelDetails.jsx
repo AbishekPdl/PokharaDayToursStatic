@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
-import { MapPin, Phone, Star, Wifi, Coffee, Tv, Bath, Car, Utensils, Users, DollarSign, 
-         ArrowRight, Check, X, 
-         ChevronDown } from 'lucide-react';
+import { MapPin, Phone, Star, Wifi, Coffee, Tv, Bath, Car, Utensils, Users, ArrowRight, Check, X, ChevronDown } from 'lucide-react';
 import MainpageWrapper from '../../components/MainpageWrapper';
 
 const facilities = [
