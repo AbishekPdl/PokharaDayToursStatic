@@ -22,8 +22,6 @@ export const fadeIn = (direction, delay) => {
     };
   };
 
-
-
 export const containerVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
