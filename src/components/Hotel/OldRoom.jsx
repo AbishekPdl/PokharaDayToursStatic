@@ -199,6 +199,17 @@ const OldRoom = ({ room }) => {
             <span className='relative z-10 group-hover:text-white transition-colors duration-300'>Book Now</span>
             <span className='absolute inset-0 bg-gray-800 -translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out'></span>
           </Link>
+
+          
+          <Link
+            to={`/room/${id}`}
+            className='relative block w-full py-3 px-4 bg-accent text-white text-center rounded-md font-medium overflow-hidden group-hover:shadow-md transition-all duration-300'
+          >
+            <span className='relative z-10 group-hover:text-white transition-colors duration-300'>Book Now</span>
+            <span className='absolute inset-0 bg-gray-800 -translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out'></span>
+          </Link>
+
+          
         </div>
       </div>
     </div>
