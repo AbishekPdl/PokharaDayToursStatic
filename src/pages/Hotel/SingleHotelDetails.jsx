@@ -4,6 +4,7 @@ import axios from 'axios';
 import { MapPin, Phone, Star, Wifi, Coffee, Tv, Bath, Car, Utensils, Users, ArrowRight, Check, X, ChevronDown } from 'lucide-react';
 import MainpageWrapper from '../../components/MainpageWrapper';
 import BookForm from '../../components/Hotel/BookForm';
+import HotelReservationForm from '../../components/Hotel/HotelReservationForm';
 
 const facilities = [
   { icon: Wifi, name: 'Free WiFi', description: 'High-speed internet throughout the property' },
@@ -31,7 +32,8 @@ const SingleHotelDetails = () => {
   const [activeTab, setActiveTab] = useState('description');
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [showAmenityDetails, setShowAmenityDetails] = useState(null);
-
+  const [showReservationForm, setShowReservationForm] = useState(false);
+  console.log(showReservationForm)
   useEffect(() => {
     const fetchHotelData = async () => {
       try {
@@ -136,7 +138,7 @@ const SingleHotelDetails = () => {
               Amenities
             </button>
           </div>
-          
+
           <div className="p-4 sm:p-6">
             {activeTab === 'description' && (
               <div className="animate-fadeIn">
@@ -170,149 +172,84 @@ const SingleHotelDetails = () => {
           </div>
         </div>
 
-       
-        {/* <div className="bg-white rounded-lg shadow-lg p-4 sm:p-6 mb-6 sm:mb-8">
-          <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Available Rooms</h2>
-          <div className="space-y-4 sm:space-y-6">
+        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 sm:p-8 mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">Available Rooms</h2>
+          <div className="space-y-6">
             {hotel?.roomTypes && hotel.roomTypes.map(roomType => (
               <div 
                 key={roomType.roomTypeId} 
-                className="border rounded-xl overflow-hidden hover:shadow-md transition-shadow"
+                className="border rounded-2xl overflow-hidden hover:shadow-md transition-shadow duration-300"
               >
                 <div className="flex flex-col md:flex-row">
-                  <div className="w-full md:w-1/3 h-48 sm:h-56 md:h-auto">
+                  {/* Image container with fixed dimensions and hover effect */}
+                  <div className="w-full md:w-1/3 h-56 md:h-64 flex-shrink-0 overflow-hidden relative group">
                     <img 
                       src={`http://localhost:8086/${roomType.roomImageUrl}`} 
                       alt={roomType.roomImageUrl} 
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
+                    <div className="absolute inset-0 bg-black bg-opacity-10 group-hover:bg-opacity-20 transition-opacity duration-300"></div>
                   </div>
-                  <div className="p-4 sm:p-6 flex-1">
-                    <div className="flex flex-col sm:flex-row justify-between items-start mb-3 sm:mb-4">
-                      <div className="mb-2 sm:mb-0">
-                        <h3 className="text-lg sm:text-xl font-bold mb-1">{roomType.roomType || 'Room'}</h3>
+
+                  {/* Content section */}
+                  <div className="p-6 sm:p-8 flex-1">
+                    <div className="flex flex-col sm:flex-row justify-between items-start mb-4 sm:mb-6">
+                      <div className="mb-3 sm:mb-0">
+                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">{roomType.roomType || 'Room'}</h3>
                         <div className="flex items-center gap-2 text-gray-600 text-sm">
-                          <Users size={16} />
+                          <Users size={18} className="text-gray-500" />
                           <span>Sleeps {roomType.roomCapacity || 'N/A'}</span>
                         </div>
                       </div>
                       <div className="text-left sm:text-right w-full sm:w-auto">
-                        <div className="text-xl sm:text-2xl font-bold text-blue-600">
+                        <div className="text-2xl sm:text-3xl font-bold text-blue-600">
                           ${roomType.roomPrice || 'N/A'}<span className="text-sm font-normal text-gray-600">/night</span>
                         </div>
                         <button 
                           onClick={() => toggleRoomDetails(roomType.roomTypeId)}
-                          className="text-blue-600 hover:text-blue-700 flex items-center gap-1 mt-1 sm:mt-2"
+                          className="text-blue-600 hover:text-blue-700 flex items-center gap-1 mt-2 sm:mt-3 transition-colors duration-200"
                         >
                           {selectedRoom === roomType.roomTypeId ? 'Hide Details' : 'View Details'} 
-                          <ChevronDown size={16} className={`transition-transform ${selectedRoom === roomType.roomTypeId ? 'rotate-180' : ''}`} />
+                          <ChevronDown size={18} className={`transition-transform duration-200 ${selectedRoom === roomType.roomTypeId ? 'rotate-180' : ''}`} />
                         </button>
                       </div>
                     </div>
                     
-                    {selectedRoom === roomType.roomTypeId && (
-                      <div className="animate-slideDown">
-                        <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">
+                    {/* Expandable details section */}
+                    <div className={`overflow-hidden transition-all duration-500 ease-in-out ${selectedRoom === roomType.roomTypeId ? 'max-h-[500px]' : 'max-h-0'}`}>
+                      <div className="pt-4">
+                        <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
                           {roomType.roomDescription || 'No description available.'}
                         </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mb-3 sm:mb-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
                           {roomFeatures.map((feature, index) => (
                             <div key={index} className="flex items-center gap-2">
                               {feature.available ? (
-                                <Check className="text-green-500" size={16} />
+                                <Check className="text-green-500" size={18} />
                               ) : (
-                                <X className="text-red-500" size={16} />
+                                <X className="text-red-500" size={18} />
                               )}
-                              <span className="text-xs sm:text-sm">{feature.name}</span>
+                              <span className="text-sm text-gray-700">{feature.name}</span>
                             </div>
                           ))}
                         </div>
-                        <button className="w-full bg-blue-600 text-white py-2 sm:py-3 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base">
-                          Book Now <ArrowRight size={16} />
+                        <button 
+                        className="w-full bg-blue-600 text-white py-3 sm:py-4 rounded-lg hover:bg-blue-700 transition-colors duration-300 flex items-center justify-center gap-2 text-sm sm:text-base font-semibold"
+                        onClick={()=>setShowReservationForm(true)}>
+                          Reserve Now <ArrowRight size={18} className="inline-block" />
                         </button>
-                        
+                        <HotelReservationForm 
+                          setShowReservationForm={setShowReservationForm}
+                          showReservationForm={showReservationForm}
+                        />
                       </div>
-                    )}
+                    </div>
                   </div>
                 </div>
               </div>
             ))}
           </div>
-        </div> */}
-        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 sm:p-8 mb-8">
-  <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">Available Rooms</h2>
-  <div className="space-y-6">
-    {hotel?.roomTypes && hotel.roomTypes.map(roomType => (
-      <div 
-        key={roomType.roomTypeId} 
-        className="border rounded-2xl overflow-hidden hover:shadow-md transition-shadow duration-300"
-      >
-        <div className="flex flex-col md:flex-row">
-          {/* Image container with fixed dimensions and hover effect */}
-          <div className="w-full md:w-1/3 h-56 md:h-64 flex-shrink-0 overflow-hidden relative group">
-            <img 
-              src={`http://localhost:8086/${roomType.roomImageUrl}`} 
-              alt={roomType.roomImageUrl} 
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-black bg-opacity-10 group-hover:bg-opacity-20 transition-opacity duration-300"></div>
-          </div>
-
-          {/* Content section */}
-          <div className="p-6 sm:p-8 flex-1">
-            <div className="flex flex-col sm:flex-row justify-between items-start mb-4 sm:mb-6">
-              <div className="mb-3 sm:mb-0">
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">{roomType.roomType || 'Room'}</h3>
-                <div className="flex items-center gap-2 text-gray-600 text-sm">
-                  <Users size={18} className="text-gray-500" />
-                  <span>Sleeps {roomType.roomCapacity || 'N/A'}</span>
-                </div>
-              </div>
-              <div className="text-left sm:text-right w-full sm:w-auto">
-                <div className="text-2xl sm:text-3xl font-bold text-blue-600">
-                  ${roomType.roomPrice || 'N/A'}<span className="text-sm font-normal text-gray-600">/night</span>
-                </div>
-                <button 
-                  onClick={() => toggleRoomDetails(roomType.roomTypeId)}
-                  className="text-blue-600 hover:text-blue-700 flex items-center gap-1 mt-2 sm:mt-3 transition-colors duration-200"
-                >
-                  {selectedRoom === roomType.roomTypeId ? 'Hide Details' : 'View Details'} 
-                  <ChevronDown size={18} className={`transition-transform duration-200 ${selectedRoom === roomType.roomTypeId ? 'rotate-180' : ''}`} />
-                </button>
-              </div>
-            </div>
-            
-            {/* Expandable details section */}
-            <div className={`overflow-hidden transition-all duration-500 ease-in-out ${selectedRoom === roomType.roomTypeId ? 'max-h-[500px]' : 'max-h-0'}`}>
-              <div className="pt-4">
-                <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
-                  {roomType.roomDescription || 'No description available.'}
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
-                  {roomFeatures.map((feature, index) => (
-                    <div key={index} className="flex items-center gap-2">
-                      {feature.available ? (
-                        <Check className="text-green-500" size={18} />
-                      ) : (
-                        <X className="text-red-500" size={18} />
-                      )}
-                      <span className="text-sm text-gray-700">{feature.name}</span>
-                    </div>
-                  ))}
-                </div>
-                <button className="w-full bg-blue-600 text-white py-3 sm:py-4 rounded-lg hover:bg-blue-700 transition-colors duration-300 flex items-center justify-center gap-2 text-sm sm:text-base font-semibold">
-                  Book Now <ArrowRight size={18} className="inline-block" />
-                </button>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-    ))}
-  </div>
-</div>
-
-
       </div>
     </div>
   </MainpageWrapper>
