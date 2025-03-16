@@ -95,7 +95,6 @@ const Room = () => {
             <div className="text-red-500 bg-red-50 px-4 py-3 rounded-lg">Error fetching hotels</div>
           </motion.div>
         ) : (
-          // Render hotel items when data is loaded
           allVendorsHotel.map((hotel, index) => (
             <motion.div
               key={index}
@@ -123,7 +122,9 @@ const Room = () => {
                 />
 
                 {/* Overlay that appears on hover */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/40 to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/40 to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                
+                </div>
 
                 {/* Quick view button that appears in center on hover */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-500 ease-out">
@@ -174,7 +175,7 @@ const Room = () => {
                 whileInView="show"
                 viewport={{ once: true, amount: 0.2 }}
               >
-                <Link to={`/hotel/${hotel.hotelId}`} className="group/title inline-block">
+                <Link to={`/hotel/${hotel.hotelName}`} className="group/title inline-block">
                   <h3 className="text-xl font-semibold text-gray-800 mb-2 group-hover/title:text-accent transition-colors duration-300 inline-flex items-center">
                     {hotel.hotelName}
                     <FaArrowRight className="ml-2 opacity-0 -translate-x-2 group-hover/title:opacity-100 group-hover/title:translate-x-0 transition-all duration-300 text-sm" />

@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { MapPin, Phone, Star, Wifi, Coffee, Tv, Bath, Car, Utensils, Users, ArrowRight, Check, X, ChevronDown } from 'lucide-react';
 import MainpageWrapper from '../../components/MainpageWrapper';
+import BookForm from '../../components/Hotel/BookForm';
 
 const facilities = [
   { icon: Wifi, name: 'Free WiFi', description: 'High-speed internet throughout the property' },
@@ -109,7 +110,11 @@ const SingleHotelDetails = () => {
           </div>
         </div>
       </div>
-
+      <div className='container mx-auto relative'>
+        <div className='bg-accent/20 mt-4 p-4 lg:absolute lg:left-0 lg:right-0 lg:p-0 lg:-top-12 lg:z-30 lg:shadow-xl'>
+          <BookForm />
+        </div>
+        </div>
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
         {/* Hotel Information Tabs */}
         <div className="bg-white rounded-lg shadow-lg overflow-hidden mb-6 sm:mb-8">
