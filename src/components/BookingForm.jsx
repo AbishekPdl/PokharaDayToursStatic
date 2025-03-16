@@ -7,13 +7,13 @@ import CryptoJS from 'crypto-js';
 import { v4 as uuidv4 } from 'uuid';
 import { StateContext} from '../contexts/MainContextProvide';
 
-const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, title}) => {
+const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, title, id}) => {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [proceedToPayment, setProceedToPayment] = useState(false);
   const [esewaFormData, setEsewaFormData] = useState(null);
   const {formData, setFormData}= useContext(StateContext);
-
+console.log(id);
 
   const countries = [
     "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", 
@@ -107,7 +107,8 @@ const BookingForm = ({showBookingForm, setShowBookingForm, price, duration, titl
       alert('Payment preparation failed. Please try again.');
       setIsSubmitting(false);
     }
-    const newFormData= {...formData, packageName:title}
+    const newFormData= {...formData, packageName:title, packageId:id}
+    console.log(newFormData);
     localStorage.setItem('formData', JSON.stringify(newFormData));
   };
 

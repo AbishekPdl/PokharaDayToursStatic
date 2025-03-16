@@ -26,6 +26,7 @@ export default function SingleActivities() {
     activitiesTitle: '',
     activitiesPrice: '',
     activitiesDuration:'',
+    activitiesId:''
 
   });
 
@@ -217,7 +218,7 @@ export default function SingleActivities() {
       setLoading(true);
       try {
         const response = await axios.get(`http://localhost:8086/api/v1/activities/${id}`);
-        
+        console.log(response);
         if (!response.data) {
           console.warn('Response data is empty or null');
           throw new Error("No activity found.");
@@ -226,6 +227,7 @@ export default function SingleActivities() {
           activitiesTitle: response.data.activitiesTitle,
           activitiesPrice: response.data.activitiesPrice,
           activitiesDuration:response.data.activitiesDuration,
+          activitiesId:response.data.activitiesId
         });
         setSingleActivities(response.data);
       } catch (error) {
@@ -554,7 +556,7 @@ export default function SingleActivities() {
             <BookingForm 
               setShowBookingForm={setShowBookingForm}
               showBookingForm={showBookingForm}
-              
+              id={bookingFormData.activitiesId}
               price={bookingFormData.activitiesPrice}
               title={bookingFormData.activitiesTitle}
               duration={bookingFormData.activitiesDuration}/>

@@ -55,6 +55,7 @@ const PaymentSuccess = () => {
         const finalData = { ...localFormData, ...resObject };
         setData(finalData); // Update any additional state if necessary
         console.log(finalData);
+        
         // Send the merged data to the backend
         saveBookingToDatabase(finalData);
 
@@ -69,6 +70,7 @@ const PaymentSuccess = () => {
     setLoading(false);
   }, [dataQuery]);
   
+
 
   // Function to save successful booking in the database
   const saveBookingToDatabase = async (bookingData) => {
@@ -89,6 +91,7 @@ const PaymentSuccess = () => {
         
       } else {
         console.error("Failed to save booking");
+        console.error(error.message);
       }
     } catch (error) {
       console.error("Error saving booking:", error);

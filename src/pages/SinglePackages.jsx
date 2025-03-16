@@ -24,6 +24,7 @@ export default function SinglePage() {
     packageTitle: '',
     packagePrice: '',
     packageDuration:'',
+    packageId: ''
  
    });
   
@@ -233,7 +234,10 @@ export default function SinglePage() {
         setBookingFormData({
           packageTitle: response.data.packageTitle,
           packagePrice: response.data.packagePrice,
-          packageDuration: response.data.packageDuration});
+          packageDuration: response.data.packageDuration,
+          packageId: response.data.packageId,
+        });
+        
       } catch (error) {
         setError(error.message || "Error fetching packages");
       } finally {
@@ -557,7 +561,8 @@ export default function SinglePage() {
                   showBookingForm={showBookingForm} 
                   price={bookingFormData.packagePrice}
                   title={bookingFormData.packageTitle}
-                  duration={bookingFormData.packageDuration}/>
+                  duration={bookingFormData.packageDuration}
+                  id={bookingFormData.packageId}/>
                 </div>
               </motion.div>
             </div>
