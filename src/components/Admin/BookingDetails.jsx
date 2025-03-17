@@ -1,30 +1,32 @@
 import React from 'react';
+import axios from 'axios';
 import { CheckCircle2, AlertCircle} from 'lucide-react';
+import { toast } from 'react-toastify';
 
-const BookingDetails = ({ booking, onClose, setUpdateFormData, updateFormData }) => {
+const BookingDetails = ({ booking, onClose, setUpdateFormData, updateFormData, setReloadTrigger }) => {
   if (!booking) return null;
-  
+    
   const handleUpdate = async () => {
     try {
-      const response = await fetch('/api/updateBooking', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          programStatus: booking.programStatus,
-          programRemarks: booking.programRemarks,
-        }),
-      });
-  
-      if (response.ok) {
-        alert('Booking updated successfully!');
+      const response = await axios.patch(
+        `http://localhost:8086/api/v1/bookings/${booking.bookingId}`, 
+        null,
+        {
+          params: {
+            programStatus: updateFormData.programStatus,
+            programRemarks: updateFormData.programRemarks
+          }
+        }
+      );
+      
+      if (response.status === 200) { 
+        toast.success("Form updated successfully");
+        setReloadTrigger(prev=>!prev);
       } else {
-        alert('Failed to update booking.');
+        toast.error("Error while updating form")
       }
     } catch (error) {
       console.error('Error updating booking:', error);
-      alert('An error occurred while updating the booking.');
     }
   };
   

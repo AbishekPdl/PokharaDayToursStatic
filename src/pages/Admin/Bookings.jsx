@@ -121,6 +121,7 @@ const Bookings = () => {
           onClose={() => setSelectedBooking(null)}
           updateFormData={updateFormData}
           setUpdateFormData={setUpdateFormData}
+          setReloadTrigger={setReloadTrigger}
         />
       )}
     </div>
