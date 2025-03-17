@@ -107,7 +107,7 @@ console.log(id);
       alert('Payment preparation failed. Please try again.');
       setIsSubmitting(false);
     }
-    const newFormData= {...formData, packageName:title, packageId:id}
+    const newFormData= {...formData, packageName:title, packageId:id, programRemarks:"Need to be  done"}
     console.log(newFormData);
     localStorage.setItem('formData', JSON.stringify(newFormData));
   };

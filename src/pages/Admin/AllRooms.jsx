@@ -34,7 +34,7 @@ const AllRooms = () => {
       
       const fetchRooms = async () => {
         try {
-          const response = await axios.get("http://localhost:8086/api/rooms");
+          const response = await axios.get("http://localhost:8086/api/v1/rooms");
           setRoom(response.data);
           console.log(response.data);
         } catch (error) {
@@ -48,7 +48,7 @@ const AllRooms = () => {
       fetchRooms();
     }, [reloadTrigger]);
 
-  
+  console.log(room)
 
   if (loading) return <Loading />;
   if (error) {

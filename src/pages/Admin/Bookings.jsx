@@ -9,6 +9,10 @@ const Bookings = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [selectedBooking, setSelectedBooking] = useState(null);
+  const [updateFormData, setUpdateFormData]= useState({
+    programStatus:'',
+    programRemarks:''
+  })
 
   useEffect(() => {
     const fetchPackages = async () => {
@@ -51,7 +55,8 @@ const Bookings = () => {
               <th className="px-6 py-3 border-b text-center">Package Name</th>
               <th className="px-6 py-3 border-b text-center">Email</th>
               <th className="px-6 py-3 border-b text-center">Arrival Date</th>
-              <th className="px-6 py-3 border-b text-center">Status</th>
+              <th className="px-6 py-3 border-b text-center">Payemnt Status</th>
+              <th className="px-6 py-3 border-b text-center">Actvity Status</th>
               <th className="px-6 py-3 border-b text-center">Details</th>
             </tr>
           </thead>
@@ -74,8 +79,19 @@ const Bookings = () => {
                   </span>
                 </td>
                 <td className="px-6 py-4 border-b border-gray-200 text-center">
+                  <span className={`px-3 uppercase py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
+                    ${booking.programStatus ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                    {booking.programStatus ? "Completed" : "Pending"}
+                  </span>
+                </td>
+                <td className="px-6 py-4 border-b border-gray-200 text-center">
                   <button
-                    onClick={() => setSelectedBooking(booking)}
+                    onClick={() => {setSelectedBooking(booking)
+                      setUpdateFormData({
+                            programStatus: booking.programStatus,
+                            programRemarks: booking.programRemarks
+                          })
+                    }}
                     className="text-blue-600 hover:text-blue-800 transition-colors"
                     title="View Details"
                   >
@@ -103,6 +119,8 @@ const Bookings = () => {
         <BookingDetails
           booking={selectedBooking}
           onClose={() => setSelectedBooking(null)}
+          updateFormData={updateFormData}
+          setUpdateFormData={setUpdateFormData}
         />
       )}
     </div>
