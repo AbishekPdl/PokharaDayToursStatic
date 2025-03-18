@@ -115,9 +115,9 @@ const handleDelete = (packageId) => {
             <tr>
               <th className="px-6 py-3 border-b text-center">Packages</th>
               <th className="px-6 py-3 border-b text-center">Title</th>
+              <th className="px-6 py-3 border-b text-center">Destination</th>
               <th className="px-6 py-3 border-b text-center">Price</th>
               <th className="px-6 py-3 border-b text-center">Duration (Days)</th>
-              <th className="px-6 py-3 border-b text-center">Destination</th>
               <th className="px-6 py-3 border-b text-center">Image</th>
               <th className="px-6 py-3 border-b text-center">Action</th>
             </tr>
@@ -130,9 +130,9 @@ const handleDelete = (packageId) => {
               >
                 <td className="px-6 py-3 border-b text-center">{index+1}</td>
                 <td className="px-6 py-3 border-b text-center">{pkg.packageTitle}</td>
+                <td className="px-6 py-3 border-b text-center">{pkg.destination}</td>
                 <td className="px-6 py-3 border-b text-center">{pkg.packagePrice}</td>
                 <td className="px-6 py-3 border-b text-center">{pkg.packageDuration}</td>
-                <td className="px-6 py-3 border-b text-center">{pkg.destination}</td>
                 <td className="px-6 py-3 border-b text-center">
                   <img
                     src={`http://localhost:8086${pkg.packageImageUrl}`}

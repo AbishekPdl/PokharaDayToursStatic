@@ -197,6 +197,7 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
             <label htmlFor="price" className="block text-lg font-semibold text-gray-800">Price:</label>
             <input
               type="number"
+              min={0}
               id="price"
               name="package_price"
               value={formData.package_price}
@@ -211,6 +212,7 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
             <label htmlFor="destination" className="block text-lg font-semibold text-gray-800">Destination:</label>
             <input
               type="text"
+              min={1}
               id="destination"
               name="destination"
               value={formData.destination}

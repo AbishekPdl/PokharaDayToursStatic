@@ -197,6 +197,7 @@ const AddActivities = ({showAddActivities, setShowAddActivities , setReloadTrigg
             <label htmlFor="price" className="block text-lg font-semibold text-gray-800">Price:</label>
             <input
               type="number"
+              min={0}
               id="price"
               name="activities_price"
               value={formData.activities_price}
@@ -225,6 +226,7 @@ const AddActivities = ({showAddActivities, setShowAddActivities , setReloadTrigg
             <label htmlFor="activitiesDuration" className="block text-lg font-semibold text-gray-800">Duration (Days):</label>
             <input
               type="number"
+              min={1}
               id="activitiesDuration"
               name="activities_duration"
               value={formData.activities_duration}

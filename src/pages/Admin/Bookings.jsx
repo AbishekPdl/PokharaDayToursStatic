@@ -52,8 +52,7 @@ const Bookings = () => {
             <tr>
               <th className="px-6 py-3 border-b text-center">#</th>
               <th className="px-6 py-3 border-b text-center">Booking Name</th>
-              <th className="px-6 py-3 border-b text-center">Package Name</th>
-              <th className="px-6 py-3 border-b text-center">Email</th>
+              <th className="px-6 py-3 border-b text-center">Program Name</th>
               <th className="px-6 py-3 border-b text-center">Arrival Date</th>
               <th className="px-6 py-3 border-b text-center">Payemnt Status</th>
               <th className="px-6 py-3 border-b text-center">Actvity Status</th>
@@ -71,7 +70,6 @@ const Bookings = () => {
                   {booking.firstName} {booking.lastName}
                 </td>
                 <td className="px-6 py-4 border-b border-gray-200 text-center">{booking.packageName}</td>
-                <td className="px-6 py-4 border-b border-gray-200 text-center">{booking.email}</td>
                 <td className="px-6 py-4 border-b border-gray-200 text-center">{booking.arrivalDate}</td>
                 <td className="px-6 py-4 border-b border-gray-200 text-center">
                   <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800`}>
@@ -92,7 +90,7 @@ const Bookings = () => {
                             programRemarks: booking.programRemarks
                           })
                     }}
-                    className="text-blue-600 hover:text-blue-800 transition-colors"
+                    className="text-blue-600 hover:text-blue-800 transition-colors px-8"
                     title="View Details"
                   >
                     <svg

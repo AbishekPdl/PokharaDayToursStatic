@@ -119,9 +119,9 @@ const Activities = () => {
             <tr>
               <th className="px-6 py-3 border-b text-center">Activities</th>
               <th className="px-6 py-3 border-b text-center">Title</th>
+              <th className="px-6 py-3 border-b text-center">Destination</th>
               <th className="px-6 py-3 border-b text-center">Price</th>
               <th className="px-6 py-3 border-b text-center">Duration (Days)</th>
-              <th className="px-6 py-3 border-b text-center">Destination</th>
               <th className="px-6 py-3 border-b text-center">Image</th>
               <th className="px-6 py-3 border-b text-center">Action</th>
             </tr>
@@ -134,9 +134,9 @@ const Activities = () => {
               >
                 <td className="px-6 py-3 border-b text-center">{index+1}</td>
                 <td className="px-6 py-3 border-b text-center">{act.activitiesTitle}</td>
+                <td className="px-6 py-3 border-b text-center">{act.activitiesDestination}</td>
                 <td className="px-6 py-3 border-b text-center">{act.activitiesPrice}</td>
                 <td className="px-6 py-3 border-b text-center">{act.activitiesDuration}</td>
-                <td className="px-6 py-3 border-b text-center">{act.activitiesDestination}</td>
                 <td className="px-6 py-3 border-b text-center">
                   <img
                     src={`http://localhost:8086${act.activitiesImageUrl}`}
