@@ -2,48 +2,21 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { MdClose } from 'react-icons/md';
 import { toast } from 'react-toastify';
-import { X, User, Mail, Briefcase, ChevronDown, CheckCircle2, AlertCircle} from 'lucide-react';
-
+import { CheckCircle2, AlertCircle } from 'lucide-react';
 
 const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomId, setReloadTrigger }) => {
-  const [hotels, setHotels] = useState([]);
-  const [roomTypes, setRoomTypes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
-  // Fetch hotels and room types on component mount
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const hotelsResponse = await axios.get('http://localhost:8086/api/v1/hotels');
-        setHotels(hotelsResponse.data);
-
-        const roomTypesResponse = await axios.get('http://localhost:8086/api/v1/room-types');
-        setRoomTypes(roomTypesResponse.data);
-      } catch (error) {
-        setError('Error fetching data');
-        console.error(error);
-      }
-    };
-
-    if (showEditRoom) {
-      fetchData();
-    }
-  }, [showEditRoom]);
-
-  const toggleActiveStatus = () => {
-    setFormData(prev => ({ ...prev, room_availability: !prev.room_availability }));
-  };
 
   // Handle form input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
+  };
 
-    // Reset room_type_id when hotel changes
-    if (name === 'hotel_id') {
-      setFormData(prev => ({ ...prev, room_type_id: '' }));
-    }
+  // Toggle room availability status
+  const toggleActiveStatus = () => {
+    setFormData(prev => ({ ...prev, room_availability: !prev.room_availability }));
   };
 
   // Handle form submission
@@ -107,72 +80,24 @@ const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomI
 
         <form onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Hotel Selection */}
+            {/* Room Number  */}
             <div>
               <label className="block text-lg font-semibold text-gray-800">
-                Select Hotel
+                Room Number
               </label>
-              <select
-                name="hotel_id"
-                value={formData.hotel_id}
+              <input
+                type="text"
+                id="roomNumber"
+                name="room_number"
+                value={formData.room_number}
                 onChange={handleChange}
                 className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
                 required
-              >
-                <option value="">Select a hotel</option>
-                {hotels.map(hotel => (
-                  <option key={hotel.hotelId} value={hotel.hotelId}>
-                    {hotel.hotelName}
-                  </option>
-                ))}
-              </select>
+                placeholder="Enter room number"
+              />
             </div>
 
-            {/* Room Type Selection (Appears only when hotel is selected) */}
-            {formData.hotel_id && (
-              <div>
-                <label className="block text-lg font-semibold text-gray-800">
-                  Select Room Type
-                </label>
-                <select
-                  name="room_type_id"
-                  value={formData.room_type_id}
-                  onChange={handleChange}
-                  className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
-                  required
-                >
-                  <option value="">Select a room type</option>
-                  {roomTypes
-                    .filter(type => type.hotelId === parseInt(formData.hotel_id))
-                    .map(type => (
-                      <option key={type.roomTypeId} value={type.roomTypeId}>
-                        {type.roomType}
-                      </option>
-                    ))}
-                </select>
-              </div>
-            )}
-
-            {/* Room Number (Appears only when both hotel and room type are selected) */}
-            {formData.hotel_id && formData.room_type_id && (
-              <div>
-                <label className="block text-lg font-semibold text-gray-800">
-                  Room Number
-                </label>
-                <input
-                  type="text"
-                  id="roomNumber"
-                  name="room_number"
-                  value={formData.room_number}
-                  onChange={handleChange}
-                  className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
-                  required
-                  placeholder="Enter room number"
-                />
-              </div>
-            )}
-
-            {/* Room Availability */}
+            {/* Room Availability*/}
             <div className="space-y-1">
               <label className="block text-lg font-semibold text-gray-800">
                 Room Availability
@@ -210,7 +135,7 @@ const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomI
             <button
               type="submit"
               className="px-6 py-3 bg-gray-100 text-gray-500 font-semibold text-lg rounded-lg shadow-md hover:bg-customCyan focus:outline-none focus:ring-2 focus:ring-customCyan"
-              disabled={loading || !formData.hotel_id || !formData.room_type_id || !formData.room_number}
+              disabled={loading || !formData.room_number}
             >
               {loading ? 'Updating...' : 'Update Room'}
             </button>
