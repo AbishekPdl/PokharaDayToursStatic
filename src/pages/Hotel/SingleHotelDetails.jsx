@@ -34,6 +34,7 @@ const SingleHotelDetails = () => {
   const [showAmenityDetails, setShowAmenityDetails] = useState(null);
   const [showReservationForm, setShowReservationForm] = useState(false);
   console.log(showReservationForm)
+
   useEffect(() => {
     const fetchHotelData = async () => {
       try {
@@ -114,7 +115,7 @@ const SingleHotelDetails = () => {
       </div>
       <div className='container mx-auto relative'>
         <div className='bg-accent/20 mt-4 p-4 lg:absolute lg:left-0 lg:right-0 lg:p-0 lg:-top-12 lg:z-30 lg:shadow-xl'>
-          <BookForm />
+          <BookForm hotelId={hotel?.hotelId} />
         </div>
         </div>
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">

@@ -1,12 +1,7 @@
-import { useContext } from 'react';
 import { BsChevronDown } from 'react-icons/bs';
 import { adultsList } from '../../constants/data';
 import { Menu, MenuButton, MenuItems, MenuItem } from '@headlessui/react';
-import { RoomInfo } from '../../contexts/RoomContext';
-const AdultsDropdown = () => {
-
-  const { adults, setAdults } = useContext(RoomInfo);
-
+const AdultsDropdown = ({adults, setAdults}) => {
 
   return (
     <Menu as='div' className='w-full h-full bg-white relative'>

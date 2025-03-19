@@ -20,28 +20,28 @@ function App() {
 
   return (
     
-    // <MainContextProvide>
-    //   <RoomContext>
-    //   <BrowserRouter>
-    //   <Routes>
-    //     <Route  path="/" element={<Home/>}/>
-    //     <Route path="/login" element={<Login/>}/>
-    //     <Route path="/all-activities/:id" element={<SingleActivity/>} />
-    //     <Route path="/all-activities" element={<Allactivities/>}/>
-    //     <Route path="/all-packages/:id" element={<SinglePackages/>} />
-    //     <Route path="/all-packages" element={<Allpackage/>}/>
-    //     <Route path="/booking-form" element={<BookingForm/>}/>
-    //     <Route path="/paymentsuccess" element={<PaymentSuccess/>}/>
-    //     <Route path="/paymentfailure" element={<PaymentFailure/>}/>
-    //     <Route path="/hotel/" element={<Hotel/>}/>
-    //     <Route path="/hotel/:name" element={<SingleHotelDetails/>}/>
+    <MainContextProvide>
+      <RoomContext>
+      <BrowserRouter>
+      <Routes>
+        <Route  path="/" element={<Home/>}/>
+        <Route path="/login" element={<Login/>}/>
+        <Route path="/all-activities/:id" element={<SingleActivity/>} />
+        <Route path="/all-activities" element={<Allactivities/>}/>
+        <Route path="/all-packages/:id" element={<SinglePackages/>} />
+        <Route path="/all-packages" element={<Allpackage/>}/>
+        <Route path="/booking-form" element={<BookingForm/>}/>
+        <Route path="/paymentsuccess" element={<PaymentSuccess/>}/>
+        <Route path="/paymentfailure" element={<PaymentFailure/>}/>
+        <Route path="/hotel/" element={<Hotel/>}/>
+        <Route path="/hotel/:name" element={<SingleHotelDetails/>}/>
 
-    //   </Routes>
-    //   </BrowserRouter>
-    //   </RoomContext>
-    // </MainContextProvide>
+      </Routes>
+      </BrowserRouter>
+      </RoomContext>
+    </MainContextProvide>
 
-    <SuperPanel />
+    // <SuperPanel />
 
   )
 }

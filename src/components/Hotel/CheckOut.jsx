@@ -1,13 +1,10 @@
 import { BsCalendar } from 'react-icons/bs';
-import { useState } from 'react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import '../../assets/css/datepicker.css';
 
 
-const CheckOut = () => {
-
-  const [endDate, setEndDate] = useState(false);
+const CheckOut = ({endDate, setEndDate}) => {
 
   return (
     <div className='relative flex items-center justify-end h-full'>
