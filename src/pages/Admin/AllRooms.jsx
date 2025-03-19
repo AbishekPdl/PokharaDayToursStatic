@@ -8,9 +8,7 @@ import Confirm from "../../components/Confirm";
 import { toast } from "react-toastify";
 import EditRooms from "../../components/Hotel/EditRooms";
 import AddRoom from "../../components/Hotel/AddRoom";
-import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
-import HotelRoomTypesTable from "../../components/Hotel/HotelRoomTypesTable";
- 
+import HotelRoomsTable from "../../components/Hotel/HotelRoomsTable"; 
 const AllRooms = () => {
     const [showAddRoom, setShowAddRoom] = useState(false);
     const [updateRoomId, setUpdateRoomId] = useState(null);
@@ -65,7 +63,6 @@ const AllRooms = () => {
     )
   };
 
-
     return (
         <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
           <div className="lg:pt-2 pt-20">
@@ -80,17 +77,15 @@ const AllRooms = () => {
           <AddRoom showAddRoom={showAddRoom} setShowAddRoom={setShowAddRoom} setReloadTrigger={setReloadTrigger} />
       
           <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">
-
             <EditRooms
-                            showEditRoom={showEditRoom}
-                            setShowEditRoom={setShowEditRoom}
-                            formData={updateFormData}
-                            setFormData={setUpdateFormData}
-                            roomId={updateRoomId}
-                            setReloadTrigger={setReloadTrigger}
-                          />     
-
-            <HotelRoomTypesTable  room={room} setUpdateFormData={setUpdateFormData} setUpdateRoomId={setUpdateRoomId} setShowEditRoom={setShowEditRoom} handleDelete={handleDelete}/>
+              showEditRoom={showEditRoom}
+              setShowEditRoom={setShowEditRoom}
+              formData={updateFormData}
+              setFormData={setUpdateFormData}
+              roomId={updateRoomId}
+              setReloadTrigger={setReloadTrigger}
+            />     
+            <HotelRoomsTable  room={room} setUpdateFormData={setUpdateFormData} setUpdateRoomId={setUpdateRoomId} setShowEditRoom={setShowEditRoom} handleDelete={handleDelete}/>
           </div>
         </div>
       );

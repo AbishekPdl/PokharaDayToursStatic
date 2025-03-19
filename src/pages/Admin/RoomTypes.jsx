@@ -8,7 +8,7 @@ import Confirm from "../../components/Confirm";
 import { toast } from "react-toastify";
 import AddRoomTypes from "../../components/Hotel/AddRoomTypes";
 import EditRoomTypes from "../../components/Hotel/EditRoomTypes";
-
+import HotelRoomTypesTable from "../../components/Hotel/HotelRoomTypesTable";
  
 const RoomTypes = () => {
     const [showAddRoomType, setShowAddRoomType] = useState(false);
@@ -50,7 +50,10 @@ const RoomTypes = () => {
       fetchRoomTypes();
     }, [reloadTrigger]);
 
-  
+  const handleDelete = ()=>{
+    setShowConfirm(true);
+    setSelectedRoomTypeId(id);
+  }
 
   if (loading) return <Loading />;
   if (error) {
@@ -77,68 +80,20 @@ const RoomTypes = () => {
           <AddRoomTypes showAddRoomType={showAddRoomType} setShowAddRoomType={setShowAddRoomType} setReloadTrigger={setReloadTrigger} />
       
           <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">
-            <table className="min-w-full table-auto border-collapse">
-              <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white sticky top-0 w-full z-30">
-                <tr>
-                  <th className="px-6 py-3 border-b text-center">SN.</th>
-                  <th className="px-6 py-3 border-b text-center">Hotel</th>
-                  <th className="px-6 py-3 border-b text-center">Room Type</th>
-                  <th className="px-6 py-3 border-b text-center">Price</th>
-                  <th className="px-6 py-3 border-b text-center">Capacity</th>
-                  <th className="px-6 py-3 border-b text-center">Image</th>
-                  <th className="px-6 py-3 border-b text-center">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {roomTypes.map((roomType, index) => (
-                  <tr key={roomType.roomTypeId} className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${index % 2 === 0 ? "bg-gray-50" : "bg-white"}`}>
-                    <td className="px-6 py-3 border-b text-center">{index + 1}</td>
-                    <td className="px-6 py-3 border-b text-center">{roomType.hotels.hotelName}</td>
-                    <td className="px-6 py-3 border-b text-center">{roomType.roomType}</td>
-                    <td className="px-6 py-3 border-b text-center">{roomType.roomPrice}</td>
-                    <td className="px-6 py-3 border-b text-center">{roomType.roomCapacity}</td>
-                    <td className="px-6 py-3 border-b text-center">
-                      <img src={`http://localhost:8086${roomType.roomImageUrl}`} alt={roomType.roomType} className="w-12 h-12 object-cover rounded-md mx-auto transition-all duration-300 transform hover:scale-110" />
-                    </td>
-                    <td className="px-6 py-3 border-b text-center">
-                      <div className="flex justify-center gap-4">
-                      <button 
-                        onClick={() => {
-                          setUpdateFormData({
-                            hotel_id: roomType.hotelId,
-                            room_type: roomType.roomType,
-                            room_description: roomType.roomDescription,
-                            room_price: roomType.roomPrice,
-                            room_image: roomType.roomImageUrl,
-                            room_capacity: roomType.roomCapacity,
-                          });
-                          setUpdateRoomTypeId(roomType.roomTypeId);
-                          setShowEditRoomType(true);
-                        }} 
-                        className="text-blue-500 hover:text-blue-700 transition"
-                      >
-                        <Pencil size={18} />
-                      </button>
-
-                            {/* Edit Room Type Modal */}
-                          <EditRoomTypes
-                            showEditRoomType={showEditRoomType}
-                            setShowEditRoomType={setShowEditRoomType}
-                            formData={updateFormData}
-                            setFormData={setUpdateFormData}
-                            roomTypeId={updateRoomTypeId}
-                            setReloadTrigger={setReloadTrigger}
-                          />     
-
-                        <button onClick={() => handleDelete(roomType.roomTypeId)} className="text-red-500 hover:text-red-700 transition">
-                          <Trash2 size={18} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <EditRoomTypes
+            showEditRoomType={showEditRoomType}
+            setShowEditRoomType={setShowEditRoomType}
+            formData={updateFormData}
+            setFormData={setUpdateFormData}
+            roomTypeId={updateRoomTypeId}
+            setReloadTrigger={setReloadTrigger}
+          /> 
+                <HotelRoomTypesTable 
+        roomTypes={roomTypes}
+        setShowEditRoomType={setShowEditRoomType}
+        setUpdateRoomTypeId={setUpdateRoomTypeId}
+        handleDelete={handleDelete}
+      />   
           </div>
         </div>
       );
