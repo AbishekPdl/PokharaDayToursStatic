@@ -79,7 +79,7 @@ const HotelRoomsTable = ({ room, setUpdateFormData, setUpdateRoomId, setShowEdit
     },
     0
   );
-  
+  console.log(room)
   return (
     <div className="rounded-lg overflow-hidden shadow-lg border border-gray-200">
       {/* Summary Stats */}
@@ -240,6 +240,7 @@ const HotelRoomsTable = ({ room, setUpdateFormData, setUpdateRoomId, setShowEdit
                                       room_number: roomItem.roomNumber,
                                       room_availability: roomItem.roomAvailability,
                                       room_type_id: roomItem.roomTypeId,
+                                      room_availability_remarks:roomItem.roomAvailabilityRemarks
                                     });
                                     setUpdateRoomId(roomItem.roomId);
                                     setShowEditRoom(true);

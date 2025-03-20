@@ -19,6 +19,8 @@ const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomI
     setFormData(prev => ({ ...prev, room_availability: !prev.room_availability }));
   };
 
+  console.log(formData);
+  console.log(formData.room_availability_remarks)
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -27,7 +29,8 @@ const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomI
     const dataToSend = {
       roomTypeId: formData.room_type_id,
       roomNumber: formData.room_number,
-      roomAvailability: formData.room_availability
+      roomAvailability: formData.room_availability,
+      roomAvailabilityRemarks: formData.room_availability_remarks
     };
 
     try {
@@ -97,6 +100,7 @@ const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomI
               />
             </div>
 
+
             {/* Room Availability*/}
             <div className="space-y-1">
               <label className="block text-lg font-semibold text-gray-800">
@@ -127,6 +131,22 @@ const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomI
                   />
                 </button>
               </div>
+            </div>
+            
+            <div>
+              <label className="block text-lg font-semibold text-gray-800">
+                Room Status Remarks
+              </label>
+              <input
+                type="text"
+                id="roomAvailabilityRemarks"
+                name="room_availability_remarks"
+                value={formData.room_availability_remarks}
+                onChange={handleChange}
+                className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
+                required
+                placeholder="Enter Room status remarks...."
+              />
             </div>
           </div>
 

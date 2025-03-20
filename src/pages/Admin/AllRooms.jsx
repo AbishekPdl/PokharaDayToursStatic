@@ -19,12 +19,12 @@ const AllRooms = () => {
     const [loading, setLoading] = useState(true);
     const [showConfirm, setShowConfirm] = useState(false);
     const [selectedRoomId, setSelectedRoomId] = useState(null);
-    const [hotels, setHotels] = useState([]);
     const [updateFormData, setUpdateFormData] = useState({
       room_type_id: '',
       room_id:'',
       room_number: '',
       room_availability:'',
+      room_availability_remarks:'',
     });
 
     const handleDelete = () =>{
@@ -32,7 +32,6 @@ const AllRooms = () => {
       setSelectedRoomId(updateRoomId);
     }
 
-  
     useEffect(() => {
       
       const fetchRooms = async () => {
@@ -51,7 +50,6 @@ const AllRooms = () => {
       fetchRooms();
     }, [reloadTrigger]);
 
-  console.log(room)
 
   if (loading) return <Loading />;
   if (error) {
