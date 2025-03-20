@@ -13,15 +13,12 @@ import PaymentSuccess from './components/PaymentSuccess';
 import MainContextProvide from './contexts/MainContextProvide';
 import PaymentFailure from './components/PaymentFailure';
 import Hotel from "./pages/Hotel/Hotel"
-import { RoomContext } from './contexts/RoomContext';
-import RoomDetails from './pages/Hotel/RoomDetails';
 import SingleHotelDetails from './pages/Hotel/SingleHotelDetails';
 function App() {
 
   return (
     
     <MainContextProvide>
-      <RoomContext>
       <BrowserRouter>
       <Routes>
         <Route  path="/" element={<Home/>}/>
@@ -38,7 +35,6 @@ function App() {
 
       </Routes>
       </BrowserRouter>
-      </RoomContext>
     </MainContextProvide>
 
     // <SuperPanel />

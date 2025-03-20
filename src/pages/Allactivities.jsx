@@ -102,7 +102,7 @@ export default function allActivities() {
           </motion.div>
         ))}
       </div>
-    )};
+    )}
         </div>
     </MainpageWrapper>
 
