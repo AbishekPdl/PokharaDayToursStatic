@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaUser, FaEnvelope, FaHotel, FaBed, FaDollarSign, FaUsers, FaCalendarAlt, FaGlobe, FaCar, FaCommentAlt, FaTicketAlt, FaArrowRight, FaExclamationTriangle } from 'react-icons/fa';
+import { FaUser, FaEnvelope, FaHotel, FaBed, FaUsers, FaCalendarAlt, FaGlobe, FaCar, FaCommentAlt, FaTicketAlt, FaArrowRight, FaExclamationTriangle } from 'react-icons/fa';
 import { MdClose } from 'react-icons/md';
 import { itemVariants, formVariants } from '../../varient';
 

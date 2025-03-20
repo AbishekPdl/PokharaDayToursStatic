@@ -2,7 +2,6 @@ import { useContext } from 'react';
 import { hotelRules } from '../../constants/data';
 import { useParams } from 'react-router-dom';
 import { FaCheck } from 'react-icons/fa';
-import AdultsDropdown from '../../components/Hotel/AdultsDropdown';
 import CheckIn from '../../components/Hotel/CheckIn';
 import CheckOut from '../../components/Hotel/CheckOut';
 import { RoomInfo } from '../../contexts/RoomContext';
@@ -76,12 +75,13 @@ const RoomDetails = () => {
  
               
               <div className='py-8 px-6 bg-accent/20 mb-12'>
-              <div className='flex flex-col space-y-4 mb-4'>
+
+              {/* <div className='flex flex-col space-y-4 mb-4'>
                 <div className='h-[60px]'> <CheckIn /> </div>
                 <div className='h-[60px]'> <CheckOut /> </div>
                 <div className='h-[60px]'> <AdultsDropdown /> </div>
                 <div className='h-[60px]'> <KidsDropdown /> </div>
-              </div>
+              </div> */}
               
               <div className='pt-4'>
                   <button className='w-full py-4 bg-accent hover:bg-accent/90 text-white rounded-md font-medium tracking-wide transition-colors duration-300 flex items-center justify-center gap-2 shadow-md hover:shadow-lg'>

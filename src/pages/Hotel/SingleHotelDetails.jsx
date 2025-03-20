@@ -4,7 +4,8 @@ import axios from 'axios';
 import { MapPin, Phone, Star, Wifi, Coffee, Tv, Bath, Car, Utensils, Users, ArrowRight, Check, X, ChevronDown } from 'lucide-react';
 import MainpageWrapper from '../../components/MainpageWrapper';
 import BookForm from '../../components/Hotel/BookForm';
-import HotelReservationForm from '../../components/Hotel/HotelReservationForm';
+import HotelRoomTypes from '../../components/Hotel/HotelRoomTypes';
+import BookableHotelRoomTypes from '../../components/Hotel/BookableHotelRoomTypes';
 
 const facilities = [
   { icon: Wifi, name: 'Free WiFi', description: 'High-speed internet throughout the property' },
@@ -13,15 +14,6 @@ const facilities = [
   { icon: Bath, name: 'Private Bath', description: 'Luxury toiletries included' },
   { icon: Car, name: 'Free Parking', description: 'Secure on-site parking' },
   { icon: Utensils, name: 'Restaurant', description: 'On-site dining options' },
-];
-
-const roomFeatures = [
-  { name: 'Air Conditioning', available: true },
-  { name: 'Private Bathroom', available: true },
-  { name: 'Free WiFi', available: true },
-  { name: 'TV', available: true },
-  { name: 'Mini Fridge', available: true },
-  { name: 'Coffee Maker', available: false },
 ];
 
 const SingleHotelDetails = () => {
@@ -34,6 +26,7 @@ const SingleHotelDetails = () => {
   const [showAmenityDetails, setShowAmenityDetails] = useState(null);
   const [showReservationForm, setShowReservationForm] = useState(false);
   console.log(showReservationForm)
+  const [availableRoomTypes, setAvailableRoomTypes] = useState(null);
 
   useEffect(() => {
     const fetchHotelData = async () => {
@@ -54,33 +47,13 @@ const SingleHotelDetails = () => {
     }
   }, [name]);
 
-  const toggleRoomDetails = (roomId) => {
-    setSelectedRoom(selectedRoom === roomId ? null : roomId);
-  };
-
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-      </div>
-    );
-  }
-
-  if (error || !hotel) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-red-500 text-xl">{error || 'Hotel not found'}</div>
-      </div>
-    );
-  }
 
   return (
     <MainpageWrapper>
     <div className="flex flex-col min-h-screen bg-gray-50">
       <div 
         className="relative w-full h-[50vh] sm:h-[60vh] md:h-[65vh] lg:h-[70vh] bg-cover bg-center"
-        style={{ backgroundImage: `url(http://localhost:8086/${hotel?.hotelImageUrl})` }}
+        style={{ backgroundImage: `url(http://localhost:8086/${hotel?.hotelImageUrl})`|| "Image" }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/40" />
         <div className="absolute inset-0 flex items-center justify-center">
@@ -115,7 +88,7 @@ const SingleHotelDetails = () => {
       </div>
       <div className='container mx-auto relative'>
         <div className='bg-accent/20 mt-4 p-4 lg:absolute lg:left-0 lg:right-0 lg:p-0 lg:-top-12 lg:z-30 lg:shadow-xl'>
-          <BookForm hotelId={hotel?.hotelId} />
+          <BookForm hotelId={hotel?.hotelId} setAvailableRoomTypes={setAvailableRoomTypes}  />
         </div>
         </div>
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
@@ -172,88 +145,28 @@ const SingleHotelDetails = () => {
             )}
           </div>
         </div>
-
-        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 sm:p-8 mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">Available Rooms</h2>
-          <div className="space-y-6">
-            {hotel?.roomTypes && hotel.roomTypes.map(roomType => (
-              <div 
-                key={roomType.roomTypeId} 
-                className="border rounded-2xl overflow-hidden hover:shadow-md transition-shadow duration-300"
-              >
-                <div className="flex flex-col md:flex-row">
-                  {/* Image container with fixed dimensions and hover effect */}
-                  <div className="w-full md:w-1/3 h-56 md:h-64 flex-shrink-0 overflow-hidden relative group">
-                    <img 
-                      src={`http://localhost:8086/${roomType.roomImageUrl}`} 
-                      alt={roomType.roomImageUrl} 
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-black bg-opacity-10 group-hover:bg-opacity-20 transition-opacity duration-300"></div>
-                  </div>
-
-                  {/* Content section */}
-                  <div className="p-6 sm:p-8 flex-1">
-                    <div className="flex flex-col sm:flex-row justify-between items-start mb-4 sm:mb-6">
-                      <div className="mb-3 sm:mb-0">
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">{roomType.roomType || 'Room'}</h3>
-                        <div className="flex items-center gap-2 text-gray-600 text-sm">
-                          <Users size={18} className="text-gray-500" />
-                          <span>Sleeps {roomType.roomCapacity || 'N/A'}</span>
-                        </div>
-                      </div>
-                      <div className="text-left sm:text-right w-full sm:w-auto">
-                        <div className="text-2xl sm:text-3xl font-bold text-blue-600">
-                          ${roomType.roomPrice || 'N/A'}<span className="text-sm font-normal text-gray-600">/night</span>
-                        </div>
-                        <button 
-                          onClick={() => toggleRoomDetails(roomType.roomTypeId)}
-                          className="text-blue-600 hover:text-blue-700 flex items-center gap-1 mt-2 sm:mt-3 transition-colors duration-200"
-                        >
-                          {selectedRoom === roomType.roomTypeId ? 'Hide Details' : 'View Details'} 
-                          <ChevronDown size={18} className={`transition-transform duration-200 ${selectedRoom === roomType.roomTypeId ? 'rotate-180' : ''}`} />
-                        </button>
-                      </div>
-                    </div>
-                    
-                    {/* Expandable details section */}
-                    <div className={`overflow-hidden transition-all duration-500 ease-in-out ${selectedRoom === roomType.roomTypeId ? 'max-h-[500px]' : 'max-h-0'}`}>
-                      <div className="pt-4">
-                        <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
-                          {roomType.roomDescription || 'No description available.'}
-                        </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
-                          {roomFeatures.map((feature, index) => (
-                            <div key={index} className="flex items-center gap-2">
-                              {feature.available ? (
-                                <Check className="text-green-500" size={18} />
-                              ) : (
-                                <X className="text-red-500" size={18} />
-                              )}
-                              <span className="text-sm text-gray-700">{feature.name}</span>
-                            </div>
-                          ))}
-                        </div>
-                        <button 
-                        className="w-full bg-blue-600 text-white py-3 sm:py-4 rounded-lg hover:bg-blue-700 transition-colors duration-300 flex items-center justify-center gap-2 text-sm sm:text-base font-semibold"
-                        onClick={()=>setShowReservationForm(true)}>
-                          Reserve Now <ArrowRight size={18} className="inline-block" />
-                        </button>
-                        <HotelReservationForm 
-                          setShowReservationForm={setShowReservationForm}
-                          showReservationForm={showReservationForm}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+        {loading ? (
+          <div className="flex flex-col items-center justify-center h-64 w-full gap-5">
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>
+            <p className="ml-3 text-gray-600 font-medium">Loading...</p>
           </div>
+        ) : error ? (
+          <div className="flex flex-col items-center justify-center h-64 w-full gap-5">
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>
+            <p className="text-red-500 bg-red-50 px-4 py-3 rounded-lg">{error}, Package Not Found</p>
+          </div>
+        ) : (
+          <>
+            {availableRoomTypes && availableRoomTypes.length > 0 ? (
+              <BookableHotelRoomTypes availableRoomTypes={availableRoomTypes} />
+            ) : (
+              <HotelRoomTypes hotel={hotel} />
+            )}
+          </>
+        )}
         </div>
       </div>
-    </div>
-  </MainpageWrapper>
+    </MainpageWrapper>
   );
 };
 
