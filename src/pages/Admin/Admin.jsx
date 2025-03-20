@@ -11,8 +11,8 @@ import Activities from './Activities';
 import Bookings from './Bookings';
 import MyVendor from './MyVendor';
 import VendorHotels from './VendorHotels';
-import RoomTypes from './RoomTypes';
-import AllRooms from './AllRooms';
+import RoomTypes from '../Hotel/RoomTypes';
+import AllRooms from '../Hotel/AllRooms';
 export const Admin = () => {
   const { activeMenu, themeSettings, setThemeSettings, handleClick, currentColor, currentMode } = useStateContext();
 

@@ -12,7 +12,6 @@ import HotelRoomTypesTable from "../../components/Hotel/HotelRoomTypesTable";
  
 const RoomTypes = () => {
     const [showAddRoomType, setShowAddRoomType] = useState(false);
-    
     const [updateRoomTypeId, setUpdateRoomTypeId] = useState(null);
     const [showEditRoomType, setShowEditRoomType] = useState(false);
     const [reloadTrigger, setReloadTrigger] = useState(false);
@@ -88,12 +87,13 @@ const RoomTypes = () => {
             roomTypeId={updateRoomTypeId}
             setReloadTrigger={setReloadTrigger}
           /> 
-                <HotelRoomTypesTable 
-        roomTypes={roomTypes}
-        setShowEditRoomType={setShowEditRoomType}
-        setUpdateRoomTypeId={setUpdateRoomTypeId}
-        handleDelete={handleDelete}
-      />   
+        <HotelRoomTypesTable 
+          roomTypes={roomTypes}
+          setShowEditRoomType={setShowEditRoomType}
+          setUpdateRoomTypeId={setUpdateRoomTypeId}
+          setUpdateFormData={setUpdateFormData}
+          handleDelete={handleDelete}
+        />   
           </div>
         </div>
       );

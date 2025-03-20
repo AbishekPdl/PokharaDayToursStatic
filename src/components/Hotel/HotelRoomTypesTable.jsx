@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Pencil, Trash2, ChevronDown, ChevronRight, Hotel, Bed, DoorClosed } from 'lucide-react';
 import { FaMoneyBillWave } from 'react-icons/fa';
 
-const HotelRoomTypesTable = ({ roomTypes, setShowEditRoomType, setUpdateRoomTypeId, handleDelete }) => {
+const HotelRoomTypesTable = ({ roomTypes, setUpdateFormData, setShowEditRoomType, setUpdateRoomTypeId, handleDelete }) => {
   const [groupedRoomTypes, setGroupedRoomTypes] = useState({});
   const [expandedHotels, setExpandedHotels] = useState({});
-
+console.log(roomTypes)
   useEffect(() => {
     const hotelGroups = {};
     
@@ -160,6 +160,15 @@ const HotelRoomTypesTable = ({ roomTypes, setShowEditRoomType, setUpdateRoomType
                         <div className="flex justify-center gap-3">
                           <button 
                             onClick={() => {
+                              setUpdateFormData({
+                                hotel_id: roomType.hotelId,
+                                room_type: roomType.roomType,
+                                room_description: roomType.roomDescription,
+                                room_price: roomType.roomPrice,
+                                room_image: roomType.ImageUrl
+                                ,
+                                room_capacity: roomType.roomCapacity,
+                              })
                               setUpdateRoomTypeId(roomType.roomTypeId);
                               setShowEditRoomType(true);
                             }}

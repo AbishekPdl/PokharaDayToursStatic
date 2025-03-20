@@ -83,7 +83,12 @@ const AllRooms = () => {
               roomId={updateRoomId}
               setReloadTrigger={setReloadTrigger}
             />     
-            <HotelRoomsTable  room={room} setUpdateFormData={setUpdateFormData} setUpdateRoomId={setUpdateRoomId} setShowEditRoom={setShowEditRoom} handleDelete={handleDelete}/>
+            <HotelRoomsTable  
+            room={room} 
+            setUpdateFormData={setUpdateFormData} 
+            setUpdateRoomId={setUpdateRoomId} 
+            setShowEditRoom={setShowEditRoom} 
+            handleDelete={handleDelete}/>
           </div>
         </div>
       );
