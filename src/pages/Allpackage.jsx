@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
 import MainpageWrapper from "../components/MainpageWrapper";
+import { Link } from "react-router-dom";
 export default function Allpackage() {
   const [allPackage, setAllPackages] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -87,9 +88,12 @@ export default function Allpackage() {
                 {pkg.packageTitle}
               </h3>
               <p className="text-gray-600 text-sm mb-4 line-clamp-2" dangerouslySetInnerHTML={{ __html: pkg.packageDescription }} />
+              <Link to ={`/all-packages/${pkg.packageId}`}>
+              
               <button className="w-full py-3 bg-gray-100 text-gray-700 rounded-xl font-medium group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 transform group-hover:scale-105">
                 Explore Activities
               </button>
+              </Link>
             </div>
           </motion.div>
         ))}

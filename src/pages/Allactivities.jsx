@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Loading } from "../components/Admin";
 import { motion } from "framer-motion";
 import MainpageWrapper from "../components/MainpageWrapper";
+import { Link } from "react-router-dom";
+
 export default function allActivities() {
   const [allActivities, setAllActivitiess] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -28,7 +29,6 @@ export default function allActivities() {
 
     fetchActivities();
   }, []);
-
 
   return (
     <MainpageWrapper>
@@ -90,10 +90,14 @@ export default function allActivities() {
               <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">
                 {act.activitiesTitle}
               </h3>
-              <p className="text-gray-600 text-sm mb-4 line-clamp-2" dangerouslySetInnerHTML={{ __html: act.packageDescription }} />
+              <p className="text-gray-600 text-sm mb-4 line-clamp-2" dangerouslySetInnerHTML={{ __html: act.activitiesTitleDescription}} />
+              
+              <Link to={`/all-activities/${act.activitiesId}`}>
               <button className="w-full py-3 bg-gray-100 text-gray-700 rounded-xl font-medium group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 transform group-hover:scale-105">
                 Explore Activities
               </button>
+              </Link>
+
             </div>
           </motion.div>
         ))}

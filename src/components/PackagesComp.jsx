@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { fadeIn } from '../varient';
 import axios from 'axios';
-import { Loading } from './Admin';
-
+import { Link } from 'react-router-dom';
 export default function PackagesComp() {
     const [packages, setPackages] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -104,7 +102,10 @@ export default function PackagesComp() {
                                     ${pkg.packagePrice}
                                     <span>/ per person</span>
                                 </p>
-                                <button className="btn btn-secondary">Book Now</button>
+                                <Link to= {`all-packages/${pkg.packageId}`}>
+                                <button className="btn btn-secondary">Explore Now</button>
+                                </Link>
+
                             </div>
                         </div>
                     </motion.li>

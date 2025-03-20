@@ -1,5 +1,5 @@
 import { React, useState } from 'react';
-import { Users, ChevronDown, Check, X, Coffee, Wifi, Tv, Wind, ArrowRight } from 'lucide-react';
+import { Users, ChevronDown, Check, X, Coffee, Wifi, Tv, Wind, Calendar } from 'lucide-react';
 import HotelReservationForm from './HotelReservationForm';
 
 
@@ -21,7 +21,17 @@ export default function HotelRoomTypes({ hotel }) {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 sm:p-8 mb-8">
+    <div div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 sm:p-8 mb-8 relative">
+      {/* New Check Availability Button */}
+      <div className="absolute top-4 right-4">
+        <button  
+          className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-colors duration-200"
+        >
+          <Calendar size={16} className="text-white" />
+          Check Availability
+        </button>
+      </div>
+
       <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">Available Rooms</h2>
       <div className="space-y-6">
         {hotel?.roomTypes?.map((roomType) => (

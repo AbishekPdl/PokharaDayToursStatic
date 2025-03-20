@@ -26,7 +26,7 @@ const HeroSlider = () => {
       className='heroSlider h-screen max-h-[600px] lg:max-h-[860px] w-full'
     >
       {sliderData.map((slider, index) => (
-        <SwiperSlide className='h-full relative flex justify-center items-center border border-red-500' key={index}>
+        <SwiperSlide className='h-full relative flex justify-center items-center ' key={index}>
           {/* Content */}
           <div className='z-50 text-white text-center px-4 md:px-8 max-w-6xl mx-auto relative pt-[250px] flex-col justify-center items-center'>
             <div className='uppercase font-tertiary tracking-[6px] mb-5 opacity-90 text-sm md:text-base'>

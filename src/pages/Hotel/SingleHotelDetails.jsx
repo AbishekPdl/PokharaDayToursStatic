@@ -25,7 +25,6 @@ const SingleHotelDetails = () => {
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [showAmenityDetails, setShowAmenityDetails] = useState(null);
   const [showReservationForm, setShowReservationForm] = useState(false);
-  console.log(showReservationForm)
   const [availableRoomTypes, setAvailableRoomTypes] = useState(null);
 
   useEffect(() => {

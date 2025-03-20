@@ -21,6 +21,7 @@ const CheckOut = ({endDate, setEndDate, startDate}) => {
         className="w-full h-full pl-12 sm:pl-16 lg:pl-20 pr-4 focus:outline-none"
         dateFormat="MM/dd/yyyy"
         wrapperClassName="w-full h-full"
+        required
       />
     </div>
   );

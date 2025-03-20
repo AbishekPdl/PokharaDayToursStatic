@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { fadeIn } from '../varient';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 
 const PopularCarousel = () => {
 // all state declarations together
@@ -16,7 +17,6 @@ const [isPaused, setIsPaused] = useState(false);
 const [loading, setLoading] = useState(true);
 const [error, setError] = useState(null);
 const [activities, setActivities] = useState([]);
-
 const carouselRef = useRef(null);
 
 // Data fetching effect
@@ -34,6 +34,8 @@ useEffect(() => {
   };
   fetchData();
 }, []);
+
+console.log(activities);
 
 // Auto-slide effect
 useEffect(() => {
@@ -193,11 +195,14 @@ return (
                         </p>
 
                         {/* Action Button */}
-                        <button className="w-full py-3 bg-gray-100 text-gray-700 rounded-xl font-medium
-                                          group-hover:bg-blue-600 group-hover:text-white transition-all duration-300
-                                          transform group-hover:scale-105">
-                          Explore Activities
-                        </button>
+                        <Link to={`/all-activities/${act.activitiesId}`}>
+                          <button className="w-full py-3 bg-gray-100 text-gray-700 rounded-xl font-medium
+                                            group-hover:bg-blue-600 group-hover:text-white transition-all duration-300
+                                            transform group-hover:scale-105">
+                            Explore Activities
+                          </button>
+                        </Link>
+                        
                       </div>
                     </div>
                   </div>

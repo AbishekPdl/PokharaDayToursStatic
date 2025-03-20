@@ -21,6 +21,7 @@ const CheckIn = ({startDate, setStartDate}) => {
         className="w-full h-full pl-12 sm:pl-16 lg:pl-20 pr-4 focus:outline-none border border-black"
         dateFormat="MM/dd/yyyy"
         wrapperClassName="w-full h-full border border-black"
+        required
       />
     </div>
   );
