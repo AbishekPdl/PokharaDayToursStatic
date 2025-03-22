@@ -203,7 +203,7 @@ const Room = () => {
                     transition={{ type: "spring", stiffness: 400, damping: 10 }}
                   >
                     <Link
-                      to={`/hotel/${hotel.hotelId}`}
+                      to={`/hotel/${hotel.hotelName}`}
                       className="relative block w-full py-3 px-4 bg-accent text-white text-center rounded-md font-medium overflow-hidden group-hover:shadow-md transition-all duration-300"
                     >
                       <span className="relative z-10 group-hover:text-white transition-colors duration-300">Book Now</span>

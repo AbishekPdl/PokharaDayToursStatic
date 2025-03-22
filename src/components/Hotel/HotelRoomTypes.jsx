@@ -1,11 +1,9 @@
 import { React, useState } from 'react';
 import { Users, ChevronDown, Check, X, Coffee, Wifi, Tv, Wind, Calendar } from 'lucide-react';
-import HotelReservationForm from './HotelReservationForm';
 
 
 export default function HotelRoomTypes({ hotel }) {
   const [selectedRoom, setSelectedRoom] = useState(null);
-  const [showReservationForm, setShowReservationForm] = useState(false);
 
   const roomFeatures = [
     { name: 'Free WiFi', available: true, icon: <Wifi size={16} /> },
@@ -21,14 +19,14 @@ export default function HotelRoomTypes({ hotel }) {
   };
 
   return (
-    <div div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 sm:p-8 mb-8 relative">
+    <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 sm:p-8 mb-8 relative">
       {/* New Check Availability Button */}
       <div className="absolute top-4 right-4">
         <button  
           className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-colors duration-200"
         >
           <Calendar size={16} className="text-white" />
-          Check Availability
+          Check Availability for Reservation
         </button>
       </div>
 
@@ -127,12 +125,7 @@ export default function HotelRoomTypes({ hotel }) {
           </div>
         ))}
       </div>
-      {showReservationForm && (
-        <HotelReservationForm
-        setShowReservationForm={setShowReservationForm}
-        showReservationForm={showReservationForm}
-        />
-      )}
+
     </div>
   );
 }

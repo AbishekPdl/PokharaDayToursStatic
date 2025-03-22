@@ -1,11 +1,25 @@
 import { useState } from 'react';
 import { Users, ChevronDown, Check, X, ArrowRight, Coffee, Wifi, Tv, Wind } from 'lucide-react';
 import HotelReservationForm from './HotelReservationForm';
-export default function BookableHotelRoomTypes({ availableRoomTypes }) {
+export default function BookableHotelRoomTypes({ availableRoomTypes, hotel}) {
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [showReservationForm, setShowReservationForm] = useState(false);
-  
-  // Enhanced room features with icons
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    hotelName: '',
+    room_type: '',
+    amount: '',
+    arrivalDate: '',
+    departureDate: '',
+    guest: 1,
+    pickup: '',
+    specialRequests: '',
+    country: '',
+  });
+  console.log(availableRoomTypes)
+    // Enhanced room features with icons
   const roomFeatures = [
     { name: 'Free WiFi', available: true, icon: <Wifi size={16} /> },
     { name: 'Air Conditioning', available: true, icon: <Wind size={16} /> },
@@ -108,7 +122,24 @@ export default function BookableHotelRoomTypes({ availableRoomTypes }) {
                         ${roomType.availableRooms > 0 
                           ? 'bg-blue-600 hover:bg-blue-700 text-white' 
                           : 'bg-gray-200 text-gray-500 cursor-not-allowed'}`}
-                      onClick={() => roomType.availableRooms > 0 && setShowReservationForm(true)}
+                      onClick={() => {if (roomType.availableRooms > 0) {
+                        setShowReservationForm(true);
+                        setFormData({
+                          firstName: '',
+                          lastName: '',
+                          email: '',
+                          hotels: hotel.hotelId,
+                          roomType: roomType.roomTypeId , 
+                          amount: roomType.roomPrice,
+                          arrivalDate: '',
+                          departureDate: '',
+                          guest: 1,
+                          pickup: '',
+                          specialRequests: '',
+                          country: '',
+                      })}}
+                        
+                      }
                       disabled={roomType.availableRooms < 1}
                     >
                       {roomType.availableRooms > 0 ? (
@@ -128,6 +159,8 @@ export default function BookableHotelRoomTypes({ availableRoomTypes }) {
         <HotelReservationForm 
           setShowReservationForm={setShowReservationForm}
           showReservationForm={showReservationForm}
+          formData={formData}
+          setFormData={setFormData}          
         />
       )}
     </div>

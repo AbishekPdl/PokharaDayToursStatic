@@ -157,7 +157,7 @@ const SingleHotelDetails = () => {
         ) : (
           <>
             {availableRoomTypes && availableRoomTypes.length > 0 ? (
-              <BookableHotelRoomTypes availableRoomTypes={availableRoomTypes} />
+              <BookableHotelRoomTypes availableRoomTypes={availableRoomTypes} hotel={hotel} />
             ) : (
               <HotelRoomTypes hotel={hotel} />
             )}
