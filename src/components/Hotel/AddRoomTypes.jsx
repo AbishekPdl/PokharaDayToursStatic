@@ -115,9 +115,11 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
         duration-300 
         ${showAddRoomType ? "opacity-100 visible" : "opacity-0 invisible"}
       `}
+      onClick={showAddRoomType ? (e) => e.target === e.currentTarget && setShowAddRoomType(false) : undefined}
       style={{
-        backdropFilter: showAddRoomType ? "blur(5px)" : "blur(0px)",
-        pointerEvents: showAddRoomType ? "auto" : "none",
+        backdropFilter: showAddRoomType ? 'blur(5px)' : 'blur(0px)',
+        pointerEvents: showAddRoomType ? 'auto' : 'none',
+        transition: showAddRoomType ? 'all 300ms' : 'none', 
       }}
     >
       <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">

@@ -117,10 +117,13 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
         ? 'opacity-100 visible' 
         : 'opacity-0 invisible'}
     `}
-    style={{ 
-      backdropFilter: showAddPackage ? 'blur(5px)' : 'blur(0px)',
-      pointerEvents: showAddPackage? 'auto' : 'none'
-    }}>
+    onClick={showAddPackage  ? (e) => e.target === e.currentTarget && setShowAddPackage(false) : undefined}
+    style={{
+      backdropFilter: showAddPackage  ? 'blur(5px)' : 'blur(0px)',
+      pointerEvents: showAddPackage  ? 'auto' : 'none',
+      transition: showAddPackage  ? 'all 300ms' : 'none', 
+    }} 
+    >
 
     <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
       <button onClick={()=>setShowAddPackage(false)} 

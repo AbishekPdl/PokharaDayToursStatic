@@ -108,9 +108,11 @@ const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger }) => {
         duration-300 
         ${showAddRoom ? "opacity-100 visible" : "opacity-0 invisible"}
       `}
+      onClick={showAddRoom ? (e) => e.target === e.currentTarget && setShowAddRoom(false) : undefined}
       style={{
-        backdropFilter: showAddRoom ? "blur(5px)" : "blur(0px)",
-        pointerEvents: showAddRoom ? "auto" : "none",
+        backdropFilter: showAddRoom ? 'blur(5px)' : 'blur(0px)',
+        pointerEvents: showAddRoom ? 'auto' : 'none',
+        transition: showAddRoom ? 'all 300ms' : 'none', 
       }}
     >
       <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">

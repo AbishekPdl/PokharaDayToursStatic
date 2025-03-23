@@ -171,7 +171,8 @@ console.log(id);
 
   return (
     <div className={`fixed top-0 left-0 w-full h-full ${showBookingForm ? 'scale-100' : 'scale-0'} 
-      flex items-center justify-center transition-all duration-300 z-50 `}>
+      flex items-center justify-center transition-all duration-300 z-50 `}
+      onClick={(e)=>{e.target ===e.currentTarget && onclose()}}>
       
       <motion.div 
         initial="hidden"

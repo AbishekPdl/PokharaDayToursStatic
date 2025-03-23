@@ -166,7 +166,8 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
   };
 
   return (
-    <div className={`fixed top-0 left-0 w-full h-full ${showReservationForm ? 'scale-100' : 'scale-0'} flex items-center justify-center transition-all duration-300 z-50 bg-black bg-opacity-50`}>
+    <div className={`fixed top-0 left-0 w-full h-full ${showReservationForm ? 'scale-100' : 'scale-0'} flex items-center justify-center transition-all duration-300 z-50 bg-black bg-opacity-50`}
+    onClick={(e)=>{e.target ===e.currentTarget && onclose()}}>
       <motion.div 
         initial="hidden"
         animate="visible"

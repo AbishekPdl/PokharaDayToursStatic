@@ -73,10 +73,13 @@ const EditHotels = ({ showEditHotel, setShowEditHotel, hotelId, formData, setFor
             ? 'opacity-100 visible' 
             : 'opacity-0 invisible'}
         `}
-        style={{ 
-          backdropFilter: showEditHotel  ? 'blur(5px)' : 'blur(0px)',
-          pointerEvents: showEditHotel  ? 'auto' : 'none'
-        }}>
+        onClick={showEditHotel ? (e) => e.target === e.currentTarget && setShowEditHotel(false) : undefined}
+        style={{
+          backdropFilter: showEditHotel ? 'blur(5px)' : 'blur(0px)',
+          pointerEvents: showEditHotel ? 'auto' : 'none',
+          transition: showEditHotel ? 'all 300ms' : 'none', 
+        }}
+        >
     
         <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
           <button onClick={()=>setShowEditHotel(false)} 

@@ -163,7 +163,6 @@ const handleDelete = (packageId) => {
                         <Pencil size={18} />
                       </button>
 
-                      <EditPackage showEditPackage={showEditPackage} setShowEditPackage={setShowEditPackage} formData={updateFormData} packageId={updatePackageId} setFormData={setUpdateFormData} setReloadTrigger={setReloadTrigger}/>
                       
                       {/* Delete Button */}
                       <button 
@@ -187,7 +186,7 @@ const handleDelete = (packageId) => {
           </tbody>
         </table>
       </div>
-
+      <EditPackage showEditPackage={showEditPackage} setShowEditPackage={setShowEditPackage} formData={updateFormData} packageId={updatePackageId} setFormData={setUpdateFormData} setReloadTrigger={setReloadTrigger}/>
     </div>
   );
 };

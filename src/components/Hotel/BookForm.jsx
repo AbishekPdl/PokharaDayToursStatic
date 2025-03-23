@@ -42,7 +42,7 @@ const BookForm = ({hotelId, setAvailableRoomTypes, setEndDate, endDate, startDat
           </div>
           <button
             type='submit'
-            disabled={Loading} // Disable the button when loading
+            disabled={Loading}
             className={`w-[200px] ${
               error ? 'bg-red-400 text-red-700 hover:text-red-600' : 'bg-[#3B79C9] hover:bg-[#1E4D91]'
             } text-white py-2 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#3B79C9] relative`}

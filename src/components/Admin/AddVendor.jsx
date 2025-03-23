@@ -117,10 +117,12 @@ function AddVendor({
           ? ' visible' 
           : 'invisible'}
       `}
-      style={{ 
-        backdropFilter: showAddVendor ? 'blur(5px)' : 'blur(0px)',
-        pointerEvents: showAddVendor ? 'auto' : 'none'
-      }}
+      onClick={showAddVendor  ? (e) => e.target === e.currentTarget && setShowAddVendor(false) : undefined}
+      style={{
+        backdropFilter: showAddVendor  ? 'blur(5px)' : 'blur(0px)',
+        pointerEvents: showAddVendor  ? 'auto' : 'none',
+        transition: showAddVendor  ? 'all 300ms' : 'none', 
+      }} 
     >
       <div 
         className={`

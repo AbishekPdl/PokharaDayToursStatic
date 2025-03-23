@@ -81,10 +81,14 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
         ? 'opacity-100 visible' 
         : 'opacity-0 invisible'}
     `}
-    style={{ 
-      backdropFilter: showEditPackage ? 'blur(5px)' : 'blur(0px)',
-      pointerEvents: showEditPackage? 'auto' : 'none'
-    }}>
+    onClick={showEditPackage  ? (e) => e.target === e.currentTarget && setShowEditPackage(false) : undefined}
+    style={{
+      backdropFilter: showEditPackage  ? 'blur(5px)' : 'blur(0px)',
+      pointerEvents: showEditPackage  ? 'auto' : 'none',
+      transition: showEditPackage  ? 'all 300ms' : 'none', 
+    }} 
+    
+    >
 
     <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
       <button onClick={()=>setShowEditPackage(false)} 

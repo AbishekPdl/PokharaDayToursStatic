@@ -112,7 +112,6 @@ const Activities = () => {
     
         <AddActivities showAddActivities={showAddActivities} setShowAddActivities={setShowAddActivities} setReloadTrigger={setReloadTrigger}/>
 
-
       <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">
         <table className="min-w-full table-auto border-collapse">
           <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white sticky top-0 w-full z-30">
@@ -166,8 +165,6 @@ const Activities = () => {
                       >
                         <Pencil size={18} />
                       </button>
-
-                      <EditActivities showEditActivities={showEditActivities} setShowEditActivities={setShowEditActivities} formData={updateFormData} activitiesId={updateActivitiesId} setFormData={setUpdateFormData} setReloadTrigger={setReloadTrigger}/>
                       
                       {/* Delete Button */}
                       <button 
@@ -194,7 +191,7 @@ const Activities = () => {
           </tbody>
         </table>
       </div>
-
+      <EditActivities showEditActivities={showEditActivities} setShowEditActivities={setShowEditActivities} formData={updateFormData} activitiesId={updateActivitiesId} setFormData={setUpdateFormData} setReloadTrigger={setReloadTrigger}/>
     </div>
   );
 };

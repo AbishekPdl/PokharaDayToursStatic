@@ -155,59 +155,59 @@ const BookingDetails = ({ booking, onClose, setUpdateFormData, updateFormData, s
           </div>
               {/* Program Remarks Toggle */}
               <div className="space-y-1">
-  <label className="block text-xs font-medium uppercase tracking-wider text-gray-500 mb-2">
-    Program Status
-  </label>
-  <div className="flex items-center justify-between p-3 rounded-lg border border-gray-200">
-    <div className="flex items-center gap-2">
-      {updateFormData.programStatus ? (
-        <CheckCircle2 className="text-green-500" size={20} />
-      ) : (
-        <AlertCircle className="text-red-500" size={20} />
-      )}
-      <span className="text-sm font-medium">
-        {updateFormData.programStatus ? 'Complete' : 'Pending'}
-      </span>
-    </div>
-    <button
-      type="button"
-      onClick={toggleActiveStatus}
-      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-        updateFormData.programStatus ? 'bg-green-500' : 'bg-gray-300'
-      }`}
-    >
-      <span
-        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-          updateFormData.programStatus ? 'translate-x-6' : 'translate-x-1'
-        }`}
-      />
-    </button>
-  </div>
+                <label className="block text-xs font-medium uppercase tracking-wider text-gray-500 mb-2">
+                  Program Status
+                </label>
+                <div className="flex items-center justify-between p-3 rounded-lg border border-gray-200">
+                <div className="flex items-center gap-2">
+                  {updateFormData.programStatus ? (
+                    <CheckCircle2 className="text-green-500" size={20} />
+                  ) : (
+                    <AlertCircle className="text-red-500" size={20} />
+                  )}
+                  <span className="text-sm font-medium">
+                    {updateFormData.programStatus ? 'Complete' : 'Pending'}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={toggleActiveStatus}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                    updateFormData.programStatus ? 'bg-green-500' : 'bg-gray-300'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                      updateFormData.programStatus ? 'translate-x-6' : 'translate-x-1'
+                    }`}
+                  />
+                </button>
+              </div>
 
-  {/* Add programRemarks field */}
-  <div className="mt-4">
-    <label className="block text-xs font-medium uppercase tracking-wider text-gray-500 mb-2">
-      Program Remarks
-    </label>
-    <textarea
-      className="w-full p-2 rounded-lg border border-gray-200"
-      value={updateFormData.programRemarks || ''}
-      onChange={(e) => setUpdateFormData(prev => ({ ...prev, programRemarks: e.target.value }))}
-      placeholder="Enter remarks"
-    />
-  </div>
+              {/* Add programRemarks field */}
+              <div className="mt-4">
+                <label className="block text-xs font-medium uppercase tracking-wider text-gray-500 mb-2">
+                  Program Remarks
+                </label>
+                <textarea
+                  className="w-full p-2 rounded-lg border border-gray-200"
+                  value={updateFormData.programRemarks || ''}
+                  onChange={(e) => setUpdateFormData(prev => ({ ...prev, programRemarks: e.target.value }))}
+                  placeholder="Enter remarks"
+                />
+              </div>
 
-  {/* Add update button */}
-  <div className="mt-4">
-    <button
-      type="button"
-      onClick={handleUpdate}
-      className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
-    >
-      Update
-    </button>
-  </div>
-</div>
+              {/* Add update button */}
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={handleUpdate}
+                  className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+                >
+                  Update
+                </button>
+              </div>
+        </div>
 
 
           {/* Special Requests */}

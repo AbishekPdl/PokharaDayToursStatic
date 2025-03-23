@@ -78,14 +78,17 @@ const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesI
       bg-opacity-50 
       transition-all 
       duration-300 
-      ${showEditActivities 
+      ${showEditActivities
         ? 'opacity-100 visible' 
         : 'opacity-0 invisible'}
     `}
-    style={{ 
+    onClick={showEditActivities ? (e) => e.target === e.currentTarget && setShowEditActivities(false) : undefined}
+    style={{
       backdropFilter: showEditActivities ? 'blur(5px)' : 'blur(0px)',
-      pointerEvents: showEditActivities? 'auto' : 'none'
-    }}>
+      pointerEvents:showEditActivities ? 'auto' : 'none',
+      transition:showEditActivities  ? 'all 300ms' : 'none', 
+    }} 
+    >
 
     <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
       <button onClick={()=>setShowEditActivities(false)} 

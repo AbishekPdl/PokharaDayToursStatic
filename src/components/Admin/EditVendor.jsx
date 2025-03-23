@@ -51,7 +51,15 @@ const EditVendor = ({ showEditVendor, setShowEditVendor, formData, vendorId, set
   if (!showEditVendor) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm"
+    onClick={showEditVendor  ? (e) => e.target === e.currentTarget && setShowEditVendor(false) : undefined}
+    style={{
+      backdropFilter: showEditVendor  ? 'blur(5px)' : 'blur(0px)',
+      pointerEvents: showEditVendor  ? 'auto' : 'none',
+      transition: showEditVendor  ? 'all 300ms' : 'none', 
+    }}    
+    >
+      
       <div className="bg-white rounded-xl p-8 max-w-md w-full mx-4 shadow-xl transform transition-all duration-300">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-2xl font-semibold text-gray-800">Edit Vendor</h2>

@@ -117,10 +117,13 @@ const AddActivities = ({showAddActivities, setShowAddActivities , setReloadTrigg
         ? 'opacity-100 visible' 
         : 'opacity-0 invisible'}
     `}
-    style={{ 
-      backdropFilter: showAddActivities ? 'blur(5px)' : 'blur(0px)',
-      pointerEvents: showAddActivities ? 'auto' : 'none'
-    }}>
+    onClick={showAddActivities  ? (e) => e.target === e.currentTarget && setShowAddActivities(false) : undefined}
+    style={{
+      backdropFilter: showAddActivities  ? 'blur(5px)' : 'blur(0px)',
+      pointerEvents: showAddActivities  ? 'auto' : 'none',
+      transition: showAddActivities  ? 'all 300ms' : 'none', 
+    }} 
+    >
 
     <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
       <button onClick={()=>setShowAddActivities(false)} 

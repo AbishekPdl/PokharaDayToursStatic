@@ -64,9 +64,11 @@ const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomI
         duration-300 
         ${showEditRoom ? "opacity-100 visible" : "opacity-0 invisible"}
       `}
+      onClick={showEditRoom ? (e) => e.target === e.currentTarget && setShowEditRoom(false) : undefined}
       style={{
-        backdropFilter: showEditRoom ? "blur(5px)" : "blur(0px)",
-        pointerEvents: showEditRoom ? "auto" : "none",
+        backdropFilter: showEditRoom ? 'blur(5px)' : 'blur(0px)',
+        pointerEvents: showEditRoom ? 'auto' : 'none',
+        transition: showEditRoom ? 'all 300ms' : 'none', 
       }}
     >
       <div className="lg:m-5 p-5 pt-6 bg-white shadow-2xl rounded-lg border border-customBlue w-full max-w-[90%] md:max-w-[800px] relative max-h-[75vh] lg:max-h-full overflow-y-auto">
