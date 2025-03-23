@@ -120,7 +120,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
         specialRequests: formData.specialRequests,
         country: formData.country,
         hotelName: formData.hotelName,
-        roomTypeName: formData.roomType
+        roomTypeName: formData.roomTypeName
       };
   
       // Make API call to book the hotel
