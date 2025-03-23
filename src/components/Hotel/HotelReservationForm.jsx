@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaUser, FaEnvelope, FaHotel, FaBed, FaUsers, FaCalendarAlt, FaGlobe, FaCar, FaCommentAlt, FaTicketAlt, FaArrowRight, FaExclamationTriangle } from 'react-icons/fa';
+import { FaUser, FaEnvelope, FaHotel, FaBed, FaUsers, FaCalendarAlt, FaGlobe, FaCar, FaCommentAlt, FaUserFriends,FaMoneyBillAlt, FaArrowRight, FaExclamationTriangle, FaCalendarDay, FaReceipt, FaClock, FaMoon,FaWallet, FaTimesCircle  } from 'react-icons/fa';
 import { MdClose } from 'react-icons/md';
 import { itemVariants, formVariants } from '../../varient';
 import axios from 'axios';
 
-const HotelReservationForm = ({ showReservationForm, setShowReservationForm, formData, setFormData }) => {
+const HotelReservationForm = ({ showReservationForm, setShowReservationForm, formData, setFormData, roomCapacity}) => {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -13,7 +13,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
   const [success, setSuccess] = useState(false);
   const [stayDuration, setStayDuration] = useState(0);
   const [totalAmount, setTotalAmount] = useState(0);
-
+  console.log(formData);
     
   const countries = [
     "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", 
@@ -83,6 +83,10 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
     return Object.keys(newErrors).length === 0;
   };
 
+  const arrivalDate =new Date(formData.arrivalDate).toISOString().split('T')[0];
+  const departureDate = new Date(formData.departureDate).toISOString().split('T')[0];
+
+  console.log(arrivalDate, departureDate);
   const handleSubmit = async (e) => {
     e.preventDefault();
   
@@ -98,23 +102,25 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
     setIsSubmitting(true);
     setLoading(true);
     setError(null);
-  
     try {
+
       // Prepare the payload in the correct JSON format
       const payload = {
         firstName: formData.firstName,
         lastName: formData.lastName,
         email: formData.email,
-        hotels: { id: formData.hotels }, // Send as an object
-        roomType: { id: formData.roomType }, // Send as an object
+        hotelId: formData.hotels , 
+        roomTypeId: formData.roomType ,
         amount: totalAmount,
-        arrivalDate: formData.arrivalDate,
-        departureDate: formData.departureDate,
-        guest: formData.guest,
+        arrivalDate: arrivalDate,
+        departureDate: departureDate,
+        guest: parseInt(formData.guest),
         reservationStatus: formData.reservationStatus,
         pickup: formData.pickup,
         specialRequests: formData.specialRequests,
-        country: formData.country
+        country: formData.country,
+        hotelName: formData.hotelName,
+        roomTypeName: formData.roomType
       };
   
       // Make API call to book the hotel
@@ -123,7 +129,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
         payload,
         {
           headers: {
-            'Content-Type': 'application/json', // Ensure the content type is set to JSON
+            'Content-Type': 'application/json', 
           },
         }
       );
@@ -177,21 +183,21 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
               <MdClose className="text-2xl text-gray-600" />
             </button>
           </div>
-
+  
           {error && (
             <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded" role="alert">
               <p className="font-bold">Error</p>
               <p>{error}</p>
             </div>
           )}
-
+  
           {success && (
             <div className="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded" role="alert">
               <p className="font-bold">Success!</p>
               <p>Your booking has been confirmed. Please check your email for details.</p>
             </div>
           )}
-
+  
           <div className="grid lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-6">
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -210,7 +216,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
                       {errors.firstName && <p className="text-red-500 text-sm mt-1">{errors.firstName}</p>}
                     </div>
                   </div>
-
+  
                   <div className="space-y-1">
                     <label className="text-gray-700 font-medium">Last Name*</label>
                     <div className="relative">
@@ -226,7 +232,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
                     </div>
                   </div>
                 </motion.div>
-
+  
                 <motion.div variants={itemVariants} className="space-y-1">
                   <label className="text-gray-700 font-medium">Email*</label>
                   <div className="relative">
@@ -242,41 +248,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
                     {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
                   </div>
                 </motion.div>
-
-                <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label className="text-gray-700 font-medium">Arrival Date*</label>
-                    <div className="relative">
-                      <FaCalendarAlt className="absolute left-3 top-3 text-gray-400" />
-                      <input
-                        type="date"
-                        name="arrivalDate"
-                        value={formData.arrivalDate}
-                        onChange={handleChange}
-                        min={new Date().toISOString().split('T')[0]}
-                        className={`w-full pl-10 pr-4 py-3 rounded-lg border ${errors.arrivalDate ? 'border-red-500' : 'border-gray-200'} focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors`}
-                      />
-                      {errors.arrivalDate && <p className="text-red-500 text-sm mt-1">{errors.arrivalDate}</p>}
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-gray-700 font-medium">Departure Date*</label>
-                    <div className="relative">
-                      <FaCalendarAlt className="absolute left-3 top-3 text-gray-400" />
-                      <input
-                        type="date"
-                        name="departureDate"
-                        value={formData.departureDate}
-                        onChange={handleChange}
-                        min={formData.arrivalDate || new Date().toISOString().split('T')[0]}
-                        className={`w-full pl-10 pr-4 py-3 rounded-lg border ${errors.departureDate ? 'border-red-500' : 'border-gray-200'} focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors`}
-                      />
-                      {errors.departureDate && <p className="text-red-500 text-sm mt-1">{errors.departureDate}</p>}
-                    </div>
-                  </div>
-                </motion.div>
-
+  
                 <motion.div variants={itemVariants} className="space-y-1">
                   <label className="text-gray-700 font-medium">Number of Guests*</label>
                   <div className="relative">
@@ -287,13 +259,13 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
                       value={formData.guest}
                       onChange={handleChange}
                       min="1"
-                      max="10"
+                      max={roomCapacity}
                       className={`w-full pl-10 pr-4 py-3 rounded-lg border ${errors.guest ? 'border-red-500' : 'border-gray-200'} focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-colors`}
                     />
                     {errors.guest && <p className="text-red-500 text-sm mt-1">{errors.guest}</p>}
                   </div>
                 </motion.div>
-
+  
                 <motion.div variants={itemVariants} className="space-y-1">
                   <label className="text-gray-700 font-medium">Country*</label>
                   <div className="relative">
@@ -312,7 +284,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
                     {errors.country && <p className="text-red-500 text-sm mt-1">{errors.country}</p>}
                   </div>
                 </motion.div>
-
+  
                 <motion.div variants={itemVariants} className="space-y-4">
                   <label className="flex items-center text-gray-700 font-medium gap-2"> 
                     <FaCar className="text-gray-400" />Pickup Service
@@ -345,7 +317,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
                     Note: Only one service is free. If you choose pick-up, there will be no drop-off.
                   </div>
                 </motion.div>
-
+  
                 <motion.div variants={itemVariants} className="space-y-1">
                   <label className="text-gray-700 font-medium flex items-center gap-2"> 
                     <FaCommentAlt className="text-gray-400"/> Special Requests
@@ -359,7 +331,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
                     rows="4"
                   />
                 </motion.div>
-
+  
                 <motion.div variants={itemVariants} className="grid md:grid-cols-2 gap-4 mt-8">
                   <button
                     type="button"
@@ -388,9 +360,10 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
                 </motion.div>
               </form>
             </div>
-
+  
             <div className="lg:col-span-1 lg:sticky lg:top-8 lg:h-fit">
               <motion.div variants={itemVariants} className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-6 shadow-md">
+                {/* Hotel and Room Details */}
                 <div className="pb-4 border-b border-gray-200">
                   <h3 className="text-xl font-bold mb-3 flex items-center">
                     <FaHotel className="text-blue-600 mr-2" />
@@ -398,67 +371,121 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
                   </h3>
                   <div className="flex items-center text-lg font-semibold mb-4">
                     <FaBed className="text-blue-600 mr-2" />
-                    {formData.room_type}
+                    {formData.roomTypeName}
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Price per Night:</span>
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <FaUserFriends className="text-gray-500" /> Room Capacity:
+                      </span>
+                      <span className="font-semibold">{roomCapacity}</span>
+                    </div>
+
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <FaMoneyBillAlt className="text-gray-500" /> Price per Night:
+                      </span>
                       <span className="font-semibold">{formData.amount}</span>
                     </div>
+
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Duration:</span>
-                      <span className="font-semibold">{stayDuration > 0 ? `${stayDuration} night${stayDuration > 1 ? 's' : ''}` : 'Select dates'}</span>
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <FaCalendarDay className="text-gray-500" /> Arrival Date:
+                      </span>
+                      <span className="font-semibold">{new Date(formData.arrivalDate).toISOString().split('T')[0]}</span>
+                    </div>
+
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <FaCalendarAlt className="text-gray-500" /> Departure Date:
+                      </span>
+                      <span className="font-semibold">{new Date(formData.departureDate).toISOString().split('T')[0]}</span>
+                    </div>
+
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <FaClock className="text-gray-500" /> Duration:
+                      </span>
+                      <span className="font-semibold">{stayDuration > 0 ? `${stayDuration} night${stayDuration > 1 ? 's' : ''}` : ''}</span>
                     </div>
                   </div>
                 </div>
 
+                {/* Price Summary */}
                 <div className="pb-4 border-b border-gray-200">
-                  <h3 className="text-xl font-bold mb-4">Price Summary</h3>
+                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                    <FaReceipt className="text-blue-600" /> Price Summary
+                  </h3>
                   <div className="space-y-4">
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Guests:</span>
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <FaUserFriends className="text-gray-500" /> Guests:
+                      </span>
                       <span>{formData.guest}</span>
                     </div>
+
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Price per Night:</span>
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <FaMoneyBillAlt className="text-gray-500" /> Price per Night:
+                      </span>
                       <span className="font-semibold">{formData.amount}</span>
                     </div>
+
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Number of Nights:</span>
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <FaMoon className="text-gray-500" /> Number of Nights:
+                      </span>
                       <span>{stayDuration}</span>
                     </div>
+
                     <div className="h-px bg-gray-200 my-2"></div>
+
                     <div className="flex justify-between font-bold text-lg">
-                      <span>Total Price:</span>
+                      <span className="flex items-center gap-2">
+                        <FaWallet className="text-blue-600" /> Total Price:
+                      </span>
                       <span className="text-blue-600">
                         {totalAmount > 0 ? formatCurrency(totalAmount) : 'Select dates'}
                       </span>
                     </div>
-                    </div>
+                  </div>
                 </div>
 
+                {/* Important Notes */}
                 <div className="space-y-4 bg-gradient-to-br from-red-50 to-white p-5 rounded-lg border-l-4 border-red-500 shadow-sm mt-6 mb-6">
-                  <h4 className="text-lg font-bold flex items-center">
-                    <FaExclamationTriangle className="text-yellow-600 mr-2" />
-                    Important Notes
+                  <h4 className="text-lg font-bold flex items-center gap-2">
+                    <FaExclamationTriangle className="text-yellow-600" /> Important Notes
                   </h4>
                   <ul className="list-disc pl-5 space-y-3 text-sm text-gray-600">
                     <li>
-                      <span className="font-semibold">Cancellation Policy:</span> 
+                      <span className="font-semibold flex items-center gap-2">
+                        <FaTimesCircle className="text-red-500" /> Cancellation Policy:
+                      </span>
                       <ul className="list-[circle] pl-4 mt-1 space-y-2">
-                        <li className='flex items-start gap-2'><FaArrowRight className="mt-1 flex-shrink-0"/>Full refund if canceled 5+ days before arrival</li>
-                        <li className='flex items-start gap-2'><FaArrowRight className="mt-1 flex-shrink-0"/>50% charge for 3-4 days notice</li>
-                        <li className='flex items-start gap-2'><FaArrowRight className="mt-1 flex-shrink-0"/>No refund within 48 hours</li>
+                        <li className="flex items-start gap-2">
+                          <FaArrowRight className="mt-1 flex-shrink-0" /> Full refund if canceled 5+ days before arrival
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <FaArrowRight className="mt-1 flex-shrink-0" /> 50% charge for 3-4 days notice
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <FaArrowRight className="mt-1 flex-shrink-0" /> No refund within 48 hours
+                        </li>
                       </ul>
                     </li>
-                    <li className='flex items-start gap-2'><FaArrowRight className="mt-1 flex-shrink-0"/>Valid ID required at check-in</li>
-                    <li className='flex items-start gap-2'><FaArrowRight className="mt-1 flex-shrink-0"/>24/7 customer support</li>
+                    <li className="flex items-start gap-2">
+                      <FaArrowRight className="mt-1 flex-shrink-0" /> Valid ID required at check-in
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <FaArrowRight className="mt-1 flex-shrink-0" /> 24/7 customer support
+                    </li>
                   </ul>
                 </div>
 
+                {/* Contact Information */}
                 <div className="pt-4 border-t border-gray-200">
-                  <p className="text-sm text-gray-600">
-                    📩 Need help or Send cancellation requests? Contact us at<br />
+                  <p className="text-sm text-gray-600 flex items-center gap-2">
+                    <FaEnvelope className="text-blue-600" /> Need help or Send cancellation requests? Contact us at<br />
                     <a href="mailto:support@adventure.com" className="text-blue-600 hover:underline">
                       support@adventure.com
                     </a> or call 
@@ -467,6 +494,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
                 </div>
               </motion.div>
             </div>
+            
           </div>
         </div>
       </motion.div>

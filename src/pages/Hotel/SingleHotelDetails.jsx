@@ -26,6 +26,11 @@ const SingleHotelDetails = () => {
   const [showAmenityDetails, setShowAmenityDetails] = useState(null);
   const [showReservationForm, setShowReservationForm] = useState(false);
   const [availableRoomTypes, setAvailableRoomTypes] = useState(null);
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState( null);
+
+
+
 
   useEffect(() => {
     const fetchHotelData = async () => {
@@ -87,7 +92,7 @@ const SingleHotelDetails = () => {
       </div>
       <div className='container mx-auto relative'>
         <div className='bg-accent/20 mt-4 p-4 lg:absolute lg:left-0 lg:right-0 lg:p-0 lg:-top-12 lg:z-30 lg:shadow-xl'>
-          <BookForm hotelId={hotel?.hotelId} setAvailableRoomTypes={setAvailableRoomTypes}  />
+          <BookForm hotelId={hotel?.hotelId} setAvailableRoomTypes={setAvailableRoomTypes} setStartDate={setStartDate} startDate={startDate}  setEndDate={setEndDate} endDate={endDate} />
         </div>
         </div>
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
@@ -157,7 +162,7 @@ const SingleHotelDetails = () => {
         ) : (
           <>
             {availableRoomTypes && availableRoomTypes.length > 0 ? (
-              <BookableHotelRoomTypes availableRoomTypes={availableRoomTypes} hotel={hotel} />
+              <BookableHotelRoomTypes availableRoomTypes={availableRoomTypes} hotel={hotel} startDate={startDate} endDate={endDate}/>
             ) : (
               <HotelRoomTypes hotel={hotel} />
             )}

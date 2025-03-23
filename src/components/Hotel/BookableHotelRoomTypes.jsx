@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Users, ChevronDown, Check, X, ArrowRight, Coffee, Wifi, Tv, Wind } from 'lucide-react';
 import HotelReservationForm from './HotelReservationForm';
-export default function BookableHotelRoomTypes({ availableRoomTypes, hotel}) {
+export default function BookableHotelRoomTypes({ availableRoomTypes, hotel, startDate, endDate }) {
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [showReservationForm, setShowReservationForm] = useState(false);
+  const [roomCapacity, setRoomCapacity] = useState(null)
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     email: '',
-    hotelName: '',
+    hotels: '',
     room_type: '',
     amount: '',
     arrivalDate: '',
@@ -17,6 +18,8 @@ export default function BookableHotelRoomTypes({ availableRoomTypes, hotel}) {
     pickup: '',
     specialRequests: '',
     country: '',
+    hotelName:'',
+    roomTypeName:''
   });
   console.log(availableRoomTypes)
     // Enhanced room features with icons
@@ -124,6 +127,7 @@ export default function BookableHotelRoomTypes({ availableRoomTypes, hotel}) {
                           : 'bg-gray-200 text-gray-500 cursor-not-allowed'}`}
                       onClick={() => {if (roomType.availableRooms > 0) {
                         setShowReservationForm(true);
+                        setRoomCapacity(roomType.roomCapacity);
                         setFormData({
                           firstName: '',
                           lastName: '',
@@ -131,12 +135,14 @@ export default function BookableHotelRoomTypes({ availableRoomTypes, hotel}) {
                           hotels: hotel.hotelId,
                           roomType: roomType.roomTypeId , 
                           amount: roomType.roomPrice,
-                          arrivalDate: '',
-                          departureDate: '',
+                          arrivalDate: startDate,
+                          departureDate: endDate,
                           guest: 1,
                           pickup: '',
                           specialRequests: '',
                           country: '',
+                          hotelName: hotel.hotelName,
+                          roomTypeName: roomType.roomType
                       })}}
                         
                       }
@@ -160,7 +166,8 @@ export default function BookableHotelRoomTypes({ availableRoomTypes, hotel}) {
           setShowReservationForm={setShowReservationForm}
           showReservationForm={showReservationForm}
           formData={formData}
-          setFormData={setFormData}          
+          setFormData={setFormData}   
+          roomCapacity={roomCapacity}     
         />
       )}
     </div>

@@ -2,9 +2,7 @@ import {React, useState} from 'react';
 import CheckIn from './CheckIn';
 import CheckOut from './CheckOut';
 import axios from 'axios';
-const BookForm = ({hotelId, setAvailableRoomTypes}) => {
-  const [startDate, setStartDate] = useState(null);
-  const [endDate, setEndDate] = useState( null);
+const BookForm = ({hotelId, setAvailableRoomTypes, setEndDate, endDate, startDate, setStartDate}) => {
   const [Loading, setLoading]= useState(false);
   const [error, setError]= useState(null);
  
@@ -37,7 +35,7 @@ const BookForm = ({hotelId, setAvailableRoomTypes}) => {
       <form onSubmit={handleSubmit} className='h-[300px] lg:h-[70px] w-full'>
         <div className='flex flex-col w-full h-full lg:flex-row'>
           <div className='flex-1 border-r'>
-            <CheckIn startDate={startDate} setStartDate={setStartDate} />
+            <CheckIn startDate={startDate} setEndDate setStartDate={setStartDate} />
           </div>
           <div className='flex-1 border-r'>
             <CheckOut endDate={endDate} setEndDate={setEndDate} startDate={startDate} />
