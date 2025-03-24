@@ -39,7 +39,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
     "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Yemen", 
     "Zambia", "Zimbabwe"
   ].sort();
-  // Calculate duration and total amount whenever arrival or departure dates change
+
   useEffect(() => {
     if (formData.arrivalDate && formData.departureDate) {
       const arrival = new Date(formData.arrivalDate);
@@ -59,7 +59,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
         const total = pricePerNight * diffDays;
         setTotalAmount(total);
       } else {
-        setTotalAmount(0); // Reset total if invalid data
+        setTotalAmount(0); 
       }
     }
   }, [formData.arrivalDate, formData.departureDate, formData.amount]);
@@ -166,8 +166,10 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
   };
 
   return (
-    <div className={`fixed top-0 left-0 w-full h-full ${showReservationForm ? 'scale-100' : 'scale-0'} flex items-center justify-center transition-all duration-300 z-50 bg-black bg-opacity-50`}
-    onClick={(e)=>{e.target ===e.currentTarget && onclose()}}>
+    <div 
+    className={`fixed top-0 left-0 w-full h-full ${showReservationForm ? 'scale-100' : 'scale-0'} flex items-center justify-center transition-all duration-300 z-50 bg-black bg-opacity-50`}
+    onClick={(e)=>{e.target ===e.currentTarget && setShowReservationForm(false)}}
+    >
       <motion.div 
         initial="hidden"
         animate="visible"
