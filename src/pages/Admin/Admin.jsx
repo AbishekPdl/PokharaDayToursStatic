@@ -13,6 +13,7 @@ import MyVendor from './MyVendor';
 import VendorHotels from './VendorHotels';
 import RoomTypes from '../Hotel/RoomTypes';
 import AllRooms from '../Hotel/AllRooms';
+import HotelBookings from './HotelBookings';
 export const Admin = () => {
   const { activeMenu, themeSettings, setThemeSettings, handleClick, currentColor, currentMode } = useStateContext();
 
@@ -65,6 +66,7 @@ export const Admin = () => {
                 <Route path="/vendor-hotels" element={<VendorHotels />} />
                 <Route path="/vendor-hotels-hotelroomtypes" element={<RoomTypes />} />
                 <Route path="/vendor-addhotels-rooms" element={<AllRooms />} />
+                <Route path="/hotel-booking" element={<HotelBookings />} />
                 {/* Charts */}
                 <Route path="/pie" element={<Pie />} />
               </Routes>
