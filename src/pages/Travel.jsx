@@ -22,13 +22,13 @@ function Travel() {
                 <article>
                     <motion.div 
                         style={{ scaleX: scrollYProgress }}
-                        className="w-full h-2 bg-blue-600 mx-auto rounded-full fixed top-0 left-0 z-50"
+                        className="w-full h-2 bg-blue-600 mx-auto rounded-full fixed top-0 left-0 z-50 "
                     ></motion.div>
 
                     {/* #HERO */}
                     <section 
                         ref={heroRef}
-                        className="hero relative before:w-full before:h-full before:absolute overflow-hidden before:bg-black/40" 
+                        className="hero relative h-screen before:w-full before:h-full before:absolute overflow-hidden before:bg-black/40" 
                         id="home"
                     >
                         <div className="container">

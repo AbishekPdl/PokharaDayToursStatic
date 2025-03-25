@@ -185,7 +185,7 @@ const HotelBookingDetails = ({ booking, onClose, setUpdateFormData, updateFormDa
               onChange={(e) => setUpdateFormData({ ...updateFormData, reservationStatus: e.target.value })}
             >
               <option value="pending">Pending</option>
-              <option value="complete">Confirmed</option>
+              <option value="confirmed">Confirmed</option>
               <option value="cancelled">Cancelled</option>
             </select>
           </div>

@@ -5,7 +5,6 @@ import { FaMoneyBillWave } from 'react-icons/fa';
 const HotelRoomTypesTable = ({ roomTypes, setUpdateFormData, setShowEditRoomType, setUpdateRoomTypeId, handleDelete }) => {
   const [groupedRoomTypes, setGroupedRoomTypes] = useState({});
   const [expandedHotels, setExpandedHotels] = useState({});
-console.log(roomTypes)
   useEffect(() => {
     const hotelGroups = {};
     
@@ -23,14 +22,9 @@ console.log(roomTypes)
 
       hotelGroups[hotelId].roomTypes.push(roomType);
     });
-
     setGroupedRoomTypes(hotelGroups);
 
-    // Expand first hotel by default
-    const hotelIds = Object.keys(hotelGroups);
-    if (hotelIds.length > 0) {
-      setExpandedHotels({ [hotelIds[0]]: true });
-    }
+
   }, [roomTypes]);
 
   const toggleHotelExpansion = (hotelId) => {

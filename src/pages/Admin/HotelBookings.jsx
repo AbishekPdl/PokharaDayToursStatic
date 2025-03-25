@@ -78,15 +78,15 @@ const HotelBookings = () => {
                   <span
                     className={`px-3 uppercase py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
                       ${
-                        booking.reservationStatus === "complete"
+                        booking.reservationStatus === "confirmed"
                           ? "bg-green-100 text-green-800"
                           : booking.reservationStatus === "pending"
                           ? "bg-yellow-100 text-yellow-800"
                           : "bg-yellow-50 text-red-800"
                       }`}
                   >
-                    {booking.reservationStatus === "complete"
-                      ? "Completed"
+                    {booking.reservationStatus === "confirmed"
+                      ? "Comfirmed"
                       : booking.reservationStatus === "pending"
                       ? "Pending"
                       : "Cancelled"}
