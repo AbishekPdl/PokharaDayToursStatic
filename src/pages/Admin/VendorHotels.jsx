@@ -45,41 +45,52 @@ const VendorHotels = () => {
 
     fetchPackages();
   }, [reloadTrigger]);
+  
 
+const confirmDelete = async (hotelId) => {
+  console.log('confirmDelete called with hotelId:', hotelId);
+  console.log('selectedHotelId state:', seLectedVendorHotelsId);
 
-// const confirmDelete = async (packageId) => {
-//   console.log('confirmDelete called with packageId:', packageId);
-//   console.log('selectedPackageId state:',
-//     seLectedVendorHotelsId);
-//   if (packageId) { 
-//     try {
-//       console.log("Attempting to delete:",packageId);
-//       const response = await axios.delete(`http://localhost:8086/api/v1/add-package/delete/${packageId}`);
-//       console.log('delete response:', response);
+  if (!hotelId) {
+    const errorMsg = "Invalid hotel ID. Cannot delete.";
+    toast.error(errorMsg);
+    return;
+  }
 
-//       if (response.status === 200) {
-//         console.log('Delete successful');
-//         toast.success("Package Deleted successfully!");
-//         setShowConfirm(false);
-//         setSeLectedVendorHotelsId(null);
-//         setReloadTrigger(prev => !prev);
-        
-//       }
-//     } catch (error) {
-//       console.error('Delete failed:', error);
-//       console.error('Error details:', error.response?.data);
-//       setError("Failed to delete package. Please try again.");
-//     }
-//   } else {
-//     console.error("Package ID is missing.");
-//     setError("Invalid package. Cannot delete.");
-//   }
-// };
+  try {
+    console.log("Attempting to delete hotel with ID:", hotelId);
+    const response = await axios.delete(`http://localhost:8086/api/v1/hotels/delete/${hotelId}`);
 
-const handleDelete = (packageId) => {
-  console.log('Delete initiated for package:', packageId);
+    if (response.status === 200) {
+      const successMsg = "Hotel deleted successfully!";
+      console.log(successMsg);
+      toast.success(successMsg);
+      setShowConfirm(false);
+      setSeLectedVendorHotelsId(null);
+      setReloadTrigger(prev => !prev);
+    }
+  } catch (error) {
+    console.error('Delete error:', error);
+
+    if (error.response) {
+
+      const errorMsg = error.response.data?.message      
+      toast.error(errorMsg);
+      setShowConfirm(false);
+    } else if (error.request) {
+      console.error('No response received:', error.request);
+      toast.error('No response from server - please check your connection');
+    } else {
+      console.error('Error message:', error.message);
+      toast.error(`Error: ${error.message}`);
+    }
+  }
+};
+
+const handleDelete = (hotelId) => {
+  console.log('Delete initiated for Hotel:', hotelId);
   setShowConfirm(true);
-  setSeLectedVendorHotelsId(packageId);
+  setSeLectedVendorHotelsId(hotelId);
 };
   
 
@@ -167,7 +178,7 @@ const handleDelete = (packageId) => {
                       
                       {/* Delete Button */}
                       <button 
-                        onClick={() => handleDelete(venHotel.packageId)} 
+                        onClick={() => handleDelete(venHotel.hotelId)} 
                         className="text-red-500 hover:text-red-700 transition"
                       >
                         <Trash2 size={18} /> 
@@ -175,7 +186,7 @@ const handleDelete = (packageId) => {
                       {showConfirm && (
                         <Confirm
                           confirmId={seLectedVendorHotelsId}
-                          message="Are you sure you want to delete this package?"
+                          message="Are you sure you want to delete this Hotel?"
                           onConfirm={() => confirmDelete(seLectedVendorHotelsId)}
                           onCancel={() => setShowConfirm(false)}
                         />
