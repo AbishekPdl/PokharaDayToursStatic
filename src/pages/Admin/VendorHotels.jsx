@@ -183,6 +183,7 @@ const handleDelete = (hotelId) => {
                       >
                         <Trash2 size={18} /> 
                       </button>
+                      
                       {showConfirm && (
                         <Confirm
                           confirmId={seLectedVendorHotelsId}

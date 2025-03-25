@@ -3,7 +3,6 @@ import axios from "axios";
 import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
 import { Plus } from "lucide-react";
-import { Pencil, Trash2 } from "lucide-react";
 import Confirm from "../../components/Confirm";
 import { toast } from "react-toastify";
 import AddRoomTypes from "../../components/Hotel/AddRoomTypes";
@@ -20,7 +19,6 @@ const RoomTypes = () => {
     const [loading, setLoading] = useState(true);
     const [showConfirm, setShowConfirm] = useState(false);
     const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(null);
-    const [hotels, setHotels] = useState([]);
     const [updateFormData, setUpdateFormData] = useState({
       hotel_id: '',
       room_type: '',
@@ -49,10 +47,52 @@ const RoomTypes = () => {
       fetchRoomTypes();
     }, [reloadTrigger]);
 
-  const handleDelete = ()=>{
-    setShowConfirm(true);
-    setSelectedRoomTypeId(id);
-  }
+
+    const confirmDelete = async (roomTypeId) => {
+      console.log('confirmDelete called with Room Type Id:', roomTypeId);
+      console.log('selectedHotelId state:', selectedRoomTypeId);
+    
+      if (!roomTypeId) {
+        const errorMsg = "Invalid hotel ID. Cannot delete.";
+        toast.error(errorMsg);
+        return;
+      }
+    
+      try {
+        console.log("Attempting to delete RoomType with ID:", roomTypeId);
+        const response = await axios.delete(`http://localhost:8086/api/v1/room-types/delete/${roomTypeId}`);
+        console.log(response);
+        if (response.status === 200) {
+          const successMsg = "Room deleted successfully!";
+          console.log(successMsg);
+          toast.success(successMsg);
+          setShowConfirm(false);
+          setSelectedRoomTypeId(null);
+          setReloadTrigger(prev => !prev);
+        }
+      } catch (error) {
+        console.error('Delete error:', error);
+    
+        if (error.response) {
+    
+          const errorMsg = error.response.data?.message      
+          toast.error(errorMsg);
+          setShowConfirm(false);
+        } else if (error.request) {
+          console.error('No response received:', error.request);
+          toast.error('No response from server - please check your connection');
+        } else {
+          console.error('Error message:', error.message);
+          toast.error(`Error: ${error.message}`);
+        }
+      }
+    };
+    
+    const handleDelete = (roomTypeId) => {
+      console.log('Delete initiated for Room Type:', roomTypeId);
+      setShowConfirm(true);
+      setSelectedRoomTypeId(roomTypeId);
+    };
 
   if (loading) return <Loading />;
   if (error) {
@@ -93,8 +133,16 @@ const RoomTypes = () => {
           setUpdateRoomTypeId={setUpdateRoomTypeId}
           setUpdateFormData={setUpdateFormData}
           handleDelete={handleDelete}
+          setShowConfirm={setShowConfirm}
         />   
           </div>
+          {showConfirm && (
+          <Confirm
+            confirmId={selectedRoomTypeId}
+            message="Are you sure you want to delete this Room Type?"
+            onConfirm={() => confirmDelete(selectedRoomTypeId)}
+            onCancel={() => setShowConfirm(false)}
+          />)}
         </div>
       );
 };

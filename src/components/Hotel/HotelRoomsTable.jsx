@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Pencil, Trash2, ChevronDown, ChevronRight, Hotel, BedDouble, DoorClosed } from 'lucide-react';
 import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 
-const HotelRoomsTable = ({ room, setUpdateFormData, setUpdateRoomId, setShowEditRoom, handleDelete }) => {
+const HotelRoomsTable = ({ room, setUpdateFormData, setUpdateRoomId, setShowEditRoom, handleDelete, setShowConfirm }) => {
   // Group rooms by hotel
   const [expandedHotels, setExpandedHotels] = useState({});
   const [expandedRoomTypes, setExpandedRoomTypes] = useState({});
@@ -254,6 +254,7 @@ const HotelRoomsTable = ({ room, setUpdateFormData, setUpdateRoomId, setShowEdit
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleDelete(roomItem.roomId);
+                                    setShowConfirm(true); 
                                   }} 
                                   className="text-red-500 hover:text-red-700 hover:bg-red-100 p-2 rounded-full transition"
                                   title="Delete Room"

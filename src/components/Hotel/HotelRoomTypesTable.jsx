@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Pencil, Trash2, ChevronDown, ChevronRight, Hotel, Bed, DoorClosed } from 'lucide-react';
 import { FaMoneyBillWave } from 'react-icons/fa';
 
-const HotelRoomTypesTable = ({ roomTypes, setUpdateFormData, setShowEditRoomType, setUpdateRoomTypeId, handleDelete }) => {
+const HotelRoomTypesTable = ({ roomTypes, setUpdateFormData, setShowEditRoomType, setUpdateRoomTypeId, handleDelete, setShowConfirm}) => {
   const [groupedRoomTypes, setGroupedRoomTypes] = useState({});
   const [expandedHotels, setExpandedHotels] = useState({});
   useEffect(() => {
@@ -171,7 +171,9 @@ const HotelRoomTypesTable = ({ roomTypes, setUpdateFormData, setShowEditRoomType
                             <Pencil size={16} />
                           </button>
                           <button 
-                            onClick={() => handleDelete(roomType.roomTypeId)}
+                            onClick={() => {handleDelete(roomType.roomTypeId);
+                              setShowConfirm(true);
+                            }}
                             className="text-red-500 hover:text-red-700 hover:bg-red-100 p-2 rounded-full transition"
                           >
                             <Trash2 size={16} />

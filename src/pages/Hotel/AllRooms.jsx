@@ -27,10 +27,52 @@ const AllRooms = () => {
       room_availability_remarks:'',
     });
 
-    const handleDelete = () =>{
+    const confirmDelete = async (roomId) => {
+      console.log('confirmDelete called with roomId:', roomId);
+      console.log('selectedHotelId state:', selectedRoomId);
+    
+      if (!roomId) {
+        const errorMsg = "Invalid Room ID. Cannot delete.";
+        toast.error(errorMsg);
+        return;
+      }
+    
+      try {
+        console.log("Attempting to delete Room with ID:", roomId);
+        const response = await axios.delete(`http://localhost:8086/api/v1/rooms/delete/${roomId}`);
+    
+        if (response.status === 200) {
+          const successMsg = "Room deleted successfully!";
+          console.log(successMsg);
+          toast.success(successMsg);
+          setShowConfirm(false);
+          setSelectedRoomId(null);
+          setReloadTrigger(prev => !prev);
+        }
+      } catch (error) {
+        console.error('Delete error:', error);
+    
+        if (error.response) {
+    
+          const errorMsg = error.response.data?.message      
+          toast.error(errorMsg);
+          setShowConfirm(false);
+        } else if (error.request) {
+          console.error('No response received:', error.request);
+          toast.error('No response from server - please check your connection');
+        } else {
+          console.error('Error message:', error.message);
+          toast.error(`Error: ${error.message}`);
+        }
+      }
+    };
+    
+    const handleDelete = (roomId) => {
+      console.log('Delete initiated for Room:', roomId);
       setShowConfirm(true);
-      setSelectedRoomId(updateRoomId);
-    }
+      setSelectedRoomId(roomId);
+    };
+      
 
     useEffect(() => {
       
@@ -88,8 +130,18 @@ const AllRooms = () => {
             setUpdateFormData={setUpdateFormData} 
             setUpdateRoomId={setUpdateRoomId} 
             setShowEditRoom={setShowEditRoom} 
-            handleDelete={handleDelete}/>
+            handleDelete={handleDelete}
+            setShowConfirm={setShowConfirm} 
+            />
+  
           </div>
+          {showConfirm && (
+          <Confirm
+            confirmId={selectedRoomId}
+            message="Are you sure you want to delete this Room?"
+            onConfirm={() => confirmDelete(selectedRoomId)}
+            onCancel={() => setShowConfirm(false)}
+          />)}
         </div>
       );
 };
