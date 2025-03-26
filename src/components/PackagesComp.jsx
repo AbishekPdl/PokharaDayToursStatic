@@ -12,7 +12,7 @@ export default function PackagesComp() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get("http://localhost:8086/api/v1/add-package");
+                const response = await axios.get("http://localhost:8086/api/public/all-tours");
                 console.log(response);
                 setPackages(response.data);
             } catch (err) {

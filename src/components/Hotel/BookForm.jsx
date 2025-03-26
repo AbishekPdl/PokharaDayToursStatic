@@ -13,7 +13,7 @@ const BookForm = ({hotelId, setAvailableRoomTypes, setEndDate, endDate, startDat
     setError(null);
     console.log(startDate)
     try {
-      const response = await axios.post("http://localhost:8086/api/v1/hotelBookings/check-availability", {
+      const response = await axios.post("http://localhost:8086/api/public/hotel-booking/check-availability", {
         arrivalDate:new Date(startDate).toISOString().split('T')[0],
         departureDate:new Date(endDate).toISOString().split('T')[0],
         hotelId,

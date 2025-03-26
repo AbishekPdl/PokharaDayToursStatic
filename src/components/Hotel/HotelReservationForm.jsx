@@ -125,7 +125,7 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
   
       // Make API call to book the hotel
       const response = await axios.post(
-        'http://localhost:8086/api/v1/hotelBookings/create-booking',
+        'http://localhost:8086/api/public/create-booking',
         payload,
         {
           headers: {

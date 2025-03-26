@@ -13,7 +13,7 @@ const Room = () => {
   useEffect(() => {
     const fetchHotels = async () => {
       try {
-        const response = await axios.get("http://localhost:8086/api/v1/hotels");
+        const response = await axios.get("http://localhost:8086/api/public/all-hotels");
         setAllVendorsHotel(response.data);
         console.log(response.data);
       } catch (error) {

@@ -217,7 +217,7 @@ export default function SingleActivities() {
       console.log('Starting fetch for activity with ID:', id);
       setLoading(true);
       try {
-        const response = await axios.get(`http://localhost:8086/api/v1/activities/${id}`);
+        const response = await axios.get(`http://localhost:8086/api/public/activities/${id}`);
         console.log(response);
         if (!response.data) {
           console.warn('Response data is empty or null');

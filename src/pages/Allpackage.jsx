@@ -12,7 +12,7 @@ export default function Allpackage() {
     const fetchPackages = async () => {
       setLoading(true);
       try {
-        const response = await axios.get("http://localhost:8086/api/v1/add-package");
+        const response = await axios.get("http://localhost:8086/api/public/all-tours");
 
         if (!response.data || response.data.length === 0) {
           throw new Error("No packages found.");

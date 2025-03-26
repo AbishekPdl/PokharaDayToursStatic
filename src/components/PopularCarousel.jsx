@@ -23,7 +23,7 @@ const carouselRef = useRef(null);
 useEffect(() => {
   const fetchData = async () => {
     try {
-      const response = await axios.get("http://localhost:8086/api/v1/activities");
+      const response = await axios.get("http://localhost:8086/api/public/all-activities");
       setActivities(response.data);
     } catch (err) {
       setError("Error fetching activities");

@@ -222,7 +222,7 @@ export default function SinglePage() {
       console.log('Starting fetch for package with ID:', id);
       setLoading(true);
       try {
-        const response = await axios.get(`http://localhost:8086/api/v1/add-package/${id}`);
+        const response = await axios.get(`http://localhost:8086/api/public/tour/${id}`);
         console.log('Full API Response:', response);
 
         if (!response.data) {

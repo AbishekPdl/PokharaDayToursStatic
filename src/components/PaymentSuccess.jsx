@@ -75,7 +75,7 @@ const PaymentSuccess = () => {
   // Function to save successful booking in the database
   const saveBookingToDatabase = async (bookingData) => {
     try {
-      const response = await fetch("http://localhost:8086/api/v1/bookings", {
+      const response = await fetch("http://localhost:8086/api/public/program/booking", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

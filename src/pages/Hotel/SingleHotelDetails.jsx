@@ -35,7 +35,7 @@ const SingleHotelDetails = () => {
   useEffect(() => {
     const fetchHotelData = async () => {
       try {
-        const response = await axios.get(`http://localhost:8086/api/v1/hotels/allInfo/${name}`);
+        const response = await axios.get(`http://localhost:8086/api/public/all-hotel-info/${name}`);
         setHotel(response.data);
         console.log(response.data);
       } catch (err) {
