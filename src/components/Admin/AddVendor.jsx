@@ -78,11 +78,7 @@ function AddVendor({
       });
 
       // Success handling
-      toast.success(`Vendor for ${data.vendorType} created successfully`, {
-        position: 'top-right',
-        autoClose: 3000
-      });
-
+      toast.success(`Vendor for ${data.vendorType} created successfully`);
       // Reset form and trigger updates
       reset();
       setReloadTrigger(prev => !prev);
@@ -90,10 +86,7 @@ function AddVendor({
     } catch (err) {
       // Error handling
       const errorMessage = err.response?.data?.message || 'Failed to create vendor';
-      toast.error(errorMessage, {
-        position: 'top-right',
-        autoClose: 3000
-      });
+      toast.error(errorMessage);
       console.error("Registration error:", err);
     } finally {
       setIsSubmitting(false);

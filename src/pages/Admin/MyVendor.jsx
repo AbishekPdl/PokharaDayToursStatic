@@ -8,7 +8,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import EditVendor from "../../components/Admin/EditVendor";
 import Confirm from "../../components/Confirm";
 import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
- 
+
 const MyVendor = () => {
   const [showAddVendor, setShowAddVendor] = useState(false);
   const [updateVendorId,  setUpdateVendorId] = useState(null);
@@ -27,7 +27,12 @@ const MyVendor = () => {
   useEffect(() => {
     const fetchVendor = async () => {
       try {
-        const response = await axios.get("http://localhost:8086/api/v1/vendors");
+        const response = await axios.get("http://localhost:8086/api/v1/vendors", {
+          
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
         setVendor(response.data);
       } catch (error) {
         setError("Error fetching tour vendors");
@@ -38,7 +43,7 @@ const MyVendor = () => {
     };
 
     fetchVendor();
-  }, [reloadTrigger]);
+}, [reloadTrigger]);
 
   if (loading) return <Loading />;
   if (error) {
