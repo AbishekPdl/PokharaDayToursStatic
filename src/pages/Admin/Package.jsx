@@ -34,7 +34,7 @@ const Packages = () => {
   useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const response = await axios.get("http://localhost:8086/api/v1/add-package");
+        const response = await axios.get("http://localhost:8086/api/public/all-tours");
         setPackages(response.data);
       } catch (error) {
         setError("Error fetching tour packages");
@@ -55,7 +55,7 @@ const confirmDelete = async (packageId) => {
   if (packageId) { 
     try {
       // console.log("Attempting to delete:",packageId);
-      const response = await axios.delete(`http://localhost:8086/api/v1/add-package/delete/${packageId}`);
+      const response = await axios.delete(`http://localhost:8086/api/super-admin/tour-delete/${packageId}`);
       // console.log('delete response:', response);
 
       if (response.status === 200) {

@@ -27,7 +27,7 @@ const MyVendor = () => {
   useEffect(() => {
     const fetchVendor = async () => {
       try {
-        const response = await axios.get("http://localhost:8086/api/v1/vendors", {
+        const response = await axios.get("http://localhost:8086/api/super-admin/all-my-vendors", {
           
           headers: {
             "Content-Type": "application/json",

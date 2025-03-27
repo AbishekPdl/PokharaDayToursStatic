@@ -63,7 +63,7 @@ const AddActivities = ({showAddActivities, setShowAddActivities , setReloadTrigg
 
     try{
 
-      const response = await axios.post("http://localhost:8086/api/v1/activities/create", formDataToSend, {
+      const response = await axios.post("http://localhost:8086/api/super-admin/activities-create", formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data', 
         },

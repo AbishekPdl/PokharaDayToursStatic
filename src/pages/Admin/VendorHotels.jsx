@@ -33,7 +33,7 @@ const VendorHotels = () => {
   useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const response = await axios.get("http://localhost:8086/api/v1/hotels");
+        const response = await axios.get("http://localhost:8086/api/public/all-hotels");
         setVendorHotels(response.data);
       } catch (error) {
         setError("Error fetching tour vendorHotels");

@@ -27,7 +27,7 @@ const EditVendor = ({ showEditVendor, setShowEditVendor, formData, vendorId, set
     setError('');
 
     try {
-      const response = await axios.put(`http://localhost:8086/api/v1/vendors/update/${vendorId}`, {
+      const response = await axios.put(`http://localhost:8086/api/super-admin/my-vendor-update/${vendorId}`, {
         vendorName: formData.vendorName,
         vendorEmail: formData.vendorEmail,
         vendorType: formData.vendorType,

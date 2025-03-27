@@ -50,7 +50,7 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
     }
 
     try {
-      await axios.put(`http://localhost:8086/api/v1/add-package/update/${packageId}`, formDataToSend, {
+      await axios.put(`http://localhost:8086/api/super-admin/tour-update/${packageId}`, formDataToSend, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 

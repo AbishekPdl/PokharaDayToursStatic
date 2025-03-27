@@ -9,12 +9,16 @@ const BookingDetails = ({ booking, onClose, setUpdateFormData, updateFormData, s
   const handleUpdate = async () => {
     try {
       const response = await axios.patch(
-        `http://localhost:8086/api/v1/bookings/${booking.bookingId}`, 
+        `http://localhost:8086/api/super-admin/update-program/${booking.bookingId}`, 
         null,
         {
           params: {
             programStatus: updateFormData.programStatus,
             programRemarks: updateFormData.programRemarks
+          },
+          headers: {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*'
           }
         }
       );
@@ -27,9 +31,9 @@ const BookingDetails = ({ booking, onClose, setUpdateFormData, updateFormData, s
       }
     } catch (error) {
       console.error('Error updating booking:', error);
+      toast.error("Error updating booking: " + error.message);
     }
   };
-  
   const toggleActiveStatus = () => {
     setUpdateFormData(prev => ({ ...prev, programStatus: !prev.programStatus }));
   };

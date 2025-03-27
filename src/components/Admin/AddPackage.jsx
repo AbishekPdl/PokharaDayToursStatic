@@ -63,7 +63,7 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
 
     try{
 
-      const response = await axios.post("http://localhost:8086/api/v1/add-package/create", formDataToSend, {
+      const response = await axios.post("http://localhost:8086/api/super-admin/tour-create", formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data', 
         },

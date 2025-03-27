@@ -70,7 +70,7 @@ function AddVendor({
   const onSubmit = async (data) => {
     setIsSubmitting(true);
     try {
-      const response = await axios.post("http://localhost:8086/api/v1/vendors/save", {
+      const response = await axios.post("http://localhost:8086/api/super-admin/my-vendor-save", {
         vendorName: data.name,
         vendorEmail: data.email,
         vendorPassword: data.password,

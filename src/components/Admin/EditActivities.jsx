@@ -49,7 +49,7 @@ const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesI
     }
 
     try {
-      await axios.put(`http://localhost:8086/api/v1/activities/update/${activitiesId}`, formDataToSend, {
+      await axios.put(`http://localhost:8086/api/super-admin/update-activities/${activitiesId}`, formDataToSend, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 

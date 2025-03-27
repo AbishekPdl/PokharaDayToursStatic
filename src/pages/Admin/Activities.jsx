@@ -36,7 +36,7 @@ const Activities = () => {
   useEffect(() => {
     const fetchActivities = async () => {
       try {
-        const response = await axios.get("http://localhost:8086/api/v1/activities");
+        const response = await axios.get("http://localhost:8086/api/public/all-activities");
         setActivities(response.data);
       } catch (error) {
         setError("Error fetching tour activities");
@@ -56,7 +56,7 @@ const Activities = () => {
     if (activitiesId) { 
       try {
         // console.log("Attempting to delete:",activitiesId);
-        const response = await axios.delete(`http://localhost:8086/api/v1/activities/delete/${activitiesId}`);
+        const response = await axios.delete(`http://localhost:8086/api/super-admin/delete-activities/${activitiesId}`);
         // console.log('delete response:', response);
   
         if (response.status === 200) {
