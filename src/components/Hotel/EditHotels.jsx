@@ -43,9 +43,10 @@ const EditHotels = ({ showEditHotel, setShowEditHotel, hotelId, formData, setFor
     }
 
     try {
-      const response = await axios.put(`http://localhost:8086/api/v1/hotels/update/${hotelId}`, formDataToSend, {
+      const response = await axios.put(`http://localhost:8086/api/admin/update-hotel/${hotelId}`, formDataToSend, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
+      // console.log(response);
       toast.success("Hotel updated successfully!");
       setShowEditHotel(false);
       setReloadTrigger(prev=>!prev);

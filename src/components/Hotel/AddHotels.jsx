@@ -61,7 +61,7 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
 
     try{
 
-      const response = await axios.post("http://localhost:8086/api/v1/hotels/create", formDataToSend, {
+      const response = await axios.post("http://localhost:8086/api/admin/create-hotel", formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data', 
         },

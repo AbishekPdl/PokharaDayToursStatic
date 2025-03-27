@@ -16,7 +16,7 @@ const HotelBookings = () => {
   useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const response = await axios.get("http://localhost:8086/api/superadmin-admin/hotelBookings");
+        const response = await axios.get("http://localhost:8086/api/super/admin/all-hotel-bookings");
         setBookings(response.data);
       } catch (error) {
         setError("Error fetching bookings");

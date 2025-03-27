@@ -73,7 +73,7 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
 
     try {
       const response = await axios.post(
-        "http://localhost:8086/api/v1/room-types/create",
+        "http://localhost:8086/api/admin/create-room-types",
         formDataToSend,
         {
           headers: {

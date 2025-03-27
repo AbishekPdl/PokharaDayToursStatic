@@ -27,6 +27,24 @@ const AllRooms = () => {
       room_availability_remarks:'',
     });
 
+    useEffect(() => {
+      
+      const fetchRooms = async () => {
+        try {
+          const response = await axios.get("http://localhost:8086/api/admin/get-all-rooms");
+          setRoom(response.data);
+          console.log(response.data);
+        } catch (error) {
+          setError("Error fetching room types");
+          console.log(error);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      fetchRooms();
+    }, [reloadTrigger]);
+
     const confirmDelete = async (roomId) => {
       console.log('confirmDelete called with roomId:', roomId);
       console.log('selectedHotelId state:', selectedRoomId);
@@ -39,7 +57,7 @@ const AllRooms = () => {
     
       try {
         console.log("Attempting to delete Room with ID:", roomId);
-        const response = await axios.delete(`http://localhost:8086/api/v1/rooms/delete/${roomId}`);
+        const response = await axios.delete(`http://localhost:8086/api/admin/delete-room/${roomId}`);
     
         if (response.status === 200) {
           const successMsg = "Room deleted successfully!";
@@ -73,25 +91,6 @@ const AllRooms = () => {
       setSelectedRoomId(roomId);
     };
       
-
-    useEffect(() => {
-      
-      const fetchRooms = async () => {
-        try {
-          const response = await axios.get("http://localhost:8086/api/v1/rooms");
-          setRoom(response.data);
-          console.log(response.data);
-        } catch (error) {
-          setError("Error fetching room types");
-          console.log(error);
-        } finally {
-          setLoading(false);
-        }
-      };
-
-      fetchRooms();
-    }, [reloadTrigger]);
-
 
   if (loading) return <Loading />;
   if (error) {

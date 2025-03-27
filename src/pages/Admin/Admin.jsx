@@ -57,18 +57,17 @@ export const Admin = () => {
 
               <Routes>
                 {/* Dashboard */}
-                <Route path="/" element={<DashBoard />} />
-                <Route path="/dashboard" element={<DashBoard />} />
-                <Route path="/bookings" element={<Bookings />} />
-                <Route path="/packages" element={<Packages />} />
-                <Route path="/activities" element={<Activities />} />
-                <Route path="/my-vendor" element={<MyVendor />} />
-                <Route path="/vendor-hotels" element={<VendorHotels />} />
-                <Route path="/vendor-hotels-hotelroomtypes" element={<RoomTypes />} />
-                <Route path="/vendor-addhotels-rooms" element={<AllRooms />} />
-                <Route path="/hotel-booking" element={<HotelBookings />} />
+                <Route path="/admin" element={<DashBoard />} />
+                <Route path="/admin/bookings" element={<Bookings />} />
+                <Route path="/admin/packages" element={<Packages />} />
+                <Route path="/admin/activities" element={<Activities />} />
+                <Route path="/admin/my-vendor" element={<MyVendor />} />
+                <Route path="/admin/vendor-hotels" element={<VendorHotels />} />
+                <Route path="/admin/vendor-hotels/hotelRoomtypes" element={<RoomTypes />} />
+                <Route path="/admin/vendor-add/hotels-rooms" element={<AllRooms />} />
+                <Route path="/admin/hotel-booking" element={<HotelBookings />} />
                 {/* Charts */}
-                <Route path="/pie" element={<Pie />} />
+                <Route path="/admin/pie" element={<Pie />} />
               </Routes>
             </div>
           </div>

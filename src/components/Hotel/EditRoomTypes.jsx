@@ -33,7 +33,7 @@ const EditRoomTypes = ({showEditRoomType, setShowEditRoomType, roomTypeId, formD
 
     try {
       const response = await axios.put(
-        `http://localhost:8086/api/v1/room-types/update/${roomTypeId}`,
+        `http://localhost:8086/api/admin/update-room-types/${roomTypeId}`,
         formDataToSend,
         {
           headers: { "Content-Type": "multipart/form-data" },

@@ -50,7 +50,8 @@ const Sidebar = () => {
           <div className='mt-10'>
             <p className='text-gray-400 m-3 mt-4 uppercase'>Dashboard</p>
             <NavLink
-              to='/dashboard'
+              to='/admin'
+              end
               onClick={handleCloseSideBar}
               className={({ isActive }) => isActive ? activeLink : normalLink}
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -70,7 +71,8 @@ const Sidebar = () => {
             </div>
             <div className={`w-full ${showVendor ? 'max-h-[300px]' : 'max-h-0'} overflow-hidden transition-all duration-500`}>
             <NavLink 
-              to='/my-vendor'
+              to='/admin/my-vendor'
+              
               onClick={handleCloseSideBar}
               className={({ isActive }) => isActive ? activeLink : normalLink}
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -101,7 +103,7 @@ const Sidebar = () => {
               <span>Bus Booking</span>
             </NavLink>
             <NavLink
-              to='/hotel-booking'
+              to='/admin/hotel-booking'
               onClick={handleCloseSideBar}
               className={({ isActive }) => isActive ? activeLink : normalLink}
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -112,7 +114,7 @@ const Sidebar = () => {
             </NavLink>
 
             <NavLink
-              to='/bookings'
+              to='/admin/bookings'
               onClick={handleCloseSideBar}
               className={({ isActive }) => isActive ? activeLink : normalLink}
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -138,7 +140,7 @@ const Sidebar = () => {
             <div className={`w-full ${showPackage ? 'max-h-[300px]' : 'max-h-0'} overflow-hidden transition-all duration-500`}>
 
             <NavLink
-              to='/packages'
+              to='/admin/packages'
               onClick={handleCloseSideBar}
               className={({ isActive }) => isActive ? activeLink : normalLink}
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -148,7 +150,7 @@ const Sidebar = () => {
               <span>Packages</span>
             </NavLink>      
             <NavLink
-              to='/activities'
+              to='/admin/activities'
               onClick={handleCloseSideBar}
               className={({ isActive }) => isActive ? activeLink : normalLink}
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -171,7 +173,7 @@ const Sidebar = () => {
           <div className={`w-full ${showHotels ? 'max-h-[300px]' : 'max-h-0'} overflow-hidden transition-all duration-500`}>
 
           <NavLink
-          to='/vendor-hotels'
+          to='/admin/vendor-hotels'
           onClick={handleCloseSideBar}
           className={({ isActive }) => isActive ? activeLink : normalLink}
           style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -181,7 +183,7 @@ const Sidebar = () => {
           </NavLink>
 
           <NavLink
-          to='/vendor-hotels-hotelroomtypes'
+          to='/admin/vendor-hotels/hotelRoomtypes'
           onClick={handleCloseSideBar}
           className={({ isActive }) => isActive ? activeLink : normalLink}
           style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -191,7 +193,7 @@ const Sidebar = () => {
           </NavLink>
 
           <NavLink
-          to='/vendor-addhotels-rooms'
+          to='/admin/vendor-add/hotels-rooms'
           onClick={handleCloseSideBar}
           className={({ isActive }) => isActive ? activeLink : normalLink}
           style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -233,7 +235,7 @@ const Sidebar = () => {
           <div>
             <p className='text-gray-400 m-3 mt-4 uppercase'>Charts</p>
             <NavLink 
-              to='/pie-chart' 
+              to='/admin/pie-chart' 
               onClick={handleCloseSideBar} 
               className={({ isActive }) => isActive ? activeLink : normalLink} 
               style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })} 

@@ -33,7 +33,7 @@ const RoomTypes = () => {
       
       const fetchRoomTypes = async () => {
         try {
-          const response = await axios.get("http://localhost:8086/api/v1/room-types");
+          const response = await axios.get("http://localhost:8086/api/admin/get-all-roomTypes");
           setRoomTypes(response.data);
           console.log(response.data);
         } catch (error) {
@@ -60,7 +60,7 @@ const RoomTypes = () => {
     
       try {
         console.log("Attempting to delete RoomType with ID:", roomTypeId);
-        const response = await axios.delete(`http://localhost:8086/api/v1/room-types/delete/${roomTypeId}`);
+        const response = await axios.delete(`http://localhost:8086/api/admin/delete-room-types/${roomTypeId}`);
         console.log(response);
         if (response.status === 200) {
           const successMsg = "Room deleted successfully!";
