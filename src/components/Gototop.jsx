@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ChevronUp } from 'lucide-react';
 
 export default function Gototop() {
   const [isVisible, setIsVisible] = useState(false);
@@ -26,7 +27,8 @@ export default function Gototop() {
   return (
     <div>
       {/* - #GO TO TOP */}
-      <a href="#top" className={`go-top ${isVisible ? 'active' : ''}`} onClick={goTopBtn} data-go-top aria-label="Go To Top"> <ion-icon name="chevron-up-outline"></ion-icon>
+      <a href="#top" className={`go-top ${isVisible ? 'active' : ''}`} onClick={goTopBtn} data-go-top aria-label="Go To Top">
+        <ChevronUp size={24} />
       </a>
     </div>
   );

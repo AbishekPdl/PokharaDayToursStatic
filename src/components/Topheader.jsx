@@ -1,30 +1,33 @@
-import {React}  from 'react'
+import { React } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-function Topheader() {
+import { 
+  Phone, 
+  Search, 
+  Menu, 
+  X, 
+} from 'lucide-react'
+import { FaFacebook, FaTwitter, FaYoutube } from 'react-icons/fa';
 
-const location = useLocation();
-console.log(location.pathname)
+function Topheader() {
+  const location = useLocation();
+  console.log(location.pathname)
+
   return (
     <>
-
       <header className="header" data-header>
         <div className="overlay" data-overlay></div>
 
         <div className="header-top">
           <div className="container">
-
             <a href="/" className="helpline-box">
-
               <div className="icon-box">
-                <ion-icon name="call-outline"></ion-icon>
+                <Phone size={20} />
               </div>
 
               <div className="wrapper">
                 <p className="helpline-title">For Further Inquires :</p>
-
                 <p className="helpline-number">+977 980666666</p>
               </div>
-
             </a>
 
             <a href="/" className="logo">
@@ -32,57 +35,48 @@ console.log(location.pathname)
             </a>
 
             <div className="header-btn-group">
-
               <button className="search-btn" aria-label="Search">
-                <ion-icon name="search"></ion-icon>
+                <Search size={20} />
               </button>
 
               <button className="nav-open-btn" aria-label="Open Menu" data-nav-open-btn>
-                <ion-icon name="menu-outline"></ion-icon>
+                <Menu size={24} />
               </button>
-
             </div>
-
           </div>
         </div>
 
         <div className="header-bottom">
-          <div className="container">
-
-            <ul className="social-list">
-
+          <div className="container ">
+            <ul className="social-list mt-1.5">
               <li>
                 <a href="/" className="social-link">
-                  <ion-icon name="logo-facebook"></ion-icon>
+                  <FaFacebook size={20} />
                 </a>
               </li>
 
               <li>
                 <a href="/" className="social-link">
-                  <ion-icon name="logo-twitter"></ion-icon>
+                  <FaTwitter size={20} />
                 </a>
               </li>
 
               <li>
                 <a href="/" className="social-link">
-                  <ion-icon name="logo-youtube"></ion-icon>
+                  <FaYoutube size={20} />
                 </a>
               </li>
-
             </ul>
 
             <nav className="navbar" data-navbar>
-
               <div className="navbar-top">
-
                 <a href="/" className="logo">
                   <img src="./images/home/logo-blue.svg" alt="Tourly logo" />
                 </a>
 
                 <button className="nav-close-btn" aria-label="Close Menu" data-nav-close-btn>
-                  <ion-icon name="close-outline"></ion-icon>
+                  <X size={24} />
                 </button>
-
               </div>
 
               <ul className="navbar-list">
@@ -194,16 +188,12 @@ console.log(location.pathname)
                   </Link>
                 </li>
               </ul>
-
             </nav>
           </div>
         </div>
-
       </header>
-
     </>
   )
 }
 
 export default Topheader
-
