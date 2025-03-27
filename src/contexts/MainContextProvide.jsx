@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from "react";
+import { ToastContainer } from "react-toastify";
 export const StateContext = createContext();
 
 export default function MainContextProvide({children}) {
@@ -15,6 +16,7 @@ export default function MainContextProvide({children}) {
       const value = {formData, setFormData}
   return (
     <StateContext.Provider value={value}>
+      <ToastContainer />
         {children}
     </StateContext.Provider>
   )

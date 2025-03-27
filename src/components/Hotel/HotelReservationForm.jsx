@@ -4,6 +4,7 @@ import { FaUser, FaEnvelope, FaHotel, FaBed, FaUsers, FaCalendarAlt, FaGlobe, Fa
 import { MdClose } from 'react-icons/md';
 import { itemVariants, formVariants } from '../../varient';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 
 const HotelReservationForm = ({ showReservationForm, setShowReservationForm, formData, setFormData, roomCapacity}) => {
   const [errors, setErrors] = useState({});
@@ -136,13 +137,12 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
   
       console.log("Booking response:", response.data);
       setSuccess(true);
-  
-      // Show success message or redirect
-      alert("Booking successful! Your reservation has been confirmed.");
+      toast.success("Booking successful! Your reservation has been confirmed.")
       setShowReservationForm(false);
     } catch (err) {
       console.error("Error booking hotel:", err);
       setError("Failed to complete booking. Please try again.");
+      toast.error("Failed to complete booking. Please try again");
     } finally {
       setLoading(false);
       setIsSubmitting(false);

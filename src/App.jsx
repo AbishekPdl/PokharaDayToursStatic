@@ -15,14 +15,13 @@ import Hotel from "./pages/Hotel/Hotel"
 import SingleHotelDetails from './pages/Hotel/SingleHotelDetails';
 import Login from './pages/Admin/Login';
 function App() {
-
+  const showSuperPanel = !location.pathname.startsWith('/admin/login');
   return (
-    
+    <>
     <MainContextProvide>
       <BrowserRouter>
       <Routes>
         <Route  path="/" element={<Home/>}/>
-        <Route path="/login" element={<Login/>}/>
         <Route path="/all-activities/:id" element={<SingleActivity/>} />
         <Route path="/all-activities" element={<Allactivities/>}/>
         <Route path="/all-packages/:id" element={<SinglePackages/>} />
@@ -36,8 +35,8 @@ function App() {
       </Routes>
       </BrowserRouter>
     </MainContextProvide>
-
-    // <SuperPanel />
+    {showSuperPanel && <SuperPanel />}
+  </>
 
   )
 }

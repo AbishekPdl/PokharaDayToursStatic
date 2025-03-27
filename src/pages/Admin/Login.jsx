@@ -1,29 +1,31 @@
 import React, { useState } from 'react'; 
 import { useNavigate } from 'react-router-dom'; 
 import axios from 'axios'; 
-import Bow from '../../../public/images/loginBow.svg'   
+import Bow from '../../../public/images/loginBow.svg'  
+import { toast } from 'react-toastify';
 
 function Login() {    
     const [loginEmail, setLoginEmail] = useState("");   
     const [loginPassword, setLoginPassword] = useState("");    
     const [isLoading, setIsLoading] = useState(false);
-
     const navigate = useNavigate();
 
     async function vendorLogin(event) {
         event.preventDefault();
         setIsLoading(true);
         try {
-            await axios.post("http://localhost:8086/api/super/admin/admin-login", {
+            const response = await axios.post("http://localhost:8086/api/super/admin/admin-login", {
                 vendorEmail: loginEmail,
                 vendorPassword: loginPassword
             });
-            alert("vendor Login Successfully");
-            navigate("/");
+            console.log(response);
+            toast.success(`Vendor login Successfully`);
+            navigate('/');
             setLoginEmail("");
             setLoginPassword("");
         } catch(err) {
-            alert("vendor login Failed");
+            console.log(err);
+            toast.error(`Vendor login Failed: ${err.message}`);
         } finally {
             setIsLoading(false);
         }
