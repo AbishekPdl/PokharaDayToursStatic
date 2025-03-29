@@ -1,7 +1,7 @@
 import React, { useState } from 'react'; 
 import { useNavigate } from 'react-router-dom'; 
 import axios from 'axios'; 
-import Bow from '../../../public/images/loginBow.svg'  
+import Bow from '/images/loginBow.svg'  
 import { toast } from 'react-toastify';
 
 function Login() {    
@@ -30,6 +30,38 @@ function Login() {
             setIsLoading(false);
         }
     }
+
+    // async function vendorLogin(event) {
+    //     event.preventDefault();
+    //     setIsLoading(true);
+    //     try {
+    //         const response = await axios.post("http://localhost:8086/api/super/admin/admin-login", {
+    //             vendorEmail: loginEmail,
+    //             vendorPassword: loginPassword
+    //         });
+            
+    //         // Extract tokens and user details from the response
+    //         const { accessToken, refreshToken, vendorDetails } = response.data.data;
+            
+    //         // Store tokens in localStorage
+    //         localStorage.setItem('accessToken', accessToken);
+    //         localStorage.setItem('refreshToken', refreshToken);
+            
+    //         // Store user details
+    //         localStorage.setItem('user', JSON.stringify(vendorDetails));
+            
+    //         console.log(response);
+    //         toast.success(`Vendor login Successfully`);
+    //         navigate('/');
+    //         setLoginEmail("");
+    //         setLoginPassword("");
+    //     } catch(err) {
+    //         console.log(err);
+    //         toast.error(`Vendor login Failed: ${err.message}`);
+    //     } finally {
+    //         setIsLoading(false);
+    //     }
+    // }
 
     const redirctHome = () => {
         navigate('/');
