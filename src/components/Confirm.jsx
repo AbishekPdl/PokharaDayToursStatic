@@ -1,17 +1,12 @@
-import React from 'react';
-import Popup from 'reactjs-popup';
-import 'reactjs-popup/dist/index.css';
-import { AlertTriangle } from 'lucide-react';
+import React from "react";
+import Popup from "reactjs-popup";
+import "reactjs-popup/dist/index.css";
+import { AlertTriangle } from "lucide-react";
 import "../assets/css/popup.css";
 
 export default function Confirm({ message, onConfirm, onCancel, confirmId }) {
   return (
-    <Popup 
-      open 
-      modal 
-      closeOnDocumentClick={false}
-      className="confirm-popup"
-    >
+    <Popup open modal closeOnDocumentClick={false} className="confirm-popup">
       <div className="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-6">
         <div className="sm:flex sm:items-start">
           <div className="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
@@ -22,13 +17,11 @@ export default function Confirm({ message, onConfirm, onCancel, confirmId }) {
               Confirm Deletion
             </h3>
             <div className="mt-2">
-              <p className="text-sm text-gray-500">
-                {message}
-              </p>
+              <p className="text-sm text-gray-500">{message}</p>
             </div>
           </div>
         </div>
-        
+
         <div className="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse gap-3">
           <button
             onClick={() => onConfirm(confirmId)}

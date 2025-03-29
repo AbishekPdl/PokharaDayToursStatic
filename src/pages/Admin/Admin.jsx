@@ -1,24 +1,31 @@
-import React from 'react';
+import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { FiSettings } from "react-icons/fi";
 import { Tooltip } from "react-tooltip";
 
 import { Navbar, Sidebar, ThemeSettings } from "../../components/Admin";
-import { DashBoard, Packages, Pie } from '.';
+import { DashBoard, Packages, Pie } from ".";
 import { useStateContext } from "../../contexts/ContextProvider";
-import '../../App.css';
-import Activities from './Activities';
-import Bookings from './Bookings';
-import MyVendor from './MyVendor';
-import VendorHotels from './VendorHotels';
-import RoomTypes from '../Hotel/RoomTypes';
-import AllRooms from '../Hotel/AllRooms';
-import HotelBookings from './HotelBookings';
+import "../../App.css";
+import Activities from "./Activities";
+import Bookings from "./Bookings";
+import MyVendor from "./MyVendor";
+import VendorHotels from "./VendorHotels";
+import RoomTypes from "../Hotel/RoomTypes";
+import AllRooms from "../Hotel/AllRooms";
+import HotelBookings from "./HotelBookings";
 export const Admin = () => {
-  const { activeMenu, themeSettings, setThemeSettings, handleClick, currentColor, currentMode } = useStateContext();
+  const {
+    activeMenu,
+    themeSettings,
+    setThemeSettings,
+    handleClick,
+    currentColor,
+    currentMode,
+  } = useStateContext();
 
   return (
-    <div className={currentMode === 'Dark' ? 'dark' : ''}>
+    <div className={currentMode === "Dark" ? "dark" : ""}>
       <BrowserRouter>
         <div className="flex relative dark:bg-main-dark-bg ">
           <div className="fixed right-4 bottom-4" style={{ zIndex: "1000" }}>
@@ -63,9 +70,18 @@ export const Admin = () => {
                 <Route path="/admin/activities" element={<Activities />} />
                 <Route path="/admin/my-vendor" element={<MyVendor />} />
                 <Route path="/admin/vendor-hotels" element={<VendorHotels />} />
-                <Route path="/admin/vendor-hotels/hotelRoomtypes" element={<RoomTypes />} />
-                <Route path="/admin/vendor-add/hotels-rooms" element={<AllRooms />} />
-                <Route path="/admin/hotel-booking" element={<HotelBookings />} />
+                <Route
+                  path="/admin/vendor-hotels/hotelRoomtypes"
+                  element={<RoomTypes />}
+                />
+                <Route
+                  path="/admin/vendor-add/hotels-rooms"
+                  element={<AllRooms />}
+                />
+                <Route
+                  path="/admin/hotel-booking"
+                  element={<HotelBookings />}
+                />
                 {/* Charts */}
                 <Route path="/admin/pie" element={<Pie />} />
               </Routes>

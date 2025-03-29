@@ -1,19 +1,42 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import axios from 'axios';
-import { MapPin, Phone, Star, Wifi, Coffee, Tv, Bath, Car, Utensils, Users, ArrowRight, Check, X, ChevronDown } from 'lucide-react';
-import MainpageWrapper from '../../components/MainpageWrapper';
-import BookForm from '../../components/Hotel/BookForm';
-import HotelRoomTypes from '../../components/Hotel/HotelRoomTypes';
-import BookableHotelRoomTypes from '../../components/Hotel/BookableHotelRoomTypes';
+import React, { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import axios from "axios";
+import {
+  MapPin,
+  Phone,
+  Star,
+  Wifi,
+  Coffee,
+  Tv,
+  Bath,
+  Car,
+  Utensils,
+  Users,
+  ArrowRight,
+  Check,
+  X,
+  ChevronDown,
+} from "lucide-react";
+import MainpageWrapper from "../../components/MainpageWrapper";
+import BookForm from "../../components/Hotel/BookForm";
+import HotelRoomTypes from "../../components/Hotel/HotelRoomTypes";
+import BookableHotelRoomTypes from "../../components/Hotel/BookableHotelRoomTypes";
 
 const facilities = [
-  { icon: Wifi, name: 'Free WiFi', description: 'High-speed internet throughout the property' },
-  { icon: Coffee, name: 'Room Service', description: 'Available 24/7' },
-  { icon: Tv, name: 'Smart TV', description: 'With streaming services' },
-  { icon: Bath, name: 'Private Bath', description: 'Luxury toiletries included' },
-  { icon: Car, name: 'Free Parking', description: 'Secure on-site parking' },
-  { icon: Utensils, name: 'Restaurant', description: 'On-site dining options' },
+  {
+    icon: Wifi,
+    name: "Free WiFi",
+    description: "High-speed internet throughout the property",
+  },
+  { icon: Coffee, name: "Room Service", description: "Available 24/7" },
+  { icon: Tv, name: "Smart TV", description: "With streaming services" },
+  {
+    icon: Bath,
+    name: "Private Bath",
+    description: "Luxury toiletries included",
+  },
+  { icon: Car, name: "Free Parking", description: "Secure on-site parking" },
+  { icon: Utensils, name: "Restaurant", description: "On-site dining options" },
 ];
 
 const SingleHotelDetails = () => {
@@ -21,25 +44,24 @@ const SingleHotelDetails = () => {
   const [hotel, setHotel] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [activeTab, setActiveTab] = useState('description');
+  const [activeTab, setActiveTab] = useState("description");
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [showAmenityDetails, setShowAmenityDetails] = useState(null);
   const [showReservationForm, setShowReservationForm] = useState(false);
   const [availableRoomTypes, setAvailableRoomTypes] = useState(null);
   const [startDate, setStartDate] = useState(null);
-  const [endDate, setEndDate] = useState( null);
-
-
-
+  const [endDate, setEndDate] = useState(null);
 
   useEffect(() => {
     const fetchHotelData = async () => {
       try {
-        const response = await axios.get(`http://localhost:8086/api/public/all-hotel-info/${name}`);
+        const response = await axios.get(
+          `http://localhost:8086/api/public/all-hotel-info/${name}`
+        );
         setHotel(response.data);
         console.log(response.data);
       } catch (err) {
-        setError('Failed to fetch hotel details');
+        setError("Failed to fetch hotel details");
         console.error(err);
       } finally {
         setLoading(false);
@@ -51,123 +73,156 @@ const SingleHotelDetails = () => {
     }
   }, [name]);
 
-
   return (
     <MainpageWrapper>
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <div 
-        className="relative w-full h-[50vh] sm:h-[60vh] md:h-[65vh] lg:h-[70vh] bg-cover bg-center"
-        style={{ backgroundImage: `url(http://localhost:8086/${hotel?.hotelImageUrl})`|| "Image" }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/40" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center text-white w-full max-w-4xl px-4">
-            <div className='z-10 text-white text-center px-4 md:px-8 max-w-6xl mx-auto pt-16 sm:pt-24 md:pt-32'>
-              <h2 className='font-bold text-2xl sm:text-3xl md:text-5xl lg:text-6xl uppercase tracking-wide max-w-5xl mx-auto leading-tight mb-4 sm:mb-6 md:mb-8'>
-                {hotel?.hotelName || 'Luxury Hotel'}
-              </h2>
-              <p className='uppercase tracking-wider text-sm sm:text-base md:tracking-[6px] mb-4 md:mb-5 opacity-90'>
-                Experience luxury accommodations in the heart of {hotel?.hotelDestination || 'Paradise'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-6 pb-4 sm:pb-6 md:pb-8">
-              <div className="flex items-center gap-1 sm:gap-2 bg-black/30 px-2 sm:px-3 py-1 rounded-full backdrop-blur-sm border border-gray-500/30 text-sm sm:text-base">
-                <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
-                <span>{hotel?.hotelDestination || 'Location'}</span>
-              </div>
-              <div className="flex items-center gap-1 sm:gap-2 bg-black/30 px-2 sm:px-3 py-1 rounded-full backdrop-blur-sm border border-gray-500/30 text-sm sm:text-base">
-                <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
-                <span>{hotel?.hotelContact || 'Contact'}</span>
-              </div>
-              <div className="flex items-center gap-1 bg-black/30 px-2 sm:px-3 py-1 rounded-full backdrop-blur-sm border border-gray-500/30 text-sm sm:text-base">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 fill-current text-yellow-400" />
-                ))}
-                <span className="ml-1">5.0</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className='container mx-auto relative'>
-        <div className='bg-accent/20 mt-4 p-4 lg:absolute lg:left-0 lg:right-0 lg:p-0 lg:-top-12 lg:z-30 lg:shadow-xl'>
-          <BookForm hotelId={hotel?.hotelId} setAvailableRoomTypes={setAvailableRoomTypes} setStartDate={setStartDate} startDate={startDate}  setEndDate={setEndDate} endDate={endDate} />
-        </div>
-        </div>
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
-        {/* Hotel Information Tabs */}
-        <div className="bg-white rounded-lg shadow-lg overflow-hidden mb-6 sm:mb-8">
-          <div className="flex border-b overflow-x-auto scrollbar-none">
-            <button 
-              onClick={() => setActiveTab('description')}
-              className={`px-4 sm:px-6 py-3 sm:py-4 font-medium transition-colors whitespace-nowrap ${activeTab === 'description' 
-                ? 'text-blue-600 border-b-2 border-blue-600' 
-                : 'text-gray-500 hover:text-blue-500'}`}
-            >
-              About
-            </button>
-            <button 
-              onClick={() => setActiveTab('amenities')}
-              className={`px-4 sm:px-6 py-3 sm:py-4 font-medium transition-colors whitespace-nowrap ${activeTab === 'amenities' 
-                ? 'text-blue-600 border-b-2 border-blue-600' 
-                : 'text-gray-500 hover:text-blue-500'}`}
-            >
-              Amenities
-            </button>
-          </div>
-
-          <div className="p-4 sm:p-6">
-            {activeTab === 'description' && (
-              <div className="animate-fadeIn">
-                <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">About this hotel</h2>
-                <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
-                  {hotel?.hotelDescription || 'Hotel description not available.'}
+      <div className="flex flex-col min-h-screen bg-gray-50">
+        <div
+          className="relative w-full h-[50vh] sm:h-[60vh] md:h-[65vh] lg:h-[70vh] bg-cover bg-center"
+          style={{
+            backgroundImage:
+              `url(http://localhost:8086/${hotel?.hotelImageUrl})` || "Image",
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/40" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="text-center text-white w-full max-w-4xl px-4">
+              <div className="z-10 text-white text-center px-4 md:px-8 max-w-6xl mx-auto pt-16 sm:pt-24 md:pt-32">
+                <h2 className="font-bold text-2xl sm:text-3xl md:text-5xl lg:text-6xl uppercase tracking-wide max-w-5xl mx-auto leading-tight mb-4 sm:mb-6 md:mb-8">
+                  {hotel?.hotelName || "Luxury Hotel"}
+                </h2>
+                <p className="uppercase tracking-wider text-sm sm:text-base md:tracking-[6px] mb-4 md:mb-5 opacity-90">
+                  Experience luxury accommodations in the heart of{" "}
+                  {hotel?.hotelDestination || "Paradise"}
                 </p>
               </div>
-            )}
-            
-            {activeTab === 'amenities' && (
-              <div className="animate-fadeIn">
-                <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Hotel Amenities</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
-                  {facilities.map((facility, index) => (
-                    <div 
-                      key={index}
-                      className="p-3 sm:p-4 bg-gray-50 rounded-lg hover:bg-white transition-colors border border-gray-100 cursor-pointer"
-                      onClick={() => setShowAmenityDetails(facility)}
-                    >
-                      <div className="flex items-center gap-2 sm:gap-3">
-                        <facility.icon className="text-blue-600" size={18} />
-                        <h3 className="font-semibold text-sm sm:text-base">{facility.name}</h3>
-                      </div>
-                      <p className="text-xs sm:text-sm text-gray-600 mt-1 sm:mt-2">{facility.description}</p>
-                    </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-6 pb-4 sm:pb-6 md:pb-8">
+                <div className="flex items-center gap-1 sm:gap-2 bg-black/30 px-2 sm:px-3 py-1 rounded-full backdrop-blur-sm border border-gray-500/30 text-sm sm:text-base">
+                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span>{hotel?.hotelDestination || "Location"}</span>
+                </div>
+                <div className="flex items-center gap-1 sm:gap-2 bg-black/30 px-2 sm:px-3 py-1 rounded-full backdrop-blur-sm border border-gray-500/30 text-sm sm:text-base">
+                  <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span>{hotel?.hotelContact || "Contact"}</span>
+                </div>
+                <div className="flex items-center gap-1 bg-black/30 px-2 sm:px-3 py-1 rounded-full backdrop-blur-sm border border-gray-500/30 text-sm sm:text-base">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 fill-current text-yellow-400"
+                    />
                   ))}
+                  <span className="ml-1">5.0</span>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
-        {loading ? (
-          <div className="flex flex-col items-center justify-center h-64 w-full gap-5">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>
-            <p className="ml-3 text-gray-600 font-medium">Loading...</p>
+        <div className="container mx-auto relative">
+          <div className="bg-accent/20 mt-4 p-4 lg:absolute lg:left-0 lg:right-0 lg:p-0 lg:-top-12 lg:z-30 lg:shadow-xl">
+            <BookForm
+              hotelId={hotel?.hotelId}
+              setAvailableRoomTypes={setAvailableRoomTypes}
+              setStartDate={setStartDate}
+              startDate={startDate}
+              setEndDate={setEndDate}
+              endDate={endDate}
+            />
           </div>
-        ) : error ? (
-          <div className="flex flex-col items-center justify-center h-64 w-full gap-5">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>
-            <p className="text-red-500 bg-red-50 px-4 py-3 rounded-lg">{error}, Package Not Found</p>
+        </div>
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
+          {/* Hotel Information Tabs */}
+          <div className="bg-white rounded-lg shadow-lg overflow-hidden mb-6 sm:mb-8">
+            <div className="flex border-b overflow-x-auto scrollbar-none">
+              <button
+                onClick={() => setActiveTab("description")}
+                className={`px-4 sm:px-6 py-3 sm:py-4 font-medium transition-colors whitespace-nowrap ${
+                  activeTab === "description"
+                    ? "text-blue-600 border-b-2 border-blue-600"
+                    : "text-gray-500 hover:text-blue-500"
+                }`}
+              >
+                About
+              </button>
+              <button
+                onClick={() => setActiveTab("amenities")}
+                className={`px-4 sm:px-6 py-3 sm:py-4 font-medium transition-colors whitespace-nowrap ${
+                  activeTab === "amenities"
+                    ? "text-blue-600 border-b-2 border-blue-600"
+                    : "text-gray-500 hover:text-blue-500"
+                }`}
+              >
+                Amenities
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-6">
+              {activeTab === "description" && (
+                <div className="animate-fadeIn">
+                  <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">
+                    About this hotel
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
+                    {hotel?.hotelDescription ||
+                      "Hotel description not available."}
+                  </p>
+                </div>
+              )}
+
+              {activeTab === "amenities" && (
+                <div className="animate-fadeIn">
+                  <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">
+                    Hotel Amenities
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
+                    {facilities.map((facility, index) => (
+                      <div
+                        key={index}
+                        className="p-3 sm:p-4 bg-gray-50 rounded-lg hover:bg-white transition-colors border border-gray-100 cursor-pointer"
+                        onClick={() => setShowAmenityDetails(facility)}
+                      >
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <facility.icon className="text-blue-600" size={18} />
+                          <h3 className="font-semibold text-sm sm:text-base">
+                            {facility.name}
+                          </h3>
+                        </div>
+                        <p className="text-xs sm:text-sm text-gray-600 mt-1 sm:mt-2">
+                          {facility.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-        ) : (
-          <>
-            {availableRoomTypes && availableRoomTypes.length > 0 ? (
-              <BookableHotelRoomTypes availableRoomTypes={availableRoomTypes} hotel={hotel} startDate={startDate} endDate={endDate}/>
-            ) : (
-              <HotelRoomTypes hotel={hotel} />
-            )}
-          </>
-        )}
+          {loading ? (
+            <div className="flex flex-col items-center justify-center h-64 w-full gap-5">
+              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>
+              <p className="ml-3 text-gray-600 font-medium">Loading...</p>
+            </div>
+          ) : error ? (
+            <div className="flex flex-col items-center justify-center h-64 w-full gap-5">
+              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>
+              <p className="text-red-500 bg-red-50 px-4 py-3 rounded-lg">
+                {error}, Package Not Found
+              </p>
+            </div>
+          ) : (
+            <>
+              {availableRoomTypes && availableRoomTypes.length > 0 ? (
+                <BookableHotelRoomTypes
+                  availableRoomTypes={availableRoomTypes}
+                  hotel={hotel}
+                  startDate={startDate}
+                  endDate={endDate}
+                />
+              ) : (
+                <HotelRoomTypes hotel={hotel} />
+              )}
+            </>
+          )}
         </div>
       </div>
     </MainpageWrapper>

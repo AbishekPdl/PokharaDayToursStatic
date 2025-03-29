@@ -2,22 +2,24 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
-import BookingDetails from "../../components/Admin/BookingDetails"; 
+import BookingDetails from "../../components/Admin/BookingDetails";
 const Bookings = () => {
   const [reloadTrigger, setReloadTrigger] = useState(false);
   const [bookings, setBookings] = useState([]);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [selectedBooking, setSelectedBooking] = useState(null);
-  const [updateFormData, setUpdateFormData]= useState({
-    programStatus:'',
-    programRemarks:''
-  })
+  const [updateFormData, setUpdateFormData] = useState({
+    programStatus: "",
+    programRemarks: "",
+  });
 
   useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const response = await axios.get("http://localhost:8086/api/super-admin/program-booking");
+        const response = await axios.get(
+          "http://localhost:8086/api/super-admin/program-booking"
+        );
         setBookings(response.data);
       } catch (error) {
         setError("Error fetching bookings");
@@ -32,13 +34,15 @@ const Bookings = () => {
 
   if (loading) return <Loading />;
   if (error) {
-    return(
+    return (
       <>
-      <Loading />
-      <p className="text-center text-red-500 font-medium flex justify-center">Error fetching Bookings: {error}</p>
+        <Loading />
+        <p className="text-center text-red-500 font-medium flex justify-center">
+          Error fetching Bookings: {error}
+        </p>
       </>
-    )
-  };
+    );
+  }
 
   return (
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
@@ -61,34 +65,51 @@ const Bookings = () => {
           </thead>
           <tbody>
             {bookings.map((booking, index) => (
-              <tr 
-                key={booking.bookingId} 
-                className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${index % 2 === 0 ? "bg-gray-50" : "bg-white"}`}
+              <tr
+                key={booking.bookingId}
+                className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${
+                  index % 2 === 0 ? "bg-gray-50" : "bg-white"
+                }`}
               >
-                <td className="px-6 py-4 border-b border-gray-200 text-center">{index+1}</td>
+                <td className="px-6 py-4 border-b border-gray-200 text-center">
+                  {index + 1}
+                </td>
                 <td className="px-6 py-4 border-b border-gray-200 text-center font-medium text-gray-900">
                   {booking.firstName} {booking.lastName}
                 </td>
-                <td className="px-6 py-4 border-b border-gray-200 text-center">{booking.packageName}</td>
-                <td className="px-6 py-4 border-b border-gray-200 text-center">{booking.arrivalDate}</td>
                 <td className="px-6 py-4 border-b border-gray-200 text-center">
-                  <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800`}>
+                  {booking.packageName}
+                </td>
+                <td className="px-6 py-4 border-b border-gray-200 text-center">
+                  {booking.arrivalDate}
+                </td>
+                <td className="px-6 py-4 border-b border-gray-200 text-center">
+                  <span
+                    className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800`}
+                  >
                     {booking.status}
                   </span>
                 </td>
                 <td className="px-6 py-4 border-b border-gray-200 text-center">
-                  <span className={`px-3 uppercase py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
-                    ${booking.programStatus ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                  <span
+                    className={`px-3 uppercase py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
+                    ${
+                      booking.programStatus
+                        ? "bg-green-100 text-green-800"
+                        : "bg-yellow-100 text-yellow-800"
+                    }`}
+                  >
                     {booking.programStatus ? "Completed" : "Pending"}
                   </span>
                 </td>
                 <td className="px-6 py-4 border-b border-gray-200 text-center">
                   <button
-                    onClick={() => {setSelectedBooking(booking)
+                    onClick={() => {
+                      setSelectedBooking(booking);
                       setUpdateFormData({
-                            programStatus: booking.programStatus,
-                            programRemarks: booking.programRemarks
-                          })
+                        programStatus: booking.programStatus,
+                        programRemarks: booking.programRemarks,
+                      });
                     }}
                     className="text-blue-600 hover:text-blue-800 transition-colors px-8"
                     title="View Details"

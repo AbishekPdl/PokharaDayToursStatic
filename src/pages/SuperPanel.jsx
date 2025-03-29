@@ -1,13 +1,11 @@
-import React from 'react';
-import { ContextProvider } from '../contexts/ContextProvider';
-import {Admin} from './Admin/Admin';
+import React from "react";
+import { ContextProvider } from "../contexts/ContextProvider";
+import { Admin } from "./Admin/Admin";
 
 export function SuperPanel() {
   return (
     <ContextProvider>
-      <Admin/>
+      <Admin />
     </ContextProvider>
   );
 }
-
-
