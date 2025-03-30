@@ -6,7 +6,7 @@ const initialState = {
     userProfile: false,  // Keep only what you need
 };
 export default function SuperContextProvider({ children }) {
-  const [accessToken, setAccessToken] = useState(null);
+  const [token, setToken] = useState(null);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -39,7 +39,7 @@ export default function SuperContextProvider({ children }) {
   const handleClick = (clicked) => {
     setIsClicked({ [clicked]: true });
   };
-  const value = { formData, setFormData, accessToken, setAccessToken, activeMenu,
+  const value = { formData, setFormData, token, setToken, activeMenu,
     setActiveMenu,
     isClicked,
     setIsClicked,

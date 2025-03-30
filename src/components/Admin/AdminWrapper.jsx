@@ -31,7 +31,7 @@ export default function AdminWrapper({ children }) {
         </div>
 
         {activeMenu ? (
-          <div className="w-56 fixed sidebar dark:bg-secondary-dark-bg bg-white">
+          <div className="w-60 fixed sidebar dark:bg-secondary-dark-bg bg-white z-50">
             <Sidebar />
           </div>
         ) : (
@@ -50,8 +50,9 @@ export default function AdminWrapper({ children }) {
 
           <div onClick={() => handleClick("")}>
             {themeSettings && <ThemeSettings />}
-            {children}
+         
           </div>
+          {children}
         </div>
       </div>
     </div>

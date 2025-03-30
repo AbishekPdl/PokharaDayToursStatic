@@ -23,42 +23,111 @@ import AllRooms from "./pages/Hotel/AllRooms";
 import HotelBookings from "./pages/Admin/HotelBookings";
 import VendorHotels from "./pages/Admin/VendorHotels";
 import AdminWrapper from "./components/Admin/AdminWrapper";
+import PrivateRoot from "./components/PrivateRoot";
 function App() {
   return (
     <SuperContextProvider>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/all-activities/:id" element={<SingleActivity />} />
-        <Route path="/all-activities" element={<Allactivities />} />
-        <Route path="/all-packages/:id" element={<SinglePackages />} />
-        <Route path="/all-packages" element={<Allpackage />} />
-        <Route path="/booking-form" element={<BookingForm />} />
-        <Route path="/paymentsuccess" element={<PaymentSuccess />} />
-        <Route path="/paymentfailure" element={<PaymentFailure />} />
-        <Route path="/hotel/" element={<Hotel />} />
-        <Route path="/hotel/:name" element={<SingleHotelDetails />} />
-        <Route path="/admin/login" element={<Login />} />
-        <Route path="/unauthorized" element={<Unauthorized />} />
-        
-        {/* Admin routes with AdminWrapper */}
-        <Route path="/admin" element={<AdminWrapper><DashBoard /></AdminWrapper>} />
-        <Route path="/admin/bookings" element={<AdminWrapper><Bookings /></AdminWrapper>} />
-        <Route path="/admin/packages" element={<AdminWrapper><Packages /></AdminWrapper>} />
-        <Route path="/admin/activities" element={<AdminWrapper><Activities /></AdminWrapper>} />
-        <Route path="/admin/my-vendor" element={<AdminWrapper><MyVendor /></AdminWrapper>} />
-        <Route path="/admin/vendor-hotels" element={<AdminWrapper><VendorHotels /></AdminWrapper>} />
-        <Route 
-          path="/admin/vendor-hotels/hotelRoomtypes" 
-          element={<AdminWrapper><RoomTypes /></AdminWrapper>} 
-        />
-        <Route path="/admin/vendor-add/hotels-rooms" element={<AdminWrapper><AllRooms /></AdminWrapper>} />
-        <Route path="/admin/hotel-booking" element={<AdminWrapper><HotelBookings /></AdminWrapper>} />
-        {/* Charts */}
-        <Route path="/admin/pie" element={<AdminWrapper><Pie /></AdminWrapper>} />
-      </Routes>
-    </BrowserRouter>
-  </SuperContextProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<Home />} />
+          <Route path="/all-activities/:id" element={<SingleActivity />} />
+          <Route path="/all-activities" element={<Allactivities />} />
+          <Route path="/all-packages/:id" element={<SinglePackages />} />
+          <Route path="/all-packages" element={<Allpackage />} />
+          <Route path="/booking-form" element={<BookingForm />} />
+          <Route path="/paymentsuccess" element={<PaymentSuccess />} />
+          <Route path="/paymentfailure" element={<PaymentFailure />} />
+          <Route path="/hotel/" element={<Hotel />} />
+          <Route path="/hotel/:name" element={<SingleHotelDetails />} />
+          <Route path="/admin/login" element={<Login />} />
+          <Route path="/unauthorized" element={<Unauthorized />} />
+
+          {/* Admin and super routes with AdminWrapper */}
+          <Route element={<PrivateRoot roles={["admin", "super-admin"]} />}>
+            <Route
+              path="/admin"
+              element={
+                <AdminWrapper>
+                  <DashBoard />
+                </AdminWrapper>
+              }
+            />
+            <Route
+              path="/admin/vendor-hotels"
+              element={
+                <AdminWrapper>
+                  <VendorHotels />
+                </AdminWrapper>
+              }
+            />
+            <Route
+              path="/admin/hotel-booking"
+              element={
+                <AdminWrapper>
+                  <HotelBookings />
+                </AdminWrapper>
+              }
+            />
+          </Route>
+
+          {/* Admin and super routes with AdminWrapper */}
+          <Route element={<PrivateRoot roles={["super-admin"]} />}>
+            <Route
+              path="/admin/bookings"
+              element={
+                <AdminWrapper>
+                  <Bookings />
+                </AdminWrapper>
+              }
+            />
+            <Route
+              path="/admin/packages"
+              element={
+                <AdminWrapper>
+                  <Packages />
+                </AdminWrapper>
+              }
+            />
+            <Route
+              path="/admin/activities"
+              element={
+                <AdminWrapper>
+                  <Activities />
+                </AdminWrapper>
+              }
+            />
+            <Route
+              path="/admin/my-vendor"
+              element={
+                <AdminWrapper>
+                  <MyVendor />
+                </AdminWrapper>
+              }
+            />
+          </Route>
+
+          <Route element={<PrivateRoot roles={["admin"]} />}>
+            <Route
+              path="/admin/vendor-hotels/hotelRoomtypes"
+              element={
+                <AdminWrapper>
+                  <RoomTypes />
+                </AdminWrapper>
+              }
+            />
+            <Route
+              path="/admin/vendor-add/hotels-rooms"
+              element={
+                <AdminWrapper>
+                  <AllRooms />
+                </AdminWrapper>
+              }
+            />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </SuperContextProvider>
   );
 }
 

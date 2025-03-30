@@ -1,20 +1,36 @@
 import { useContext } from "react";
-import { useLocation } from "react-router-dom";
-import SuperContextProvider from "../contexts/SuperContextProvider";
-const PrivateRoute = ({ roles, children }) => {
-    const { accessToken } = useContext(SuperContextProvider);
-    const role = locaStorage.getItem('user')
-    const location = useLocation();
-    
+import { useLocation, Navigate, Outlet } from "react-router-dom";
+import { StateContext } from "../contexts/SuperContextProvider";
+
+import React from "react";
+
+export default function PrivateRoot({roles}) {
+  const { token } = useContext(StateContext);
+  const userString = localStorage.getItem('user');
+  const ourRoles = JSON.parse(userString);
+  const location = useLocation();
   
-    if (!accessToken) {
-      return <Navigate to="/admin/login" state={{ from: location }} />;
-    }
+  console.log("Expected roles:", roles);
+  console.log("User info:", ourRoles);
   
-    // Check if user has ANY of the required roles
-    if (!roles.some((role) => user.roles.includes(role))) {
-      return <Navigate to="/unauthorized" />;
-    }
+  if (!token) {
+    return <Navigate to="/admin/login" state={{ from: location }} />;
+  }
   
-    return children;
-  };
+  // Convert roles to array if it's not already
+  const rolesArray = Array.isArray(roles) ? roles : [roles];
+  
+  // Debug the actual comparison
+  const userRole = ourRoles.role;
+  console.log("User role:", userRole);
+  console.log("Checking against roles:", rolesArray);
+  const hasPermission = rolesArray.includes(userRole);
+  console.log("Has permission:", hasPermission);
+  
+  // Check if user has the required role
+  if (!hasPermission) {
+    return <Navigate to="/unauthorized" />;
+  }
+  
+  return <Outlet />;
+}

@@ -1,39 +1,17 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import Bow from "/images/loginBow.svg";
 import { toast } from "react-toastify";
 import api from "../../api/api";
+import { StateContext } from "../../contexts/SuperContextProvider";
 
 function Login() {
+  const {setToken, token} = useContext(StateContext);
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-
-  // async function vendorLogin(event) {
-  //   event.preventDefault();
-  //   setIsLoading(true);
-  //   try {
-  //     const response = await axios.post(
-  //       "http://localhost:8086/api/super/admin/admin-login",
-  //       {
-  //         vendorEmail: loginEmail,
-  //         vendorPassword: loginPassword,
-  //       }
-  //     );
-  //     console.log(response);
-  //     toast.success(`Vendor login Successfully`);
-  //     navigate("/");
-  //     setLoginEmail("");
-  //     setLoginPassword("");
-  //   } catch (err) {
-  //     console.log(err);
-  //     toast.error(`Vendor login Failed: ${err.message}`);
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // }
+  
 
   async function vendorLogin(event) {
     event.preventDefault();
@@ -50,14 +28,15 @@ function Login() {
       const { accessToken, refreshToken, vendorDetails } = response.data;
       
       // Store tokens in localStorage
-      localStorage.setItem('accessToken', accessToken);
+      setToken(accessToken);
+      // localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('refreshToken', refreshToken);
       
       // Store user details
       localStorage.setItem('user', JSON.stringify(vendorDetails));
       
       toast.success(`Vendor login Successfully`);
-      navigate('/');
+      navigate('/admin');
       setLoginEmail("");
       setLoginPassword("");
     } catch(err) {
@@ -67,7 +46,6 @@ function Login() {
       setIsLoading(false);
     }
   }
-
   const redirctHome = () => {
     navigate("/");
   };
