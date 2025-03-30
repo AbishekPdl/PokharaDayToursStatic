@@ -4,9 +4,8 @@ import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
 import AddVendor from "../../components/Admin/AddVendor";
 import { Plus } from "lucide-react";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil} from "lucide-react";
 import EditVendor from "../../components/Admin/EditVendor";
-import Confirm from "../../components/Confirm";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 
 const MyVendor = () => {
@@ -60,6 +59,7 @@ const MyVendor = () => {
   }
 
   return (
+    
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
       <div className=" lg:pt-2 pt-20">
         <Header category="Dashboard" title="Vendor" />
@@ -153,6 +153,7 @@ const MyVendor = () => {
         </table>
       </div>
     </div>
+    
   );
 };
 

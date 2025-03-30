@@ -106,6 +106,7 @@ const AllRooms = () => {
   }
 
   return (
+   
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
       <div className="lg:pt-2 pt-20">
         <Header category="Dashboard" title="Room s" />
@@ -151,6 +152,8 @@ const AllRooms = () => {
         />
       )}
     </div>
+   
+
   );
 };
 

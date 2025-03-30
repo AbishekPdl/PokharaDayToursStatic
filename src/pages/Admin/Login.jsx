@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Bow from "/images/loginBow.svg";
 import { toast } from "react-toastify";
+import api from "../../api/api";
 
 function Login() {
   const [loginEmail, setLoginEmail] = useState("");
@@ -10,61 +11,62 @@ function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
+  // async function vendorLogin(event) {
+  //   event.preventDefault();
+  //   setIsLoading(true);
+  //   try {
+  //     const response = await axios.post(
+  //       "http://localhost:8086/api/super/admin/admin-login",
+  //       {
+  //         vendorEmail: loginEmail,
+  //         vendorPassword: loginPassword,
+  //       }
+  //     );
+  //     console.log(response);
+  //     toast.success(`Vendor login Successfully`);
+  //     navigate("/");
+  //     setLoginEmail("");
+  //     setLoginPassword("");
+  //   } catch (err) {
+  //     console.log(err);
+  //     toast.error(`Vendor login Failed: ${err.message}`);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // }
+
   async function vendorLogin(event) {
     event.preventDefault();
     setIsLoading(true);
+    
     try {
-      const response = await axios.post(
-        "http://localhost:8086/api/super/admin/admin-login",
-        {
-          vendorEmail: loginEmail,
-          vendorPassword: loginPassword,
-        }
-      );
+      const response = await api.post("/api/public/admin-login", {
+        vendorEmail: loginEmail,
+        vendorPassword: loginPassword
+      });
       console.log(response);
+
+      // Extract tokens and user details from the correct response structure
+      const { accessToken, refreshToken, vendorDetails } = response.data;
+      
+      // Store tokens in localStorage
+      localStorage.setItem('accessToken', accessToken);
+      localStorage.setItem('refreshToken', refreshToken);
+      
+      // Store user details
+      localStorage.setItem('user', JSON.stringify(vendorDetails));
+      
       toast.success(`Vendor login Successfully`);
-      navigate("/");
+      navigate('/');
       setLoginEmail("");
       setLoginPassword("");
-    } catch (err) {
+    } catch(err) {
       console.log(err);
       toast.error(`Vendor login Failed: ${err.message}`);
     } finally {
       setIsLoading(false);
     }
   }
-
-  // async function vendorLogin(event) {
-  //     event.preventDefault();
-  //     setIsLoading(true);
-  //     try {
-  //         const response = await axios.post("http://localhost:8086/api/super/admin/admin-login", {
-  //             vendorEmail: loginEmail,
-  //             vendorPassword: loginPassword
-  //         });
-
-  //         // Extract tokens and user details from the response
-  //         const { accessToken, refreshToken, vendorDetails } = response.data.data;
-
-  //         // Store tokens in localStorage
-  //         localStorage.setItem('accessToken', accessToken);
-  //         localStorage.setItem('refreshToken', refreshToken);
-
-  //         // Store user details
-  //         localStorage.setItem('user', JSON.stringify(vendorDetails));
-
-  //         console.log(response);
-  //         toast.success(`Vendor login Successfully`);
-  //         navigate('/');
-  //         setLoginEmail("");
-  //         setLoginPassword("");
-  //     } catch(err) {
-  //         console.log(err);
-  //         toast.error(`Vendor login Failed: ${err.message}`);
-  //     } finally {
-  //         setIsLoading(false);
-  //     }
-  // }
 
   const redirctHome = () => {
     navigate("/");

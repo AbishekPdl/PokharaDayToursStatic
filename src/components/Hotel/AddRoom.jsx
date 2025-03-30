@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { MdClose } from 'react-icons/md';
 import { toast } from 'react-toastify';
-
 const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger }) => {
   const [hotels, setHotels] = useState([]);
   const [roomTypes, setRoomTypes] = useState([]);

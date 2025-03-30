@@ -1,13 +1,13 @@
 import React from 'react';
 import { Pie } from 'react-chartjs-2'; // Import Pie chart component from react-chartjs-2
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js'; // Import necessary chart.js elements
-import { useStateContext } from '../../contexts/ContextProvider';
-
+import SuperContextProvider, { StateContext } from '../../contexts/SuperContextProvider';
+import { useContext } from 'react';
 // Register required chart.js components
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const PieChart = ({ id, data, legendVisibility, height }) => {
-  const { currentMode } = useStateContext();
+  const { currentMode } = useContext(StateContext);
 
   // Define chart options
   const options = {

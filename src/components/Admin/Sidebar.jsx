@@ -3,9 +3,10 @@ import { Link, NavLink } from "react-router-dom";
 import { MdDashboard, MdOutlineCancel } from "react-icons/md";
 import { AiOutlinePieChart } from "react-icons/ai";
 import { FaBus, FaHotel, FaBox, FaUser, FaChevronDown, FaListAlt, FaPlusSquare} from "react-icons/fa";
-import { useStateContext } from "../../contexts/ContextProvider";
+import SuperContextProvider, { StateContext } from '../../contexts/SuperContextProvider';
+import { useContext } from 'react';
 const Sidebar = () => {
-  const { activeMenu, setActiveMenu, screenSize, currentColor } = useStateContext();
+  const { activeMenu, setActiveMenu, screenSize, currentColor } = useContext(StateContext);
   const [showVendor, setShowVendor]= useState(false); 
   const [showBookings, setBookings] = useState(false);
   const [showPackage, setPackage] = useState(false);

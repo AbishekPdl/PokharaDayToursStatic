@@ -2,11 +2,11 @@ import React from 'react';
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { MdOutlineCancel } from 'react-icons/md';
-
-import { useStateContext } from '../../contexts/ContextProvider';
+import SuperContextProvider, { StateContext } from '../../contexts/SuperContextProvider';
+import { useContext } from 'react';
 
 const UserProfile = () => {
-  const { currentColor, handleClick } = useStateContext();
+  const { currentColor, handleClick } = useContext(StateContext);
 
   return createPortal(
     <motion.div

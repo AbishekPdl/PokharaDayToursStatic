@@ -11,7 +11,7 @@ import {
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import e from "/images/eLogo.png";
-import { StateContext } from "../contexts/MainContextProvide";
+import { StateContext } from "../contexts/SuperContextProvider";
 
 const containerVariants = {
   hidden: { opacity: 0, y: 50 },

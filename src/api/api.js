@@ -22,7 +22,6 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    // If the error is 401 (Unauthorized) and we haven't tried to refresh the token yet
     if (
       error.response &&
       error.response.status === 401 &&

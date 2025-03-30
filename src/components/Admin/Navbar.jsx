@@ -3,7 +3,8 @@ import { AiOutlineMenu } from "react-icons/ai";
 import { MdKeyboardArrowDown } from "react-icons/md";
 import { Tooltip as ReactTooltip } from 'react-tooltip';
 import 'react-tooltip/dist/react-tooltip.css'; 
-import { useStateContext } from "../../contexts/ContextProvider";
+import  { StateContext } from '../../contexts/SuperContextProvider';
+import { useContext } from 'react';
 import Profile from "/images/Admin/profile.png";
 
 const NavButton = ({ title, customFunc, icon, color }) => (
@@ -19,7 +20,7 @@ const NavButton = ({ title, customFunc, icon, color }) => (
 );
 
 const Navbar = () => {
-  const { activeMenu, setActiveMenu, screenSize, setScreenSize, currentColor } = useStateContext();
+  const { activeMenu, setActiveMenu, screenSize, setScreenSize, currentColor } = useContext(StateContext);
   const [menuTooltip, setMenuTooltip] = useState("Menu");
   const [profileTooltip, setProfileTooltip] = useState("Profile");
 
