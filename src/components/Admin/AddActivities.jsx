@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import {toast} from "react-toastify"
 import { MdClose } from 'react-icons/md';
+import api from '../../api/api';
 const AddActivities = ({showAddActivities, setShowAddActivities , setReloadTrigger}) => {
   const [formData, setFormData] = useState({
     activities_title: '',
@@ -63,7 +63,7 @@ const AddActivities = ({showAddActivities, setShowAddActivities , setReloadTrigg
 
     try{
 
-      const response = await axios.post("http://localhost:8086/api/super-admin/activities-create", formDataToSend, {
+      const response = await api.post("/api/super-admin/activities-create", formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data', 
         },

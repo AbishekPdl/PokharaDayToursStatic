@@ -176,6 +176,7 @@ const Sidebar = () => {
           <NavLink
           to='/admin/vendor-hotels'
           onClick={handleCloseSideBar}
+          end
           className={({ isActive }) => isActive ? activeLink : normalLink}
           style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
           >
@@ -185,6 +186,7 @@ const Sidebar = () => {
 
           <NavLink
           to='/admin/vendor-hotels/hotelRoomtypes'
+          end
           onClick={handleCloseSideBar}
           className={({ isActive }) => isActive ? activeLink : normalLink}
           style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
@@ -196,6 +198,7 @@ const Sidebar = () => {
           <NavLink
           to='/admin/vendor-add/hotels-rooms'
           onClick={handleCloseSideBar}
+          end
           className={({ isActive }) => isActive ? activeLink : normalLink}
           style={({ isActive }) => ({ backgroundColor: isActive ? currentColor : '' })}
           >

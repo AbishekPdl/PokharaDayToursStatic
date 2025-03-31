@@ -29,7 +29,7 @@ function Login() {
       
       // Store tokens in localStorage
       setToken(accessToken);
-      // localStorage.setItem('accessToken', accessToken);
+      localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('refreshToken', refreshToken);
       
       // Store user details

@@ -8,7 +8,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import EditPackage from "../../components/Admin/EditPackage";
 import Confirm from "../../components/Confirm";
 import { toast } from "react-toastify";
-
+import api from "../../api/api";
 const Packages = () => {
   const [showAddPackage, setShowAddPackage] = useState(false);
   const [updatePackageId, setUpdatePackageId] = useState(null);
@@ -55,8 +55,8 @@ const Packages = () => {
     if (packageId) {
       try {
         // console.log("Attempting to delete:",packageId);
-        const response = await axios.delete(
-          `http://localhost:8086/api/super-admin/tour-delete/${packageId}`
+        const response = await api.delete(
+          `/api/super-admin/tour-delete/${packageId}`
         );
         // console.log('delete response:', response);
 

@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api/api';
 // import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import {toast} from "react-toastify"
 import { MdClose } from 'react-icons/md';
 const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
+  localStorage.getItem('user');
+  const user = JSON.parse(localStorage.getItem('user'));
+  console.log(user.vendorId);
   const [formData, setFormData] = useState({
     hotel_name: '',
     hotel_description: '',
@@ -12,7 +15,6 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
     hotel_image_url: '',
     hotel_destination: '',
     hotel_contact: '',
-    vendor_id:'1',
   });
 
   const handleChange = (e) => {
@@ -44,7 +46,7 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
       hotelPrice: formData.hotel_price,
       hotelDestination: formData.hotel_destination,
       hotelContact: formData.hotel_contact,
-      vendorId: formData.vendor_id,
+      vendor_id: user?.vendorId,
     };
     console.log(formDataToSend);
     console.log(formData);
@@ -61,7 +63,7 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
 
     try{
 
-      const response = await axios.post("http://localhost:8086/api/admin/create-hotel", formDataToSend, {
+      const response = await api.post("/api/admin/create-hotel", formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data', 
         },
@@ -75,7 +77,6 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
           hotel_image_url: '',
           hotel_destination: '',
           hotel_contact: '',
-          vendor_id:'1',
         })
         setReloadTrigger(prev=>!prev);
 

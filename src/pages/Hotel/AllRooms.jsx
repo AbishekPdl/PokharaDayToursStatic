@@ -3,12 +3,12 @@ import axios from "axios";
 import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
 import { Plus } from "lucide-react";
-import { Pencil, Trash2 } from "lucide-react";
 import Confirm from "../../components/Confirm";
 import { toast } from "react-toastify";
 import EditRooms from "../../components/Hotel/EditRooms";
 import AddRoom from "../../components/Hotel/AddRoom";
 import HotelRoomsTable from "../../components/Hotel/HotelRoomsTable";
+import api from "../../api/api";
 const AllRooms = () => {
   const [showAddRoom, setShowAddRoom] = useState(false);
   const [updateRoomId, setUpdateRoomId] = useState(null);
@@ -27,11 +27,12 @@ const AllRooms = () => {
     room_availability_remarks: "",
   });
 
+
   useEffect(() => {
     const fetchRooms = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:8086/api/admin/get-all-rooms"
+        const response = await api.get(
+          "/api/admin/get-all-rooms"
         );
         setRoom(response.data);
         console.log(response.data);

@@ -4,6 +4,7 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { toast } from "react-toastify";
 import { MdClose } from 'react-icons/md';
+import api from '../../api/api';
 
 const EditHotels = ({ showEditHotel, setShowEditHotel, hotelId, formData, setFormData, setReloadTrigger}) => {
 
@@ -32,7 +33,6 @@ const EditHotels = ({ showEditHotel, setShowEditHotel, hotelId, formData, setFor
         hotelPrice: formData.hotel_price,
         hotelDestination: formData.hotel_destination,
         hotelContact: formData.hotel_contact,
-        vendorId: formData.vendor_id,
         hotelImageUrl: formData.hotel_image_url instanceof File ? "" : formData.hotel_image_url || "",  // Ensure it's an empty string if no image is selected
     };
 
@@ -43,10 +43,10 @@ const EditHotels = ({ showEditHotel, setShowEditHotel, hotelId, formData, setFor
     }
 
     try {
-      const response = await axios.put(`http://localhost:8086/api/admin/update-hotel/${hotelId}`, formDataToSend, {
+      const response = await api.put(`/api/admin/update-hotel/${hotelId}`, formDataToSend, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
-      // console.log(response);
+      console.log(response);
       toast.success("Hotel updated successfully!");
       setShowEditHotel(false);
       setReloadTrigger(prev=>!prev);

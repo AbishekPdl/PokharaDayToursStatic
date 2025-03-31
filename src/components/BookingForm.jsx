@@ -16,7 +16,7 @@ import { itemVariants, formVariants } from "../varient";
 import { MdClose } from "react-icons/md";
 import CryptoJS from "crypto-js";
 import { v4 as uuidv4 } from "uuid";
-import SuperContextProvider from "../contexts/SuperContextProvider";
+import  { StateContext } from "../contexts/SuperContextProvider";
 const BookingForm = ({
   showBookingForm,
   setShowBookingForm,
@@ -29,7 +29,7 @@ const BookingForm = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [proceedToPayment, setProceedToPayment] = useState(false);
   const [esewaFormData, setEsewaFormData] = useState(null);
-  const { formData, setFormData } = useContext(SuperContextProvider);
+  const { formData, setFormData } = useContext(StateContext);
   console.log(id);
 
   const countries = [

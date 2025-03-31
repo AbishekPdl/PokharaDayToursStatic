@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../../api/api';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { toast } from "react-toastify";
@@ -50,7 +50,7 @@ const EditPackage = ({ showEditPackage, setShowEditPackage, packageId, formData,
     }
 
     try {
-      await axios.put(`http://localhost:8086/api/super-admin/tour-update/${packageId}`, formDataToSend, {
+      await api.put(`/api/super-admin/tour-update/${packageId}`, formDataToSend, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 

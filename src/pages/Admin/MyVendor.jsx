@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
 import AddVendor from "../../components/Admin/AddVendor";
@@ -7,7 +6,7 @@ import { Plus } from "lucide-react";
 import { Pencil} from "lucide-react";
 import EditVendor from "../../components/Admin/EditVendor";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
-
+import api from "../../api/api";
 const MyVendor = () => {
   const [showAddVendor, setShowAddVendor] = useState(false);
   const [updateVendorId, setUpdateVendorId] = useState(null);
@@ -26,8 +25,8 @@ const MyVendor = () => {
   useEffect(() => {
     const fetchVendor = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:8086/api/super-admin/all-my-vendors",
+        const response = await api.get(
+          "/api/super-admin/all-my-vendors",
           {
             headers: {
               "Content-Type": "application/json",

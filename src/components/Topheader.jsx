@@ -7,6 +7,7 @@ import {
   X, 
 } from 'lucide-react'
 import { FaFacebook, FaTwitter, FaYoutube } from 'react-icons/fa';
+import logo from '/images/w.png'
 
 function Topheader() {
   const location = useLocation();
@@ -31,7 +32,7 @@ function Topheader() {
             </a>
 
             <a href="/" className="logo">
-              <img src="./images/w.png" className='w-[250px]' alt="Pokahra logo" />
+              <img src={logo} className='w-[250px]' alt="Pokahra logo" />
             </a>
 
             <div className="header-btn-group">

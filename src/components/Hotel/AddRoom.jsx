@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import { MdClose } from 'react-icons/md';
 import { toast } from 'react-toastify';
+import api from '../../api/api';
+import axios from 'axios';
 const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger }) => {
   const [hotels, setHotels] = useState([]);
   const [roomTypes, setRoomTypes] = useState([]);
@@ -18,7 +19,7 @@ const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger }) => {
   useEffect(() => {
     const fetchHotels = async () => {
       try {
-        const response = await axios.get('http://localhost:8086/api/v1/hotels');
+        const response = await api.get('http://localhost:8086/api/public/all-hotels');
         setHotels(response.data);
       } catch (error) {
         setError('Error fetching hotels');
@@ -36,7 +37,7 @@ const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger }) => {
     const fetchRoomTypes = async () => {
       if (formData.hotel_id) {
         try {
-          const response = await axios.get(`http://localhost:8086/api/v1/room-types`);
+          const response = await axios.get(`http://localhost:8086/api/public//all-rooms-type`);
           setRoomTypes(response.data);
         } catch (error) {
           setError('Error fetching room types');
@@ -71,7 +72,7 @@ const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger }) => {
     }
 
     try {
-      await axios.post('http://localhost:8086/api/admin/create-room', dataToSend);
+      await api.post('/api/admin/create-room', dataToSend);
       setSuccess('Room added successfully!');
       setFormData({
         room_type_id: '',

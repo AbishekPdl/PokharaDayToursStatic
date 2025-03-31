@@ -116,7 +116,7 @@ const Room = () => {
               >
                 {/* Image with zoom effect */}
                 <img
-                  src={`http://localhost:8086/${hotel.hotelImageUrl}`}
+                  src={`http://localhost:8086${hotel.hotelImageUrl}`}
                   alt={hotel.hotelImageUrl}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />

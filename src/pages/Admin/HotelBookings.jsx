@@ -3,7 +3,7 @@ import axios from "axios";
 import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
 import HotelBookingDetails from "../../components/Admin/HotelBookingDetails";
-import AdminWrapper from "../../components/Admin/AdminWrapper";
+import api from "../../api/api";
 const HotelBookings = () => {
   const [reloadTrigger, setReloadTrigger] = useState(false);
   const [bookings, setBookings] = useState([]);
@@ -17,8 +17,8 @@ const HotelBookings = () => {
   useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:8086/api/super/admin/all-hotel-bookings"
+        const response = await api.get(
+          "/api/super/admin/all-hotel-bookings"
         );
         setBookings(response.data);
       } catch (error) {

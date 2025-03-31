@@ -56,8 +56,8 @@ const Activities = () => {
     if (activitiesId) {
       try {
         // console.log("Attempting to delete:",activitiesId);
-        const response = await axios.delete(
-          `http://localhost:8086/api/super-admin/delete-activities/${activitiesId}`
+        const response = await api.delete(
+          `/api/super-admin/delete-activities/${activitiesId}`
         );
         // console.log('delete response:', response);
 

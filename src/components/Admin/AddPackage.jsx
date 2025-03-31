@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api/api';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import {toast} from "react-toastify"
@@ -63,7 +63,7 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
 
     try{
 
-      const response = await axios.post("http://localhost:8086/api/super-admin/tour-create", formDataToSend, {
+      const response = await api.post("/api/super-admin/tour-create", formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data', 
         },
@@ -231,6 +231,7 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
             <input
               type="number"
               id="duration"
+              min={1}
               name="package_duration"
               value={formData.package_duration}
               onChange={handleChange}

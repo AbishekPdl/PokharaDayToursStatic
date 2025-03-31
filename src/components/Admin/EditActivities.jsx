@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../../api/api';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { toast } from "react-toastify";
@@ -49,7 +49,7 @@ const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesI
     }
 
     try {
-      await axios.put(`http://localhost:8086/api/super-admin/update-activities/${activitiesId}`, formDataToSend, {
+      await api.put(`api/super-admin/update-activities/${activitiesId}`, formDataToSend, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 

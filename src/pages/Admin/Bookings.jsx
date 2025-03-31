@@ -3,6 +3,7 @@ import axios from "axios";
 import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
 import BookingDetails from "../../components/Admin/BookingDetails";
+import api from "../../api/api";
 const Bookings = () => {
   const [reloadTrigger, setReloadTrigger] = useState(false);
   const [bookings, setBookings] = useState([]);
@@ -17,8 +18,8 @@ const Bookings = () => {
   useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:8086/api/super-admin/program-booking"
+        const response = await api.get(
+          "/api/super-admin/program-booking"
         );
         setBookings(response.data);
       } catch (error) {

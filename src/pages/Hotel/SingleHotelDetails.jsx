@@ -80,7 +80,7 @@ const SingleHotelDetails = () => {
           className="relative w-full h-[50vh] sm:h-[60vh] md:h-[65vh] lg:h-[70vh] bg-cover bg-center"
           style={{
             backgroundImage:
-              `url(http://localhost:8086/${hotel?.hotelImageUrl})` || "Image",
+              `url(http://localhost:8086${hotel?.hotelImageUrl})` || "Image",
           }}
         >
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/40" />

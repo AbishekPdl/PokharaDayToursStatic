@@ -3,6 +3,7 @@ import axios from 'axios';
 import { MdClose } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
+import api from '../../api/api';
 
 const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomId, setReloadTrigger }) => {
   const [loading, setLoading] = useState(false);
@@ -34,7 +35,7 @@ const EditRooms = ({ showEditRoom, setShowEditRoom, formData, setFormData, roomI
     };
 
     try {
-      await axios.put(`http://localhost:8086/api/admin/update-room/${roomId}`, dataToSend);
+      await api.put(`/api/admin/update-room/${roomId}`, dataToSend);
       toast.success("Room updated successfully!");
       setReloadTrigger(prev => !prev);
       setShowEditRoom(false);

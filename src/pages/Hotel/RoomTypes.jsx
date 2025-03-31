@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
 import { Plus } from "lucide-react";
@@ -8,6 +7,7 @@ import { toast } from "react-toastify";
 import AddRoomTypes from "../../components/Hotel/AddRoomTypes";
 import EditRoomTypes from "../../components/Hotel/EditRoomTypes";
 import HotelRoomTypesTable from "../../components/Hotel/HotelRoomTypesTable";
+import api from "../../api/api";
 
 const RoomTypes = () => {
   const [showAddRoomType, setShowAddRoomType] = useState(false);
@@ -31,8 +31,8 @@ const RoomTypes = () => {
   useEffect(() => {
     const fetchRoomTypes = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:8086/api/admin/get-all-roomTypes"
+        const response = await api.get(
+          "/api/admin/get-all-roomTypes"
         );
         setRoomTypes(response.data);
         console.log(response.data);
@@ -59,8 +59,8 @@ const RoomTypes = () => {
 
     try {
       console.log("Attempting to delete RoomType with ID:", roomTypeId);
-      const response = await axios.delete(
-        `http://localhost:8086/api/admin/delete-room-types/${roomTypeId}`
+      const response = await api.delete(
+        `/api/admin/delete-room-types/${roomTypeId}`
       );
       console.log(response);
       if (response.status === 200) {

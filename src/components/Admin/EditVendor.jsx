@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from '../../api/api';
 import { X, User, Mail, Briefcase, ChevronDown, CheckCircle2, AlertCircle} from 'lucide-react';
 import { toast } from "react-toastify";
 
@@ -27,7 +27,7 @@ const EditVendor = ({ showEditVendor, setShowEditVendor, formData, vendorId, set
     setError('');
 
     try {
-      const response = await axios.put(`http://localhost:8086/api/super-admin/my-vendor-update/${vendorId}`, {
+      const response = await api.put(`/api/super-admin/my-vendor-update/${vendorId}`, {
         vendorName: formData.vendorName,
         vendorEmail: formData.vendorEmail,
         vendorType: formData.vendorType,

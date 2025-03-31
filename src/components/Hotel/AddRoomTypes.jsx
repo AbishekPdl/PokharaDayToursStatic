@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import { MdClose } from 'react-icons/md';
+import api from '../../api/api';
 const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger }) => {
   const [hotels, setHotels] = useState([]);
   const [formData, setFormData] = useState({
@@ -16,7 +16,7 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
   useEffect(() => {
     const fetchHotels = async () => {
       try {
-        const response = await axios.get('http://localhost:8086/api/v1/hotels');
+        const response = await api.get('http://localhost:8086/api/v1/hotels');
         setHotels(response.data);
       } catch (error) {
         console.error('Error fetching hotels:', error);
@@ -71,8 +71,8 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
     }
 
     try {
-      const response = await axios.post(
-        "http://localhost:8086/api/admin/create-room-types",
+      const response = await api.post(
+        "/api/admin/create-room-types",
         formDataToSend,
         {
           headers: {

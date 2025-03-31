@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import axios from 'axios';
+import api from '../../api/api';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { 
@@ -70,7 +70,7 @@ function AddVendor({
   const onSubmit = async (data) => {
     setIsSubmitting(true);
     try {
-      const response = await axios.post("http://localhost:8086/api/super-admin/my-vendor-save", {
+      const response = await api.post("/api/super-admin/my-vendor-save", {
         vendorName: data.name,
         vendorEmail: data.email,
         vendorPassword: data.password,

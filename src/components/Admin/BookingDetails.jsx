@@ -1,5 +1,5 @@
 import React from 'react';
-import axios from 'axios';
+import api from '../../api/api';
 import { CheckCircle2, AlertCircle} from 'lucide-react';
 import { toast } from 'react-toastify';
 
@@ -8,8 +8,8 @@ const BookingDetails = ({ booking, onClose, setUpdateFormData, updateFormData, s
     
   const handleUpdate = async () => {
     try {
-      const response = await axios.patch(
-        `http://localhost:8086/api/super-admin/update-program/${booking.bookingId}`, 
+      const response = await api.patch(
+        `/api/super-admin/update-program/${booking.bookingId}`, 
         null,
         {
           params: {

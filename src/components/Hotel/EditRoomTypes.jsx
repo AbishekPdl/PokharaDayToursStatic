@@ -1,7 +1,7 @@
 import React from 'react';
-import axios from 'axios';
 import { toast } from "react-toastify";
 import { MdClose } from 'react-icons/md';
+import api from '../../api/api';
 
 const EditRoomTypes = ({showEditRoomType, setShowEditRoomType, roomTypeId, formData, setFormData, setReloadTrigger}) => {
 
@@ -32,8 +32,8 @@ const EditRoomTypes = ({showEditRoomType, setShowEditRoomType, roomTypeId, formD
     }
 
     try {
-      const response = await axios.put(
-        `http://localhost:8086/api/admin/update-room-types/${roomTypeId}`,
+      const response = await api.put(
+        `/api/admin/update-room-types/${roomTypeId}`,
         formDataToSend,
         {
           headers: { "Content-Type": "multipart/form-data" },
