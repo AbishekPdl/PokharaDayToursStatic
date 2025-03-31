@@ -49,7 +49,7 @@ function App() {
               path="/admin"
               element={
                 <AdminWrapper>
-                  <DashBoard />{" "}
+                  <DashBoard />
                 </AdminWrapper>
               }
             />
@@ -57,8 +57,7 @@ function App() {
               path="/admin/vendor-hotels"
               element={
                 <AdminWrapper>
-                  {" "}
-                  <VendorHotels />{" "}
+                  <VendorHotels />
                 </AdminWrapper>
               }
             />

@@ -8,6 +8,7 @@ import AddRoomTypes from "../../components/Hotel/AddRoomTypes";
 import EditRoomTypes from "../../components/Hotel/EditRoomTypes";
 import HotelRoomTypesTable from "../../components/Hotel/HotelRoomTypesTable";
 import api from "../../api/api";
+import { set } from "react-hook-form";
 
 const RoomTypes = () => {
   const [showAddRoomType, setShowAddRoomType] = useState(false);
@@ -19,6 +20,7 @@ const RoomTypes = () => {
   const [loading, setLoading] = useState(true);
   const [showConfirm, setShowConfirm] = useState(false);
   const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(null);
+  const [updatedVendorId, setUpdatedVendorId] = useState(null);
   const [updateFormData, setUpdateFormData] = useState({
     hotel_id: "",
     room_type: "",
@@ -27,12 +29,17 @@ const RoomTypes = () => {
     room_image: null,
     room_capacity: "",
   });
+  
+  
+  localStorage.getItem('user');
+  const user = JSON.parse(localStorage.getItem('user'));
+  console.log(user.vendorId);
 
   useEffect(() => {
     const fetchRoomTypes = async () => {
       try {
         const response = await api.get(
-          "/api/admin/get-all-roomTypes"
+          `/api/admin/vendor/room-types/${user.vendorId}`
         );
         setRoomTypes(response.data);
         console.log(response.data);
@@ -123,6 +130,7 @@ const RoomTypes = () => {
         showAddRoomType={showAddRoomType}
         setShowAddRoomType={setShowAddRoomType}
         setReloadTrigger={setReloadTrigger}
+        vendorId={user.vendorId}
       />
 
       <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">

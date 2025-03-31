@@ -8,6 +8,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import EditHotels from "../../components/Hotel/EditHotels";
 import Confirm from "../../components/Confirm";
 import { toast } from "react-toastify";
+import api from "../../api/api";
 
 const VendorHotels = () => {
   const [showAddHotel, setShowAddHotel] = useState(false);
@@ -26,16 +27,20 @@ const VendorHotels = () => {
     hotel_image_url: "",
     hotel_destination: "",
     hotel_contact: "",
-    vendor_id: "1",
   });
+
+  localStorage.getItem('user');
+  const user = JSON.parse(localStorage.getItem('user'));
+  console.log(user.vendorId);
 
   useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:8086/api/public/all-hotels"
+        const response = await api.get(
+          `/api/admin/get-vendor-hotel/${user.vendorId}`
         );
         setVendorHotels(response.data);
+        console.log(response.data);
       } catch (error) {
         setError("Error fetching tour vendorHotels");
         console.log(error);
@@ -59,8 +64,8 @@ const VendorHotels = () => {
 
     try {
       console.log("Attempting to delete hotel with ID:", hotelId);
-      const response = await axios.delete(
-        `http://localhost:8086/api/v1/hotels/delete/${hotelId}`
+      const response = await api.delete(
+        `/api/v1/hotels/delete/${hotelId}`
       );
 
       if (response.status === 200) {

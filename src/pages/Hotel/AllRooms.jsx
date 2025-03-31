@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
 import { Plus } from "lucide-react";
@@ -27,12 +26,15 @@ const AllRooms = () => {
     room_availability_remarks: "",
   });
 
+  localStorage.getItem('user');
+  const user = JSON.parse(localStorage.getItem('user'));
+  console.log(user.vendorId);
 
   useEffect(() => {
     const fetchRooms = async () => {
       try {
         const response = await api.get(
-          "/api/admin/get-all-rooms"
+          `/api/admin/vendor-all-rooms/${user.vendorId}`
         );
         setRoom(response.data);
         console.log(response.data);
@@ -59,8 +61,8 @@ const AllRooms = () => {
 
     try {
       console.log("Attempting to delete Room with ID:", roomId);
-      const response = await axios.delete(
-        `http://localhost:8086/api/admin/delete-room/${roomId}`
+      const response = await api.delete(
+        `/api/admin/delete-room/${roomId}`
       );
 
       if (response.status === 200) {
@@ -124,6 +126,7 @@ const AllRooms = () => {
         showAddRoom={showAddRoom}
         setShowAddRoom={setShowAddRoom}
         setReloadTrigger={setReloadTrigger}
+        vendorId={user.vendorId}
       />
 
       <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">

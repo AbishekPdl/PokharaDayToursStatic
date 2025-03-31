@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { MdClose } from 'react-icons/md';
 import api from '../../api/api';
-const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger }) => {
+const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger, vendorId }) => {
   const [hotels, setHotels] = useState([]);
   const [formData, setFormData] = useState({
     hotel_id: '',
@@ -12,11 +12,11 @@ const AddRoomTypes = ({ showAddRoomType, setShowAddRoomType, setReloadTrigger })
     room_image: null,
     room_capacity: '',
   });
-
+console.log(vendorId)
   useEffect(() => {
     const fetchHotels = async () => {
       try {
-        const response = await api.get('http://localhost:8086/api/v1/hotels');
+        const response = await api.get(`/api/admin/get-vendor-hotel/${vendorId}`);
         setHotels(response.data);
       } catch (error) {
         console.error('Error fetching hotels:', error);

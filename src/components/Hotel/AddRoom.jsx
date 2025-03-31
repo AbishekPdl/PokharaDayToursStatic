@@ -3,7 +3,7 @@ import { MdClose } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import api from '../../api/api';
 import axios from 'axios';
-const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger }) => {
+const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger, vendorId }) => {
   const [hotels, setHotels] = useState([]);
   const [roomTypes, setRoomTypes] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -15,11 +15,13 @@ const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger }) => {
     room_number: '',
   });
 
+  console.log(vendorId)
+
   // Fetch hotels on component mount
   useEffect(() => {
     const fetchHotels = async () => {
       try {
-        const response = await api.get('http://localhost:8086/api/public/all-hotels');
+        const response = await api.get(`/api/admin/get-vendor-hotel/${vendorId}`);
         setHotels(response.data);
       } catch (error) {
         setError('Error fetching hotels');
@@ -37,7 +39,8 @@ const AddRoom = ({ showAddRoom, setShowAddRoom, setReloadTrigger }) => {
     const fetchRoomTypes = async () => {
       if (formData.hotel_id) {
         try {
-          const response = await axios.get(`http://localhost:8086/api/public//all-rooms-type`);
+          const response = await api.get(`/api/admin/vendor/room-types/${vendorId}`);
+          console.log(response.data);
           setRoomTypes(response.data);
         } catch (error) {
           setError('Error fetching room types');
