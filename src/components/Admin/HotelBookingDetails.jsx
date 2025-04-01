@@ -1,6 +1,7 @@
 import {React, useState} from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import api from '../../api/api';
 
 const HotelBookingDetails = ({ booking, onClose, setUpdateFormData, updateFormData, setReloadTrigger }) => {
   if (!booking) return null;
@@ -10,8 +11,8 @@ const HotelBookingDetails = ({ booking, onClose, setUpdateFormData, updateFormDa
     setIsUpdating(true);
     console.log(updateFormData);
     try {
-      const response = await axios.patch(
-        `http://localhost:8086/api/v1/hotelBookings/update/${booking.bookingId}`, 
+      const response = await api.patch(
+        `/api/admin/update-booking-status/${booking.bookingId}`, 
         null,
         {
           params: {

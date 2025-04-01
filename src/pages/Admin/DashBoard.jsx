@@ -1,12 +1,20 @@
-import React from "react";
+import {React, useEffect} from "react";
 import { FcBullish } from "react-icons/fc";
 import { FaMoneyBillAlt, FaChartLine, FaUsers } from "react-icons/fa";
 import { Button } from "../../components/Admin";
 import { StateContext } from "../../contexts/SuperContextProvider";
 import { useContext } from "react";
-import AdminWrapper from "../../components/Admin/AdminWrapper";
+import api from '../../api/api';
 const DashBoard = () => {
   const {currentColor} = useContext(StateContext)
+  
+  // useEffect(()=>{{
+  //   const fetchStats = async ()=>{
+  //     const response = await api.get(`/api/super/admin/get-stats-vendor/${3}`);
+  //     console.log(response);      
+  //   }
+  //   fetchStats();
+  // }},[])
 
   const earningData = [
     {
