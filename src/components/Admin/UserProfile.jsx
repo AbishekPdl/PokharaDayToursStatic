@@ -2,7 +2,7 @@ import React from 'react';
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { MdOutlineCancel } from 'react-icons/md';
-import SuperContextProvider, { StateContext } from '../../contexts/SuperContextProvider';
+import { StateContext } from '../../contexts/SuperContextProvider';
 import { useContext } from 'react';
 
 const UserProfile = () => {
