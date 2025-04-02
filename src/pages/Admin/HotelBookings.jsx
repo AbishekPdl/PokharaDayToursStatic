@@ -21,6 +21,7 @@ const HotelBookings = () => {
           "/api/super/admin/all-hotel-bookings"
         );
         setBookings(response.data);
+        console.log(response);
       } catch (error) {
         setError("Error fetching bookings");
         console.log(error);
@@ -31,6 +32,8 @@ const HotelBookings = () => {
 
     fetchPackages();
   }, [reloadTrigger]);
+
+
 
   if (loading) return <Loading />;
   if (error) {
@@ -43,7 +46,7 @@ const HotelBookings = () => {
       </>
     );
   }
-
+  
   return (
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
       <div className="lg:pt-2 pt-20">

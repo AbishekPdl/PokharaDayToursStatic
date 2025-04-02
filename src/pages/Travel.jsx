@@ -84,6 +84,7 @@ function Travel() {
                   Learn more
                 </motion.button>
                 <motion.button
+                onClick={''}
                   className="btn btn-secondary"
                   variants={fadeIn("up", 0.8)}
                   initial="hidden"

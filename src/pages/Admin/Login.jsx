@@ -1,9 +1,10 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Bow from "/images/loginBow.svg";
 import { toast } from "react-toastify";
 import api from "../../api/api";
 import { StateContext } from "../../contexts/SuperContextProvider";
+
 
 function Login() {
   const {setToken, token} = useContext(StateContext);
@@ -11,7 +12,21 @@ function Login() {
   const [loginPassword, setLoginPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  
+
+// console.log(pageRefressAccessToken);
+
+useEffect(() => {
+  const pageRefressAccessToken=localStorage.getItem("accessToken")
+
+  if (pageRefressAccessToken) {
+    setIsLoading(true); // Set loading state before navigation
+    setTimeout(() => {
+      navigate("/admin");
+    }, 2000); // Delay of 2 seconds
+  } else {
+    setIsLoading(false); // Stop loading if no token
+  }
+}, [navigate]);
 
   async function vendorLogin(event) {
     event.preventDefault();
