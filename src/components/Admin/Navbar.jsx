@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { AiOutlineMenu } from "react-icons/ai";
-import { MdKeyboardArrowDown } from "react-icons/md";
+import { AiOutlineMenu, AiOutlineLogout } from "react-icons/ai";
 import { Tooltip as ReactTooltip } from 'react-tooltip';
 import 'react-tooltip/dist/react-tooltip.css'; 
-import  { StateContext } from '../../contexts/SuperContextProvider';
+import { StateContext } from '../../contexts/SuperContextProvider';
 import { useContext } from 'react';
-import Profile from "/images/Admin/profile.png";
 
 const NavButton = ({ title, customFunc, icon, color }) => (
   <button
@@ -20,9 +18,9 @@ const NavButton = ({ title, customFunc, icon, color }) => (
 );
 
 const Navbar = () => {
-  const { activeMenu, setActiveMenu, screenSize, setScreenSize, currentColor } = useContext(StateContext);
+  const { activeMenu, setActiveMenu, screenSize, setScreenSize, currentColor, setToken } = useContext(StateContext);
   const [menuTooltip, setMenuTooltip] = useState("Menu");
-  const [profileTooltip, setProfileTooltip] = useState("Profile");
+  const [logoutTooltip, setLogoutTooltip] = useState("Logout");
 
   useEffect(() => {
     const handleResize = () => setScreenSize(window.innerWidth);
@@ -34,6 +32,14 @@ const Navbar = () => {
   useEffect(() => {
     setActiveMenu(screenSize > 900);
   }, [screenSize, setActiveMenu]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+    localStorage.removeItem('user');
+    setToken(null);
+
+  };
 
   return (
     <div className='flex justify-between p-2 md:mx-6 relative'>
@@ -48,18 +54,17 @@ const Navbar = () => {
       />
 
       <div
-        className='flex items-center gap-2 cursor-pointer p-1 hover:bg-light-gray rounded-lg'
-        data-tip={profileTooltip}
-        onMouseEnter={() => setProfileTooltip("View Profile")}
-        onMouseLeave={() => setProfileTooltip("Profile")}
+        className='flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-300 rounded-lg'
+        onClick={handleLogout}
+        data-tip={logoutTooltip}
+        onMouseEnter={() => setLogoutTooltip("Logout")}
+        onMouseLeave={() => setLogoutTooltip("Logout")}
       >
-        <img className='rounded-full w-20 ' src={Profile} alt='profile' /> {/* Add src attribute when you have a profile image URL */}
         <p>
-          <span className='text-gray-400 font-bold ml-2 text-14'>Admin</span>
+          <span className='text-gray-500 font-bold ml-2 text-20'>LOGOUT</span>
         </p>
-        <MdKeyboardArrowDown className='text-gray-400 text-14' />
+        <AiOutlineLogout size= {30} className=' text-red-500' />
       </div>
-
       <ReactTooltip place="bottom" type="dark" effect="solid" />
     </div>
   );
