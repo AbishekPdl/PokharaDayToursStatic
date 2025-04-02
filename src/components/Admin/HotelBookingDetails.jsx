@@ -1,5 +1,4 @@
 import {React, useState} from 'react';
-import axios from 'axios';
 import { toast } from 'react-toastify';
 import api from '../../api/api';
 

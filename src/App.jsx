@@ -25,6 +25,7 @@ import VendorHotels from "./pages/Admin/VendorHotels";
 import AdminWrapper from "./components/Admin/AdminWrapper";
 import PrivateRoot from "./components/PrivateRoot";
 import ReverseAuth from "./pages/Admin/ReverseAuth";
+import { UserProfile } from "./components/Admin";
 function App() {
   return (
     <SuperContextProvider>
@@ -70,11 +71,20 @@ function App() {
                 </AdminWrapper>
               }
             />
+            
             <Route
               path="/admin/hotel-booking"
               element={
                 <AdminWrapper>
                   <HotelBookings />
+                </AdminWrapper>
+              }
+            />
+            <Route
+              path="/admin/profile"
+              element={
+                <AdminWrapper>
+                  <UserProfile />
                 </AdminWrapper>
               }
             />

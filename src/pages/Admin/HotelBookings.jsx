@@ -14,6 +14,10 @@ const HotelBookings = () => {
     reservationStatus: "",
     reservationRemarks: "",
   });
+
+  const user =JSON.parse(localStorage.getItem('user'));
+  const userRole= user.role
+  console.log(userRole);
   useEffect(() => {
     const fetchPackages = async () => {
       try {
@@ -66,7 +70,8 @@ const HotelBookings = () => {
               <th className="px-6 py-3 border-b text-center">
                 Reservation Status
               </th>
-              <th className="px-6 py-3 border-b text-center">Details</th>
+              {userRole=== 'admin' &&
+              <th className="px-6 py-3 border-b text-center">Details</th>}
             </tr>
           </thead>
           <tbody>
@@ -113,7 +118,7 @@ const HotelBookings = () => {
                       : "Cancelled"}
                   </span>
                 </td>
-
+                {userRole === 'admin' &&
                 <td className="px-6 py-4 border-b border-gray-200 text-center">
                   <button
                     onClick={() => {
@@ -139,7 +144,8 @@ const HotelBookings = () => {
                       />
                     </svg>
                   </button>
-                </td>
+                </td>}
+                
               </tr>
             ))}
           </tbody>

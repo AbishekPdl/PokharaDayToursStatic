@@ -23,6 +23,7 @@ const Sidebar = () => {
   const [showPackage, setPackage] = useState(false);
   const [showHotels, setShowHotels] = useState(false);
   const [showBus, setShowBus] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
 
   const getUser = localStorage.getItem("user");
   const user = JSON.parse(getUser);
@@ -146,7 +147,7 @@ const Sidebar = () => {
                 <FaBus />
                 <span>Bus Booking</span>
               </NavLink> */}
-              
+
               <NavLink
                 to="/admin/hotel-booking"
                 onClick={handleCloseSideBar}
@@ -161,21 +162,23 @@ const Sidebar = () => {
                 <span>Hotel Booking</span>
               </NavLink>
 
-              <NavLink
-                to="/admin/bookings"
-                onClick={handleCloseSideBar}
-                className={({ isActive }) =>
-                  isActive ? activeLink : normalLink
-                }
-                style={({ isActive }) => ({
-                  backgroundColor: isActive ? currentColor : "",
-                })}
-                data-tooltip-id="package-booking-tooltip"
-                data-tooltip-content="Package Booking"
-              >
-                <FaBox />
-                <span>Package Bookings</span>
-              </NavLink>
+              {userRole === "super-admin" && (
+                <NavLink
+                  to="/admin/bookings"
+                  onClick={handleCloseSideBar}
+                  className={({ isActive }) =>
+                    isActive ? activeLink : normalLink
+                  }
+                  style={({ isActive }) => ({
+                    backgroundColor: isActive ? currentColor : "",
+                  })}
+                  data-tooltip-id="package-booking-tooltip"
+                  data-tooltip-content="Package Booking"
+                >
+                  <FaBox />
+                  <span>Package Bookings</span>
+                </NavLink>
+              )}
             </div>
           </div>
 
@@ -261,7 +264,7 @@ const Sidebar = () => {
                 <span>Hotel</span>
               </NavLink>
 
-              <div className={`${userRole=== "admin" ?'' :'hidden'}`}>
+              <div className={`${userRole === "admin" ? "" : "hidden"}`}>
                 <NavLink
                   to="/admin/vendor-hotels/hotelRoomtypes"
                   end
@@ -292,6 +295,45 @@ const Sidebar = () => {
                   <span>Add Room</span>
                 </NavLink>
               </div>
+
+
+            </div>
+          </div>
+
+          {/* Profile section */}
+          <div>
+            <div
+              className="flex justify-between w-full items-center pr-2"
+              onClick={() => setShowProfile((prev) => !prev)}
+            >
+              <p className="text-gray-400 m-3 mt-4 uppercase">Profile</p>
+              <FaChevronDown
+                className={`${
+                  showProfile ? "text-orange-700 " : "rotate-180 text-gray-400"
+                } transition-all duration-500 text-xl `}
+              />
+            </div>
+
+            <div
+              className={`w-full ${
+                showProfile ? "max-h-[300px]" : "max-h-0"
+              } overflow-hidden transition-all duration-500`}
+            >
+              <NavLink
+                to="/admin/profile"
+                onClick={handleCloseSideBar}
+                end
+                className={({ isActive }) =>
+                  isActive ? activeLink : normalLink
+                }
+                style={({ isActive }) => ({
+                  backgroundColor: isActive ? currentColor : "",
+                })}
+              >
+                <FaHotel />
+                <span>Details</span>
+              </NavLink>
+
             </div>
           </div>
 
@@ -331,6 +373,7 @@ const Sidebar = () => {
               </NavLink>
             </div>
           </div> */}
+
 
         </>
       )}
