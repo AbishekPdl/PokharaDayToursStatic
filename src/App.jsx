@@ -24,6 +24,7 @@ import HotelBookings from "./pages/Admin/HotelBookings";
 import VendorHotels from "./pages/Admin/VendorHotels";
 import AdminWrapper from "./components/Admin/AdminWrapper";
 import PrivateRoot from "./components/PrivateRoot";
+import ReverseAuth from "./pages/Admin/ReverseAuth";
 function App() {
   return (
     <SuperContextProvider>
@@ -40,8 +41,16 @@ function App() {
           <Route path="/paymentfailure" element={<PaymentFailure />} />
           <Route path="/hotel/" element={<Hotel />} />
           <Route path="/hotel/:name" element={<SingleHotelDetails />} />
-          <Route path="/admin/login" element={<Login />} />
           <Route path="/unauthorized" element={<Unauthorized />} />
+
+          <Route
+            path="/admin/login"
+            element={
+              <ReverseAuth>
+                <Login />
+              </ReverseAuth>
+            }
+          />
 
           {/* Admin and super routes with AdminWrapper */}
           <Route element={<PrivateRoot roles={["admin", "super-admin"]} />}>
