@@ -82,13 +82,13 @@ export default function PackagesComp() {
               whileInView="show"
               viewport={{ once: true, amount: 0.5 }}
             >
-              <div className="package-card w-full h-[350px] flex flex-col overflow-hidden">
-                <figure className="card-banner w-full h-[200px] overflow-hidden">
+              <div className="package-card w-full md:h-[350px] flex flex-col  border border-green-700">
+                <figure className="card-banner w-full h-[200px]  overflow-hidden border border-red-500">
                   <img
                     src={`http://localhost:8086${pkg.packageImageUrl}`}
                     alt={pkg.packagetitle}
                     loading="lazy"
-                    className="w-full h-full object-cover"
+                    className="w-full h-[200px] object-cover"
                   />
                 </figure>
                 <div className="card-content">
