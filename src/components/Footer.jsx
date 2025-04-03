@@ -16,6 +16,7 @@ import { fadeIn } from "../varient";
 function Footer() {
   return (
     <motion.div
+      id="footer-contact"
       variants={fadeIn("up", 0.3)}
       initial="hidden"
       whileInView="show"

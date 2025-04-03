@@ -84,7 +84,12 @@ function Travel() {
                   Learn more
                 </motion.button>
                 <motion.button
-                onClick={''}
+                onClick={() => {
+                  const element = document.getElementById('destination');
+                  if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
                   className="btn btn-secondary"
                   variants={fadeIn("up", 0.8)}
                   initial="hidden"

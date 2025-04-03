@@ -1,17 +1,30 @@
 import { React } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+
 import { 
   Phone, 
   Search, 
   Menu, 
   X, 
 } from 'lucide-react'
+import Footer from './Footer';
 import { FaFacebook, FaTwitter, FaYoutube } from 'react-icons/fa';
 import logo from '/images/w.png'
 
 function Topheader() {
   const location = useLocation();
   console.log(location.pathname)
+
+  const handleAboutClick = (e) => {
+    e.preventDefault();
+    const footer = document.getElementById('footer-contact');
+    if (footer) {
+      footer.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'end' 
+      });
+    }
+  };
 
   return (
     <>
@@ -155,7 +168,7 @@ function Topheader() {
 
                 <li>
                   <Link
-                    to="/about-us"
+                    onClick={handleAboutClick}
                     className={`
                       uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
                       relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]

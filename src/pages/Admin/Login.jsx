@@ -13,21 +13,6 @@ function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
-// console.log(pageRefressAccessToken);
-
-useEffect(() => {
-  const pageRefressAccessToken=localStorage.getItem("accessToken")
-
-  if (pageRefressAccessToken) {
-    setIsLoading(true); // Set loading state before navigation
-    setTimeout(() => {
-      navigate("/admin");
-    }, 2000); // Delay of 2 seconds
-  } else {
-    setIsLoading(false); // Stop loading if no token
-  }
-}, [navigate]);
-
   async function vendorLogin(event) {
     event.preventDefault();
     setIsLoading(true);
@@ -37,30 +22,42 @@ useEffect(() => {
         vendorEmail: loginEmail,
         vendorPassword: loginPassword
       });
-      console.log(response);
-
-      // Extract tokens and user details from the correct response structure
-      const { accessToken, refreshToken, vendorDetails } = response.data;
       
-      // Store tokens in localStorage
-      setToken(accessToken);
-      localStorage.setItem('accessToken', accessToken);
-      localStorage.setItem('refreshToken', refreshToken);
+      console.log("Login response:", response.data);
       
-      // Store user details
-      localStorage.setItem('user', JSON.stringify(vendorDetails));
-      
-      toast.success(`Vendor login Successfully`);
-      navigate('/admin');
-      setLoginEmail("");
-      setLoginPassword("");
+      if (response.data && response.data.status === true) {
+        const { accessToken, refreshToken, vendorDetails } = response.data;
+        
+        setToken(accessToken);
+        localStorage.setItem('accessToken', accessToken);
+        localStorage.setItem('refreshToken', refreshToken);
+        
+        localStorage.setItem('user', JSON.stringify(vendorDetails));
+        
+        toast.success(`Vendor login successful`);
+        navigate('/admin');
+        setLoginEmail("");
+        setLoginPassword("");
+      } else {
+        // If login failed but server responded
+        toast.error("Invalid email or password");
+      }
     } catch(err) {
-      console.log(err);
-      toast.error(`Vendor login Failed: ${err.message}`);
+      console.error("Login error details:", err);
+      
+      if (err.response) {
+        console.log("Error response data:", err.response.data);
+        toast.error("Invalid email or password");
+      } else if (err.request) {
+        toast.error("Server not responding. Please try again later.");
+      } else {
+        toast.error("Invalid email or password");
+      }
     } finally {
       setIsLoading(false);
     }
   }
+
   const redirctHome = () => {
     navigate("/");
   };
