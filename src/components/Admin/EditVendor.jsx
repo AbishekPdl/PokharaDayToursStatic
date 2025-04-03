@@ -27,7 +27,7 @@ const EditVendor = ({ showEditVendor, setShowEditVendor, formData, vendorId, set
     setError('');
 
     try {
-      const response = await api.put(`/api/super-admin/my-vendor-update/${vendorId}`, {
+      const response = await api.put(`/api/super/admin/my-vendor-update/${vendorId}`, {
         vendorName: formData.vendorName,
         vendorEmail: formData.vendorEmail,
         vendorType: formData.vendorType,

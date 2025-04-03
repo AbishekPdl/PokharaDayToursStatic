@@ -16,7 +16,7 @@ const MyVendor = () => {
   const [inactiveVendors, setInactiveVendors] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('all'); 
+  const [activeTab, setActiveTab] = useState("all");
   const [updateFormData, setUpdateFormData] = useState({
     vendorName: "",
     vendorEmail: "",
@@ -27,21 +27,21 @@ const MyVendor = () => {
   useEffect(() => {
     const fetchVendor = async () => {
       try {
-        const response = await api.get(
-          "/api/super-admin/all-my-vendors",
-          {
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
+        const response = await api.get("/api/super-admin/all-my-vendors", {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+
+        // Filter out super_admin vendors
+        const filteredVendors = response.data.filter(
+          (v) => v.vendorType !== "super_admin"
         );
-     
-        setVendor(response.data);
-        
-        // Separate vendors by active status
-        setActiveVendors(response.data.filter(v => v.active));
-        setInactiveVendors(response.data.filter(v => !v.active));
-        
+        setVendor(filteredVendors);
+
+        setActiveVendors(filteredVendors.filter((v) => v.active));
+        setInactiveVendors(filteredVendors.filter((v) => !v.active));
+
         console.log(response);
       } catch (error) {
         setError("Error fetching tour vendors");
@@ -56,12 +56,12 @@ const MyVendor = () => {
 
   // Function to determine which vendors to display based on active tab
   const getDisplayedVendors = () => {
-    switch(activeTab) {
-      case 'active':
+    switch (activeTab) {
+      case "active":
         return activeVendors;
-      case 'inactive':
+      case "inactive":
         return inactiveVendors;
-      case 'all':
+      case "all":
       default:
         return vendor;
     }
@@ -86,9 +86,11 @@ const MyVendor = () => {
 
         {/* Status filter cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 ">
-          <div 
-            className={`p-4 rounded-lg shadow-md cursor-pointer transition-all ${activeTab === 'all' ? 'bg-gray-200' : 'bg-white hover:bg-gray-100'}`}
-            onClick={() => setActiveTab('all')}
+          <div
+            className={`p-4 rounded-lg shadow-md cursor-pointer transition-all ${
+              activeTab === "all" ? "bg-gray-200" : "bg-white hover:bg-gray-100"
+            }`}
+            onClick={() => setActiveTab("all")}
           >
             <div className="flex justify-between items-center">
               <div>
@@ -100,10 +102,14 @@ const MyVendor = () => {
               </div>
             </div>
           </div>
-          
-          <div 
-            className={`p-4 rounded-lg shadow-md cursor-pointer transition-all ${activeTab === 'active' ? 'bg-gray-200' : 'bg-white hover:bg-gray-100'}`}
-            onClick={() => setActiveTab('active')}
+
+          <div
+            className={`p-4 rounded-lg shadow-md cursor-pointer transition-all ${
+              activeTab === "active"
+                ? "bg-gray-200"
+                : "bg-white hover:bg-gray-100"
+            }`}
+            onClick={() => setActiveTab("active")}
           >
             <div className="flex justify-between items-center">
               <div>
@@ -115,10 +121,14 @@ const MyVendor = () => {
               </div>
             </div>
           </div>
-          
-          <div 
-            className={`p-4 rounded-lg shadow-md cursor-pointer transition-all ${activeTab === 'inactive' ? 'bg-gray-200' : 'bg-white hover:bg-gray-100'}`}
-            onClick={() => setActiveTab('inactive')}
+
+          <div
+            className={`p-4 rounded-lg shadow-md cursor-pointer transition-all ${
+              activeTab === "inactive"
+                ? "bg-gray-200"
+                : "bg-white hover:bg-gray-100"
+            }`}
+            onClick={() => setActiveTab("inactive")}
           >
             <div className="flex justify-between items-center">
               <div>
@@ -134,8 +144,11 @@ const MyVendor = () => {
 
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold">
-            {activeTab === 'all' ? 'All Vendors' : 
-             activeTab === 'active' ? 'Active Vendors' : 'Inactive Vendors'}
+            {activeTab === "all"
+              ? "All Vendors"
+              : activeTab === "active"
+              ? "Active Vendors"
+              : "Inactive Vendors"}
           </h2>
           <button
             className="px-4 py-2 flex items-center mx-1 mb-1 ml-auto bg-cyan-500 text-white rounded-md disabled:opacity-50 transition-all duration-300 hover:bg-cyan-700"

@@ -15,8 +15,7 @@ const HotelBookings = () => {
     reservationRemarks: "",
   });
 
-  // Safely get user data from localStorage
-  const user = JSON.parse(localStorage.getItem('user')) || {};
+  const user = JSON.parse(localStorage.getItem("user")) || {};
   const userRole = user?.role;
   const vendorId = user?.vendorId;
 
@@ -25,11 +24,11 @@ const HotelBookings = () => {
       try {
         setLoading(true);
         setError("");
-        
+
         let endpoint;
-        if (userRole === 'super-admin') {
+        if (userRole === "super-admin") {
           endpoint = "/api/super/admin/all-hotel-bookings";
-        } else if (userRole === 'admin' && vendorId) {
+        } else if (userRole === "admin" && vendorId) {
           endpoint = `/api/admin/vendor-bookings/${vendorId}`;
         } else {
           throw new Error("Unauthorized access or missing vendor ID");
@@ -63,11 +62,15 @@ const HotelBookings = () => {
       cancelled: { text: "Cancelled", class: "bg-red-100 text-red-800" },
     };
 
-    const currentStatus = statusMap[status?.toLowerCase()] || 
-                         { text: "Unknown", class: "bg-gray-100 text-gray-800" };
+    const currentStatus = statusMap[status?.toLowerCase()] || {
+      text: "Unknown",
+      class: "bg-gray-100 text-gray-800",
+    };
 
     return (
-      <span className={`px-3 uppercase py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${currentStatus.class}`}>
+      <span
+        className={`px-3 uppercase py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${currentStatus.class}`}
+      >
         {currentStatus.text}
       </span>
     );
@@ -105,9 +108,11 @@ const HotelBookings = () => {
                 <th className="px-6 py-3 border-b text-center">Hotel Name</th>
                 <th className="px-6 py-3 border-b text-center">Room Type</th>
                 <th className="px-6 py-3 border-b text-center">Arrival Date</th>
-                <th className="px-6 py-3 border-b text-center">Departure Date</th>
+                <th className="px-6 py-3 border-b text-center">
+                  Departure Date
+                </th>
                 <th className="px-6 py-3 border-b text-center">Status</th>
-                {userRole === 'admin' && (
+                {userRole === "admin" && (
                   <th className="px-6 py-3 border-b text-center">Details</th>
                 )}
               </tr>
@@ -141,7 +146,7 @@ const HotelBookings = () => {
                   <td className="px-6 py-4 border-b border-gray-200 text-center">
                     {renderStatusBadge(booking.reservationStatus)}
                   </td>
-                  {userRole === 'admin' && (
+                  {userRole === "admin" && (
                     <td className="px-6 py-4 border-b border-gray-200 text-center">
                       <button
                         onClick={() => handleBookingClick(booking)}
