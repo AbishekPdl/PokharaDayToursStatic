@@ -145,7 +145,7 @@ const AllVendorHotelsDisplay = ({reloadTrigger}) => {
                               {hotel.hotelName}
                             </h4>
                             <span className="font-medium text-orange-600 text-lg">
-                              Price: ${hotel.hotelPrice}
+                              Price: Rs. {hotel.hotelPrice}
                             </span>
                           </div>
 

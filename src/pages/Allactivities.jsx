@@ -75,7 +75,7 @@ export default function allActivities() {
                   {/* Price */}
                   <div className="absolute top-4 right-4 bg-white/90 px-4 py-2 rounded-full shadow-lg transform translate-x-8 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500">
                     <span className="font-bold text-blue-600">
-                      ${act.activitiesPrice.toFixed(2)}
+                      Rs. {act.activitiesPrice.toFixed(2)}
                     </span>
                     <span className="text-sm text-gray-600">
                       {" "}

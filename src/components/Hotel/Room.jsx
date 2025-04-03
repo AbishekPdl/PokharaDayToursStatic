@@ -195,7 +195,7 @@ const Room = () => {
                 <div className="mt-auto">
                   <div className="flex justify-between items-center mb-4 transition-transform duration-300 group-hover:scale-105">
                     <div className="text-sm text-gray-500">Starting from</div>
-                    <div className="text-xl font-bold text-accent">${hotel.hotelPrice}</div>
+                    <div className="text-xl font-bold text-accent">Rs. {hotel.hotelPrice}</div>
                   </div>
 
                   <motion.div

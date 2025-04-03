@@ -635,7 +635,7 @@ const BookingForm = ({
                     <p className=" text-blue-500 font-bold">{title}</p>
                     <div className="flex justify-between items-center">
                       <span className="text-gray-600">Price per person:</span>
-                      <span className="font-semibold">${price}</span>
+                      <span className="font-semibold">Rs. {price}</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-gray-600">Duration:</span>
@@ -655,7 +655,7 @@ const BookingForm = ({
                     <div className="flex justify-between font-bold text-lg">
                       <span>Total Price:</span>
                       <span className="text-blue-600">
-                        ${(price * formData.guests).toFixed(2)}
+                        Rs. {(price * formData.guests).toFixed(2)}
                       </span>
                     </div>
                   </div>

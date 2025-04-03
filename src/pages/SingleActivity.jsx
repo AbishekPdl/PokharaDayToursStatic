@@ -19,8 +19,7 @@ import {
   FaChevronUp,
   FaArrowRight,
   FaMapMarkedAlt,
-  FaExclamationTriangle,
-  FaDollarSign,
+  FaExclamationTriangle
 } from "react-icons/fa";
 import { LuPackage2 } from "react-icons/lu";
 import { FiMap } from "react-icons/fi";
@@ -599,7 +598,6 @@ export default function SingleActivities() {
                   Price per Person:{" "}
                   <span className="font-bold text-4xl pt-3 text-blue-600 flex">
                     {" "}
-                    <FaDollarSign className="text-red-500 " />
                     {singleActivities.activitiesPrice}
                   </span>
                 </p>

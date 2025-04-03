@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { MdDashboard, MdOutlineCancel } from "react-icons/md";
-import { AiOutlinePieChart } from "react-icons/ai";
 import {
   FaBus,
   FaHotel,
@@ -10,6 +9,7 @@ import {
   FaChevronDown,
   FaListAlt,
   FaPlusSquare,
+  FaUserAlt
 } from "react-icons/fa";
 import SuperContextProvider, {
   StateContext,
@@ -330,7 +330,7 @@ const Sidebar = () => {
                   backgroundColor: isActive ? currentColor : "",
                 })}
               >
-                <FaHotel />
+                <FaUserAlt />
                 <span>Details</span>
               </NavLink>
 

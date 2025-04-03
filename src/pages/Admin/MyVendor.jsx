@@ -20,6 +20,8 @@ const MyVendor = () => {
   const [updateFormData, setUpdateFormData] = useState({
     vendorName: "",
     vendorEmail: "",
+    address:"",
+    contact:"",
     vendorType: "",
     vendorActive: "",
   });
@@ -32,7 +34,7 @@ const MyVendor = () => {
             "Content-Type": "application/json",
           },
         });
-
+        console.log(response);
         // Filter out super_admin vendors
         const filteredVendors = response.data.filter(
           (v) => v.vendorType !== "super_admin"
@@ -214,6 +216,8 @@ const MyVendor = () => {
                         setUpdateFormData({
                           vendorName: ven.vendorName,
                           vendorEmail: ven.vendorEmail,
+                          address: ven.address,
+                          contact: ven.contact,
                           vendorType: ven.vendorType,
                           vendorActive: ven.active,
                         });

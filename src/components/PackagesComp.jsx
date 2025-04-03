@@ -105,7 +105,7 @@ export default function PackagesComp() {
                     </div>
                   </div>
                   <p className="price">
-                    ${pkg.packagePrice}
+                    Rs {pkg.packagePrice}
                     <span>/ per person</span>
                   </p>
                   <Link to={`all-packages/${pkg.packageId}`}>

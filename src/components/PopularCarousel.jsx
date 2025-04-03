@@ -169,7 +169,7 @@ const PopularCarousel = () => {
                                       group-hover:opacity-100 transition-all duration-500"
                         >
                           <span className="font-bold text-blue-600">
-                            ${act.activitiesPrice.toFixed(2)}
+                            Rs. {act.activitiesPrice.toFixed(2)}
                           </span>
                           <span className="text-sm text-gray-600">
                             {" "}

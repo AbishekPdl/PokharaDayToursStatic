@@ -8,7 +8,6 @@ import AddRoomTypes from "../../components/Hotel/AddRoomTypes";
 import EditRoomTypes from "../../components/Hotel/EditRoomTypes";
 import HotelRoomTypesTable from "../../components/Hotel/HotelRoomTypesTable";
 import api from "../../api/api";
-import { set } from "react-hook-form";
 
 const RoomTypes = () => {
   const [showAddRoomType, setShowAddRoomType] = useState(false);

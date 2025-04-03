@@ -161,7 +161,7 @@ const HotelBookingDetails = ({ booking, onClose, setUpdateFormData, updateFormDa
         </div>
         <div className="bg-white p-5 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md hover:translate-y-1">
           <p className="text-sm text-gray-500 mb-2">Total Amount</p>
-          <p className="font-medium text-gray-900 text-lg">${booking.amount}</p>
+          <p className="font-medium text-gray-900 text-lg">RS. {booking.amount}</p>
         </div>
       </div>
 
