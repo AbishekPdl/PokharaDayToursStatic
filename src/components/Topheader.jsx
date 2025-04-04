@@ -1,30 +1,14 @@
-import { React } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { React } from "react";
+import { Link, useLocation } from "react-router-dom";
 
-import { 
-  Phone, 
-  Search, 
-  Menu, 
-  X, 
-} from 'lucide-react'
-import Footer from './Footer';
-import { FaFacebook, FaTwitter, FaYoutube } from 'react-icons/fa';
-import logo from '/images/w.png'
+import { Phone, Search, Menu, X } from "lucide-react";
+import Footer from "./Footer";
+import { FaFacebook, FaTwitter, FaYoutube } from "react-icons/fa";
+import logo from "/images/w.png";
 
 function Topheader() {
   const location = useLocation();
-  console.log(location.pathname)
-
-  const handleAboutClick = (e) => {
-    e.preventDefault();
-    const footer = document.getElementById('footer-contact');
-    if (footer) {
-      footer.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'end' 
-      });
-    }
-  };
+  console.log(location.pathname);
 
   return (
     <>
@@ -45,7 +29,7 @@ function Topheader() {
             </a>
 
             <a href="/" className="logo">
-              <img src={logo} className='w-[250px]' alt="Pokahra logo" />
+              <img src={logo} className="w-[250px]" alt="Pokahra logo" />
             </a>
 
             <div className="header-btn-group">
@@ -53,7 +37,11 @@ function Topheader() {
                 <Search size={20} />
               </button>
 
-              <button className="nav-open-btn" aria-label="Open Menu" data-nav-open-btn>
+              <button
+                className="nav-open-btn"
+                aria-label="Open Menu"
+                data-nav-open-btn
+              >
                 <Menu size={24} />
               </button>
             </div>
@@ -88,7 +76,11 @@ function Topheader() {
                   <img src="./images/home/logo-blue.svg" alt="Tourly logo" />
                 </a>
 
-                <button className="nav-close-btn" aria-label="Close Menu" data-nav-close-btn>
+                <button
+                  className="nav-close-btn"
+                  aria-label="Close Menu"
+                  data-nav-close-btn
+                >
                   <X size={24} />
                 </button>
               </div>
@@ -100,11 +92,19 @@ function Topheader() {
                     className={`
                       uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
                       relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
-                      ${location.pathname === "/" ? "text-[hsl(214,57%,51%)]" : ""}
+                      ${
+                        location.pathname === "/"
+                          ? "text-[hsl(214,57%,51%)]"
+                          : ""
+                      }
                       after:content-[''] after:absolute after:left-0 after:bottom-2 
                       after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
                       hover:after:w-[50px]
-                      ${location.pathname === "/" ? "after:w-[50px] text-[hsl(214,57%,51%)]" : ""}
+                      ${
+                        location.pathname === "/"
+                          ? "after:w-[50px] text-[hsl(214,57%,51%)]"
+                          : ""
+                      }
                     `}
                     data-nav-link
                   >
@@ -118,11 +118,19 @@ function Topheader() {
                     className={`
                       uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
                       relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
-                      ${location.pathname === "/all-activities" ? "text-[hsl(214,57%,51%)]" : ""}
+                      ${
+                        location.pathname === "/all-activities"
+                          ? "text-[hsl(214,57%,51%)]"
+                          : ""
+                      }
                       after:content-[''] after:absolute after:left-0 after:bottom-2 
                       after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
                       hover:after:w-[80px]
-                      ${location.pathname === "/all-activities" ? "after:w-[80px]" : ""}
+                      ${
+                        location.pathname === "/all-activities"
+                          ? "after:w-[80px]"
+                          : ""
+                      }
                     `}
                     data-nav-link
                   >
@@ -136,11 +144,19 @@ function Topheader() {
                     className={`
                       uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
                       relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
-                      ${location.pathname === "/all-packages" ? "text-[hsl(214,57%,51%)]" : ""}
+                      ${
+                        location.pathname === "/all-packages"
+                          ? "text-[hsl(214,57%,51%)]"
+                          : ""
+                      }
                       after:content-[''] after:absolute after:left-0 after:bottom-2 
                       after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
                       hover:after:w-[80px]
-                      ${location.pathname === "/all-packages" ? "after:w-[80px]" : ""}
+                      ${
+                        location.pathname === "/all-packages"
+                          ? "after:w-[80px]"
+                          : ""
+                      }
                     `}
                     data-nav-link
                   >
@@ -154,7 +170,11 @@ function Topheader() {
                     className={`
                       uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
                       relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
-                      ${location.pathname === "/hotel" ? "text-[hsl(214,57%,51%)]" : ""}
+                      ${
+                        location.pathname === "/hotel"
+                          ? "text-[hsl(214,57%,51%)]"
+                          : ""
+                      }
                       after:content-[''] after:absolute after:left-0 after:bottom-2 
                       after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
                       hover:after:w-[50px]
@@ -168,15 +188,23 @@ function Topheader() {
 
                 <li>
                   <Link
-                    onClick={handleAboutClick}
+                    to="/about-us"
                     className={`
                       uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
                       relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
-                      ${location.pathname === "/about-us" ? "text-[hsl(214,57%,51%)]" : ""}
+                      ${
+                        location.pathname === "/about-us"
+                          ? "text-[hsl(214,57%,51%)]"
+                          : ""
+                      }
                       after:content-[''] after:absolute after:left-0 after:bottom-2 
                       after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
                       hover:after:w-[80px]
-                      ${location.pathname === "/about-us" ? "after:w-[80px]" : ""}
+                      ${
+                        location.pathname === "/about-us"
+                          ? "after:w-[80px]"
+                          : ""
+                      }
                     `}
                     data-nav-link
                   >
@@ -186,15 +214,32 @@ function Topheader() {
 
                 <li>
                   <Link
-                    to="/contact-us"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const footer = document.getElementById("footer-contact");
+                      if (footer) {
+                        footer.scrollIntoView({
+                          behavior: "smooth",
+                          block: "end",
+                        });
+                      }
+                    }}
                     className={`
                       uppercase px-5 py-[15px] font-tertiary text-[20px] text-white 
                       relative transition-all duration-300 hover:text-[hsl(214,57%,51%)]
-                      ${location.pathname === "/contact-us" ? "text-[hsl(214,57%,51%)]" : ""}
+                      ${
+                        location.pathname === "/contact-us"
+                          ? "text-[hsl(214,57%,51%)]"
+                          : ""
+                      }
                       after:content-[''] after:absolute after:left-0 after:bottom-2 
                       after:w-0 after:h-0.5 after:bg-[hsl(214,57%,51%)] after:transition-all after:duration-300
                       hover:after:w-[80px]
-                      ${location.pathname === "/contact-us" ? "after:w-[80px]" : ""}
+                      ${
+                        location.pathname === "/contact-us"
+                          ? "after:w-[80px]"
+                          : ""
+                      }
                     `}
                     data-nav-link
                   >
@@ -207,7 +252,7 @@ function Topheader() {
         </div>
       </header>
     </>
-  )
+  );
 }
 
-export default Topheader
+export default Topheader;
