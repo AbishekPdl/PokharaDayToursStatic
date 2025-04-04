@@ -256,28 +256,6 @@ function Travel() {
                     memories that will last a lifetime!
                   </motion.p>
 
-                  <motion.div
-                    variants={itemVariants}
-                    className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
-                  >
-                    <button className="px-8 py-4 bg-white text-blue-700 rounded-lg font-semibold shadow-lg hover:bg-opacity-90 transition duration-300 flex items-center justify-center">
-                      <span>Contact Us</span>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 ml-2"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M14 5l7 7m0 0l-7 7m7-7H3"
-                        />
-                      </svg>
-                    </button>
-                  </motion.div>
                 </div>
 
                 {/* Right Column */}
