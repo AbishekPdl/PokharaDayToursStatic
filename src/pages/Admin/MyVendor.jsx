@@ -37,7 +37,7 @@ const MyVendor = () => {
         console.log(response);
         // Filter out super_admin vendors
         const filteredVendors = response.data.filter(
-          (v) => v.vendorType !== "super_admin"
+          (v) => v.vendorType !== "super-admin"
         );
         setVendor(filteredVendors);
 
