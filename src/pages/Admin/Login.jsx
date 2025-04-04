@@ -39,15 +39,23 @@ function Login() {
         setLoginEmail("");
         setLoginPassword("");
       } else {
-        // If login failed but server responded
-        toast.error("Invalid email or password");
+        if (response.data.message === "Your account is inactive. Please contact administrator.") {
+          toast.error("Account inactive. Please contact administrator.");
+        } else {
+          toast.error("Invalid email or password");
+        }
       }
     } catch(err) {
       console.error("Login error details:", err);
       
       if (err.response) {
         console.log("Error response data:", err.response.data);
-        toast.error("Invalid email or password");
+        // Check for inactive account message in error response
+        if (err.response.data.message === "Your account is inactive. Please contact administrator.") {
+          toast.error("Account inactive. Please contact administrator.");
+        } else {
+          toast.error("Invalid email or password");
+        }
       } else if (err.request) {
         toast.error("Server not responding. Please try again later.");
       } else {
@@ -57,7 +65,6 @@ function Login() {
       setIsLoading(false);
     }
   }
-
   const redirctHome = () => {
     navigate("/");
   };
