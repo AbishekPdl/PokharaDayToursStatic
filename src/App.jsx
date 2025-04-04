@@ -14,7 +14,7 @@ import SingleHotelDetails from "./pages/Hotel/SingleHotelDetails";
 import Login from "./pages/Admin/Login";
 import SuperContextProvider from "./contexts/SuperContextProvider";
 import Unauthorized from "./pages/Unauthorized";
-import { DashBoard, Packages, Pie } from "./pages/Admin";
+import { DashBoard, Packages} from "./pages/Admin";
 import Activities from "./pages/Admin/Activities";
 import Bookings from "./pages/Admin/Bookings";
 import MyVendor from "./pages/Admin/MyVendor";
