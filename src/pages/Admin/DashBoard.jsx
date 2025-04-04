@@ -5,7 +5,6 @@ import { MdPending, MdCheckCircle, MdCancel } from "react-icons/md";
 import { StateContext } from "../../contexts/SuperContextProvider";
 import { useContext } from "react";
 import { Header } from "../../components/Admin";
-import { Loading } from "../../components/Admin";
 import api from "../../api/api";
 import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
@@ -49,11 +48,6 @@ const DashBoard = () => {
     fetchHotelStats();
   }, []);
 
-  // if(pageReload) {
-  //   return(
-  //     <Loading />
-  //   )
-  // }
 
   if (loading) {
     return (
@@ -147,7 +141,7 @@ const DashBoard = () => {
   const dashboardCards = [
     {
       icon: <FcMoneyTransfer size={30} />,
-      amount: `$${stats?.totalRevenue?.toLocaleString() || 0}`,
+      amount: `Rs. ${stats?.totalRevenue?.toLocaleString() || 0}`,
       percentage: "",
       pcColor: "text-green-500",
       title: "Total Revenue",
@@ -155,7 +149,7 @@ const DashBoard = () => {
     },
     {
       icon: <FcSalesPerformance size={30} />,
-      amount: `$${stats?.currentMonthRevenue?.toLocaleString() || 0}`,
+      amount: `Rs. ${stats?.currentMonthRevenue?.toLocaleString() || 0}`,
       percentage: percentageDisplay,
       pcColor,
       title: "Monthly Revenue",
@@ -174,7 +168,7 @@ const DashBoard = () => {
   const hotelDashboardCards = [
     {
       icon: <FaMoneyBillAlt size={30} className="text-green-500" />,
-      amount: `$${hotelStats?.totalHotelRevenue?.toLocaleString() || 0}`,
+      amount: `Rs. ${hotelStats?.totalHotelRevenue?.toLocaleString() || 0}`,
       percentage: "",
       pcColor: "text-green-500",
       title: "Total Hotel Revenue",
@@ -182,7 +176,7 @@ const DashBoard = () => {
     },
     {
       icon: <FcSalesPerformance size={30} />,
-      amount: `$${hotelStats?.currentMonthHotelRevenue?.toLocaleString() || 0}`,
+      amount: `Rs. ${hotelStats?.currentMonthHotelRevenue?.toLocaleString() || 0}`,
       percentage: hotelPercentageDisplay,
       pcColor: hotelPcColor,
       title: "Monthly Hotel Revenue",
@@ -306,7 +300,7 @@ const DashBoard = () => {
                     Previous Month
                   </p>
                   <p className="text-2xl font-semibold dark:text-white">
-                    ${stats?.previousMonthRevenue?.toLocaleString() || 0}
+                    Rs. {stats?.previousMonthRevenue?.toLocaleString() || 0}
                   </p>
                 </div>
                 <div className="text-right">
@@ -325,7 +319,7 @@ const DashBoard = () => {
                     Current Month
                   </p>
                   <p className="text-2xl font-semibold dark:text-white">
-                    ${stats?.currentMonthRevenue?.toLocaleString() || 0}
+                    Rs. {stats?.currentMonthRevenue?.toLocaleString() || 0}
                   </p>
                 </div>
                 <div className="text-right">
@@ -470,7 +464,7 @@ const DashBoard = () => {
                   Previous Month
                 </p>
                 <p className="text-2xl font-semibold dark:text-white">
-                  ${hotelStats?.previousMonthHotelRevenue?.toLocaleString() || 0}
+                  Rs. {hotelStats?.previousMonthHotelRevenue?.toLocaleString() || 0}
                 </p>
               </div>
               <div className="text-right">
@@ -489,7 +483,7 @@ const DashBoard = () => {
                   Current Month
                 </p>
                 <p className="text-2xl font-semibold dark:text-white">
-                  ${hotelStats?.currentMonthHotelRevenue?.toLocaleString() || 0}
+                  Rs. {hotelStats?.currentMonthHotelRevenue?.toLocaleString() || 0}
                 </p>
               </div>
               <div className="text-right">
@@ -525,7 +519,7 @@ const DashBoard = () => {
                     <Tooltip />
                     <Legend />
                     <Line yAxisId="left" type="monotone" dataKey="bookings" stroke="#8884d8" activeDot={{ r: 8 }} name="Bookings" />
-                    <Line yAxisId="right" type="monotone" dataKey="revenue" stroke="#82ca9d" name="Revenue ($)" />
+                    <Line yAxisId="right" type="monotone" dataKey="revenue" stroke="#82ca9d" name="Revenue (Rs)" />
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
