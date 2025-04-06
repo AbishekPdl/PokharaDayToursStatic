@@ -36,6 +36,7 @@ const DashBoard = () => {
           "/api/super-admin/hotel-dashboard-stats"
         );
         setHotelStats(response.data);
+        console.log(response);
         console.log("Hotel stats:", response.data);
       } catch (error) {
         setError("Error fetching bookings");
