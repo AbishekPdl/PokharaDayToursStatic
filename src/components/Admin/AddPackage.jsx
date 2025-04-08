@@ -18,10 +18,10 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
 
   const handleChange = (e) => {
     const { name, value, type, files } = e.target;
-  
+    
     setFormData((prevState) => ({
       ...prevState,
-      [name]: type === "file" ? files[0] : value,
+      [name]: type === "file" ? (files.length > 0 ? files[0] : null) : value,
     }));
   };
 
@@ -29,7 +29,7 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
   const handleQuilChange = (value, name) => {
     setFormData(prev => ({
       ...prev,
-      [name]: value || '' // Ensure we never set undefined
+      [name]: value || '' 
     }));
   };
 
@@ -57,7 +57,8 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
     if (formData.tour_image_url instanceof File) {
       formDataToSend.append("file", formData.tour_image_url);
     } else {
-      console.error("No valid file selected");
+      console.error("No valid file selected, Please Selecet the file");
+      toast.error("No valid file selected, Please Selecet the file")
       return;
     }
 
@@ -248,7 +249,6 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
               id="imageUrl"
               name="tour_image_url"
               onChange={handleChange}
-              required
               className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
             />
           </div>

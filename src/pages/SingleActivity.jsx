@@ -598,7 +598,7 @@ export default function SingleActivities() {
                   Price per Person:{" "}
                   <span className="font-bold text-4xl pt-3 text-blue-600 flex">
                     {" "}
-                    {singleActivities.activitiesPrice}
+                    Rs{singleActivities.activitiesPrice}
                   </span>
                 </p>
                 <p className="text-lg text-gray-700 font-medium mt-3 bg-blue-100 px-3 py-2 rounded-lg">
