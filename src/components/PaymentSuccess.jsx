@@ -151,7 +151,7 @@ const PaymentSuccess = () => {
             </span>
           </motion.div>
 
-          {/* Transaction Details - Compact Version */}
+          {/* Transaction Details */}
           <motion.div variants={itemVariants} className="mb-6">
             <h3 className="text-md font-bold mb-3 flex items-center text-gray-700">
               <FaTicketAlt className="text-blue-600 mr-2" />
@@ -187,7 +187,7 @@ const PaymentSuccess = () => {
             </div>
           </motion.div>
 
-          {/* Next Steps - More Compact */}
+          {/* Next Steps*/}
           <motion.div
             variants={itemVariants}
             className="bg-green-50 p-4 rounded-md border-l-3 border-green-500 flex mb-6"
@@ -214,7 +214,7 @@ const PaymentSuccess = () => {
             </Link>
           </motion.div>
 
-          {/* Footer - Simplified */}
+          {/* Footer*/}
           <motion.div
             variants={itemVariants}
             className="p-6 bg-gray-50 border-t border-gray-200 text-center text-sm text-gray-600"
