@@ -239,7 +239,7 @@ const BookingForm = ({
     if (!formData.lastName.trim()) newErrors.lastName = "Last name is required";
     if (!emailRegex.test(formData.email))
       newErrors.email = "Invalid email address";
-    if (formData.guests < 1 || formData.guests > 800)
+    if (formData.guests < 1 || formData.guests > 10)
       newErrors.guests = "Number of guests must be between 1-10";
     if (!formData.arrivalDate)
       newErrors.arrivalDate = "Arrival date is required";
@@ -266,13 +266,13 @@ const BookingForm = ({
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
-
+    
     setIsSubmitting(true);
     try {
       const totalPrice = price * formData.guests;
       const transaction_uuid = uuidv4();
       const product_code = "EPAYTEST";
-      const secret = "8gBm/:&EnhH.1/q"; // Note: In production, handle this securely on backend
+      const secret = "8gBm/:&EnhH.1/q";
 
       const signature = generateSignature(
         totalPrice,
@@ -365,14 +365,14 @@ const BookingForm = ({
     return () => {
       document.body.style.overflow = "auto";
     };
-  }, [showBookingForm]);
+  }, [showBookingForm, setFormData]);
 
   return (
     <div
       className={`fixed inset-0 z-50 flex items-center justify-center transition-all duration-300 ${
         showBookingForm ? "opacity-100 visible" : "opacity-0 invisible"
       }`}
-      onClick={(e) => e.target === e.currentTarget && onclose()}
+      onClick={(e) => e.target === e.currentTarget && setShowBookingForm(false)}
       style={{
         backdropFilter: showBookingForm ? "blur(5px)" : "blur(0px)",
         WebkitBackdropFilter: showBookingForm ? "blur(5px)" : "blur(0px)",
@@ -483,7 +483,7 @@ const BookingForm = ({
                       type="number"
                       name="guests"
                       min="1"
-                      max="50"
+                      max="10"
                       placeholder="Number of Guests"
                       value={formData.guests}
                       onChange={handleChange}
