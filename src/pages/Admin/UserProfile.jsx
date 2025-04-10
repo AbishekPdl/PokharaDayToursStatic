@@ -132,20 +132,7 @@ const UserProfilePage = () => {
                       className="w-full p-2 border rounded-md bg-white"
                     />
                   </div>
-                  <div>
-                    <label className="text-sm text-gray-500" htmlFor="vendorEmail">Email</label>
-                    <div className="relative">
-                      <input
-                        type="email"
-                        id="vendorEmail"
-                        name="vendorEmail"
-                        value={userDetails.vendorEmail}
-                        onChange={handleChange}
-                        className="w-full p-2 pl-8 border rounded-md bg-white"
-                      />
-                      <MdEmail className="text-blue-500 absolute left-2 top-1/2 transform -translate-y-1/2" />
-                    </div>
-                  </div>
+   
                   <div>
                     <label className="text-sm text-gray-500" htmlFor="contact">Contact</label>
                     <input
