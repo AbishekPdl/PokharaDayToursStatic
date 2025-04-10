@@ -16,7 +16,7 @@ import { itemVariants, formVariants } from "../varient";
 import { MdClose } from "react-icons/md";
 import CryptoJS from "crypto-js";
 import { v4 as uuidv4 } from "uuid";
-import  { StateContext } from "../contexts/SuperContextProvider";
+import { StateContext } from "../contexts/SuperContextProvider";
 const BookingForm = ({
   showBookingForm,
   setShowBookingForm,
@@ -369,12 +369,15 @@ const BookingForm = ({
 
   return (
     <div
-      className={`fixed top-0 left-0 w-full h-full ${
-        showBookingForm ? "scale-100" : "scale-0"
-      } 
-      flex items-center justify-center transition-all duration-300 z-50 `}
-      onClick={(e) => {
-        e.target === e.currentTarget && onclose();
+      className={`fixed inset-0 z-50 flex items-center justify-center transition-all duration-300 ${
+        showBookingForm ? "opacity-100 visible" : "opacity-0 invisible"
+      }`}
+      onClick={(e) => e.target === e.currentTarget && onclose()}
+      style={{
+        backdropFilter: showBookingForm ? "blur(5px)" : "blur(0px)",
+        WebkitBackdropFilter: showBookingForm ? "blur(5px)" : "blur(0px)",
+        backgroundColor: showBookingForm ? "rgba(0, 0, 0, 0.2)" : "transparent",
+        pointerEvents: showBookingForm ? "auto" : "none",
       }}
     >
       <motion.div
