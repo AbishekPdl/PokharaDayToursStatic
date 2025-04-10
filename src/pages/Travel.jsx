@@ -10,6 +10,8 @@ import {
 } from "../varient";
 import PopularCarousel from "../components/PopularCarousel";
 import PackagesComp from "../components/PackagesComp";
+import ChatBot from "../GeminiChatbot/ChatBox";
+
 
 function Travel() {
   const { scrollYProgress } = useScroll();
@@ -304,6 +306,7 @@ function Travel() {
             </motion.div>
           </section>
         </article>
+        <ChatBot/>
       </main>
     </>
   );
