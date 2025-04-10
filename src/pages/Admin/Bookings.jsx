@@ -59,7 +59,7 @@ const Bookings = () => {
               <th className="px-6 py-3 border-b text-center">Booking Name</th>
               <th className="px-6 py-3 border-b text-center">Program Name</th>
               <th className="px-6 py-3 border-b text-center">Arrival Date</th>
-              <th className="px-6 py-3 border-b text-center">Payemnt Status</th>
+              <th className="px-6 py-3 border-b text-center">Payment Status</th>
               <th className="px-6 py-3 border-b text-center">Actvity Status</th>
               <th className="px-6 py-3 border-b text-center">Details</th>
             </tr>
