@@ -598,7 +598,7 @@ export default function SingleActivities() {
                   Price per Person:{" "}
                   <span className="font-bold text-4xl pt-3 text-blue-600 flex">
                     {" "}
-                    Rs{singleActivities.activitiesPrice}
+                    Rs {singleActivities.activitiesPrice}
                   </span>
                 </p>
                 <p className="text-lg text-gray-700 font-medium mt-3 bg-blue-100 px-3 py-2 rounded-lg">
@@ -628,7 +628,9 @@ export default function SingleActivities() {
               >
                 Confirm & Book Now
               </button>
-              <BookingForm
+
+            </div>
+            <BookingForm
                 setShowBookingForm={setShowBookingForm}
                 showBookingForm={showBookingForm}
                 id={bookingFormData.activitiesId}
@@ -636,7 +638,6 @@ export default function SingleActivities() {
                 title={bookingFormData.activitiesTitle}
                 duration={bookingFormData.activitiesDuration}
               />
-            </div>
           </motion.div>
         </div>
       </div>
