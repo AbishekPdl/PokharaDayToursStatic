@@ -144,7 +144,7 @@ const HotelRoomTypesTable = ({ roomTypes, setUpdateFormData, setShowEditRoomType
                       <td className="px-6 py-3 text-center font-medium text-gray-800">
                         <div className="flex items-center justify-center gap-2">
                           <FaMoneyBillWave className="text-green-600" />
-                          ${roomType.roomPrice}
+                        Rs{roomType.roomPrice}
                         </div>
                       </td>
                       <td className="px-6 py-3 text-center font-medium text-gray-800">
