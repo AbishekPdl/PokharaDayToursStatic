@@ -143,7 +143,6 @@ const VendorHotels = () => {
                     <th className="px-6 py-3 border-b text-center">
                       Description
                     </th>
-                    <th className="px-6 py-3 border-b text-center">Price</th>
                     <th className="px-6 py-3 border-b text-center">Locaion</th>
                     <th className="px-6 py-3 border-b text-center">Contact</th>
                     <th className="px-6 py-3 border-b text-center">Image</th>
@@ -165,10 +164,7 @@ const VendorHotels = () => {
                         {venHotel.hotelName}
                       </td>
                       <td className="px-6 py-3 border-b text-center">
-                        {venHotel.hotelDescription}
-                      </td>
-                      <td className="px-6 py-3 border-b text-center">
-                        {venHotel.hotelPrice}
+                        {venHotel.hotelDescription.slice(0,80) + "..."}
                       </td>
                       <td className="px-6 py-3 border-b text-center">
                         {venHotel.hotelDestination}
