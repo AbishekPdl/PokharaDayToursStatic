@@ -193,11 +193,6 @@ const Room = () => {
 
                 {/* Price and Book Button */}
                 <div className="mt-auto">
-                  <div className="flex justify-between items-center mb-4 transition-transform duration-300 group-hover:scale-105">
-                    <div className="text-sm text-gray-500">Starting from</div>
-                    <div className="text-xl font-bold text-accent">Rs. {hotel.hotelPrice}</div>
-                  </div>
-
                   <motion.div
                     whileHover={{ scale: 1.03 }}
                     transition={{ type: "spring", stiffness: 400, damping: 10 }}
@@ -206,7 +201,7 @@ const Room = () => {
                       to={`/hotel/${hotel.hotelName}`}
                       className="relative block w-full py-3 px-4 bg-accent text-white text-center rounded-md font-medium overflow-hidden group-hover:shadow-md transition-all duration-300"
                     >
-                      <span className="relative z-10 group-hover:text-white transition-colors duration-300">Book Now</span>
+                      <span className="relative z-10 group-hover:text-white transition-colors duration-300">Reserve Now</span>
                       <span className="absolute inset-0 bg-gray-800 -translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></span>
                     </Link>
                   </motion.div>
