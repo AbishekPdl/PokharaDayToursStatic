@@ -39,6 +39,15 @@ export default function BookableHotelRoomTypes({ availableRoomTypes, hotel, star
       setSelectedRoom(roomTypeId);
     }
   };
+  if(availableRoomTypes.length===0){
+    return(
+      <div className="flex flex-col items-center justify-center h-64 w-full gap-5">
+      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500 "></div>
+      <p className="text-red-500 bg-red-50 px-4 py-3 rounded-lg"> No Rooms Available
+      </p>
+    </div>
+    )
+  }
 
   return (
     <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 sm:p-8 mb-8">
@@ -79,7 +88,7 @@ export default function BookableHotelRoomTypes({ availableRoomTypes, hotel, star
                   </div>
                   <div className="text-left sm:text-right w-full sm:w-auto">
                     <div className="text-2xl sm:text-3xl font-bold text-blue-600">
-                      ${roomType.roomPrice || 'N/A'}<span className="text-sm font-normal text-gray-600">/night</span>
+                      Rs. {roomType.roomPrice || 'N/A'}<span className="text-sm font-normal text-gray-600">/night</span>
                     </div>
                     <button 
                       onClick={() => toggleRoomDetails(roomType.roomTypeId)}
