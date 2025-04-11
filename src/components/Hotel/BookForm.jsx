@@ -18,8 +18,7 @@ const BookForm = ({hotelId, setAvailableRoomTypes, setEndDate, endDate, startDat
         departureDate:new Date(endDate).toISOString().split('T')[0],
         hotelId,
       });
-      setAvailableRoomTypes(response.data);
-    
+      setAvailableRoomTypes(response.data);  
       console.log("Availability response:", response.data);
     } catch (error) {
       console.error("Error checking availability:", error);
