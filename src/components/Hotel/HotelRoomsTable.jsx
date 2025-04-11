@@ -79,7 +79,6 @@ const HotelRoomsTable = ({ room, setUpdateFormData, setUpdateRoomId, setShowEdit
     },
     0
   );
-  console.log(groupedRooms)
   return (
     <div className="rounded-lg overflow-hidden shadow-lg border border-gray-200">
       {/* Summary Stats */}
