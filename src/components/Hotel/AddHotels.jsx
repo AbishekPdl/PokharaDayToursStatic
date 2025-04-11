@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api/api';
-// import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import {toast} from "react-toastify"
 import { MdClose } from 'react-icons/md';
@@ -11,7 +10,6 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
   const [formData, setFormData] = useState({
     hotel_name: '',
     hotel_description: '',
-    hotel_price: '',
     hotel_image_url: '',
     hotel_destination: '',
     hotel_contact: '',
@@ -27,23 +25,14 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
   };
 
 
-  const handleQuilChange = (value, name) => {
-    setFormData(prev => ({
-      ...prev,
-      [name]: value || '' // Ensure we never set undefined
-    }));
-  };
-
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
 
     const formDataToSend = new FormData();
     const hotelData = {
-      hotelName: formData.hotel_name,
+      hotelName: formData.hotel_name.trim(),
       hotelDescription: formData.hotel_description,
-      hotelPrice: formData.hotel_price,
       hotelDestination: formData.hotel_destination,
       hotelContact: formData.hotel_contact,
       vendor_id: user?.vendorId,
@@ -73,7 +62,6 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
         setFormData({
           hotel_name: '',
           hotel_description: '',
-          hotel_price: '',
           hotel_image_url: '',
           hotel_destination: '',
           hotel_contact: '',
@@ -152,45 +140,17 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
               {/* hotel  Description */}
           <div>
             <label htmlFor="hotelTitleDescription" className="block text-lg font-semibold text-gray-800">Hotel Desription:</label>
-            <input
-              type="text"
+            <textarea
+              rows={3}
               id="hotelDescription"
               name="hotel_description"
               value={formData.hotel_description}
               onChange={handleChange}
               required
-              className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
+              className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm resize-none focus:outline-none focus:ring-2 focus:ring-customCyan"
             />
           </div>
 
-
-          {/* Description */}
-          {/* <div>
-            <label htmlFor="description" className="block text-lg font-semibold text-gray-800"> Detail Description:</label>
-            <ReactQuill
-              id="description"
-              name="hotel_description"
-              value={formData.hotel_description ||''}
-              onChange={(value) => handleQuilChange(value, 'hotel_description')}
-              required
-              rows="4"
-              className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
-            />
-          </div> */}
-
-          {/* Price */}
-          <div>
-            <label htmlFor="price" className="block text-lg font-semibold text-gray-800">Price:</label>
-            <input
-              type="number"
-              id="price"
-              name="hotel_price"
-              value={formData.hotel_price}
-              onChange={handleChange}
-              required
-              className="mt-1 block w-full p-3 border border-gray-500 rounded-md bg-gray-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-customCyan"
-            />
-          </div>
 
           {/* Destination */}
           <div>
