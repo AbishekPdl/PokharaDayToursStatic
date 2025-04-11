@@ -11,11 +11,7 @@ import {
   Bath,
   Car,
   Utensils,
-  Users,
-  ArrowRight,
-  Check,
-  X,
-  ChevronDown,
+
 } from "lucide-react";
 import MainpageWrapper from "../../components/MainpageWrapper";
 import BookForm from "../../components/Hotel/BookForm";
@@ -72,6 +68,7 @@ const SingleHotelDetails = () => {
       fetchHotelData();
     }
   }, [name]);
+
 
   return (
     <MainpageWrapper>
@@ -211,7 +208,7 @@ const SingleHotelDetails = () => {
             </div>
           ) : (
             <>
-              {availableRoomTypes && availableRoomTypes.length > 0 ? (
+              { availableRoomTypes && availableRoomTypes.length >= 0 ? (
                 <BookableHotelRoomTypes
                   availableRoomTypes={availableRoomTypes}
                   hotel={hotel}
