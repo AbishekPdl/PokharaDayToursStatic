@@ -30,7 +30,7 @@ export default function HotelRoomTypes({ hotel }) {
         </button>
       </div>
 
-      <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">Available Rooms</h2>
+      <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">Our Rooms</h2>
       <div className="space-y-6">
         {hotel?.roomTypes?.map((roomType) => (
           <div
@@ -62,7 +62,7 @@ export default function HotelRoomTypes({ hotel }) {
                   </div>
                   <div className="text-left sm:text-right w-full sm:w-auto">
                     <div className="text-2xl sm:text-3xl font-bold text-blue-600">
-                      ${roomType.roomPrice || 'N/A'}
+                      Rs. {roomType.roomPrice || 'N/A'}
                       <span className="text-sm font-normal text-gray-600">/night</span>
                     </div>
                     <button
