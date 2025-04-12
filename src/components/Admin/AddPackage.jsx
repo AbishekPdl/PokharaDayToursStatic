@@ -155,7 +155,8 @@ const AddPackage = ({showAddPackage, setShowAddPackage, setReloadTrigger}) => {
               {/* Package title Description */}
           <div>
             <label htmlFor="packageTitleDescription" className="block text-lg font-semibold text-gray-800">Title Description:</label>
-            <input
+            <textarea
+            rows={3}
               type="text"
               id="packageTitleDescription"
               name="package_titleDescription"

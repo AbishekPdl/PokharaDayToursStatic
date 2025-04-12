@@ -29,7 +29,7 @@ const AdminDashBoard = () => {
         
         const response = await api.get(`/api/admin/hotel-dashboard-stats/${vendorId}`);
         setHotelStats(response.data);
-        console.log("Hotel stats:", response.data);
+        // console.log("Hotel stats:", response.data);
       } catch (error) {
         setError("Error fetching hotel stats");
         console.log(error);
@@ -129,7 +129,7 @@ const AdminDashBoard = () => {
     },
     {
       icon: <FaHotel size={30} className="text-blue-500" />,
-      amount: hotelStats?.totalRooms?.toLocaleString() || 0, // Assuming this field exists or replace with appropriate one
+      amount: hotelStats?.totalRooms?.toLocaleString() || 0, 
       percentage: "",
       pcColor: "text-green-500",
       title: "Total Rooms",

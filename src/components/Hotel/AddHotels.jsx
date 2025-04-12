@@ -70,7 +70,7 @@ const AddHotels = ({showAddHotel, setShowAddHotel, setReloadTrigger}) => {
 
     }catch(e){
       console.log(e);
-      toast.error("Faild to Add Activities try again later....."); 
+      toast.error("Faild to Add Hotel try again later....."); 
     }
     console.log(formData);
   };

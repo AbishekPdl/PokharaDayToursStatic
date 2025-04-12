@@ -154,7 +154,8 @@ const AddActivities = ({showAddActivities, setShowAddActivities , setReloadTrigg
               {/* activities title Description */}
           <div>
             <label htmlFor="activitiesTitleDescription" className="block text-lg font-semibold text-gray-800">Title Description:</label>
-            <input
+            <textarea
+            rows={4}
               type="text"
               id="activitiesTitleDescription"
               name="activities_titleDescription"
