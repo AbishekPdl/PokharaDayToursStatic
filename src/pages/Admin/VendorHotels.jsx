@@ -4,7 +4,7 @@ import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
 import { Plus } from "lucide-react";
 import AddHotels from "../../components/Hotel/AddHotels";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, Hotel } from "lucide-react";
 import EditHotels from "../../components/Hotel/EditHotels";
 import Confirm from "../../components/Confirm";
 import { toast } from "react-toastify";
@@ -33,7 +33,7 @@ const VendorHotels = () => {
   const user = JSON.parse(localStorage.getItem("user"));
   console.log(user.vendorId);
   const userRole = user.role;
-  console.log(userRole)
+  console.log(userRole);
 
   useEffect(() => {
     const fetchPackages = async () => {
@@ -99,11 +99,9 @@ const VendorHotels = () => {
     setSeLectedVendorHotelsId(hotelId);
   };
 
-
-
   // console.log(updateFormData);
 
-  if (userRole === 'admin') {
+  if (userRole === "admin") {
     return (
       <>
         {loading ? (
@@ -117,8 +115,17 @@ const VendorHotels = () => {
           </>
         ) : (
           <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
+            
             <div className="lg:pt-2 pt-20">
               <Header category="Dashboard" title="Hotels" />
+              <div className="flex items-center gap-2">
+                <div className="bg-orange-100 p-2 rounded-full">
+                  <Hotel size={16} className="text-orange-600" />
+                </div>
+                <div>
+                  <span className="text-l text-gray-500 flex gap-2 ">Total Hotels: <p className="font-semibold text-black"> {vendorHotels.length}</p></span>
+                </div>
+              </div>
               <button
                 className="px-4 py-2 flex items-center mx-1 mb-1 ml-auto bg-cyan-500 text-white rounded-md disabled:opacity-50 transition-all duration-300 hover:bg-cyan-700"
                 onClick={() => setShowAddHotel(true)}
@@ -126,14 +133,17 @@ const VendorHotels = () => {
                 <Plus className="mr-2" size={18} />
                 Add Hotel
               </button>
+              
             </div>
-  
+            
+
             <AddHotels
               showAddHotel={showAddHotel}
               setShowAddHotel={setShowAddHotel}
               setReloadTrigger={setReloadTrigger}
             />
-  
+            
+
             <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">
               <table className="min-w-full table-auto border-collapse">
                 <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white sticky top-0 w-full z-30">
@@ -164,7 +174,7 @@ const VendorHotels = () => {
                         {venHotel.hotelName}
                       </td>
                       <td className="px-6 py-3 border-b text-center">
-                        {venHotel.hotelDescription.slice(0,80) + "..."}
+                        {venHotel.hotelDescription.slice(0, 80) + "..."}
                       </td>
                       <td className="px-6 py-3 border-b text-center">
                         {venHotel.hotelDestination}
@@ -201,7 +211,7 @@ const VendorHotels = () => {
                           >
                             <Pencil size={18} />
                           </button>
-  
+
                           <EditHotels
                             showEditHotel={showEditHotel}
                             setShowEditHotel={setShowEditHotel}
@@ -210,7 +220,7 @@ const VendorHotels = () => {
                             setFormData={setUpdateFormData}
                             setReloadTrigger={setReloadTrigger}
                           />
-  
+
                           {/* Delete Button */}
                           <button
                             onClick={() => handleDelete(venHotel.hotelId)}
@@ -218,7 +228,7 @@ const VendorHotels = () => {
                           >
                             <Trash2 size={18} />
                           </button>
-  
+
                           {showConfirm && (
                             <Confirm
                               confirmId={seLectedVendorHotelsId}
@@ -243,7 +253,7 @@ const VendorHotels = () => {
   }
   return (
     <>
-        <AllVendorHotelsDisplay reloadTrigger={reloadTrigger} />
+      <AllVendorHotelsDisplay reloadTrigger={reloadTrigger} />
     </>
   );
 };
