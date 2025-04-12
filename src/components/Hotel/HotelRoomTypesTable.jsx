@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Pencil, Trash2, ChevronDown, ChevronRight, Hotel, Bed, DoorClosed } from 'lucide-react';
+import { Pencil, Trash2, ChevronDown, ChevronRight, Hotel, Bed} from 'lucide-react';
 import { FaMoneyBillWave } from 'react-icons/fa';
 
 const HotelRoomTypesTable = ({ roomTypes, setUpdateFormData, setShowEditRoomType, setUpdateRoomTypeId, handleDelete, setShowConfirm}) => {
