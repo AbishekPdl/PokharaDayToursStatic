@@ -14,7 +14,7 @@ import SingleHotelDetails from "./pages/Hotel/SingleHotelDetails";
 import Login from "./pages/Admin/Login";
 import SuperContextProvider from "./contexts/SuperContextProvider";
 import Unauthorized from "./pages/Unauthorized";
-import { DashBoard, Packages} from "./pages/Admin";
+import { DashBoard, Packages } from "./pages/Admin";
 import Activities from "./pages/Admin/Activities";
 import Bookings from "./pages/Admin/Bookings";
 import MyVendor from "./pages/Admin/MyVendor";
@@ -26,6 +26,7 @@ import AdminWrapper from "./components/Admin/AdminWrapper";
 import PrivateRoot from "./components/PrivateRoot";
 import ReverseAuth from "./pages/Admin/ReverseAuth";
 import { UserProfile } from "./components/Admin";
+import PageNotFound from "./pages/PageNotFound";
 function App() {
   return (
     <SuperContextProvider>
@@ -71,7 +72,7 @@ function App() {
                 </AdminWrapper>
               }
             />
-            
+
             <Route
               path="/admin/hotel-booking"
               element={
@@ -144,6 +145,8 @@ function App() {
               }
             />
           </Route>
+          {/* Catch-All Route for Unmatched Paths */}
+          <Route path="*" element={<PageNotFound/>} />
         </Routes>
       </BrowserRouter>
     </SuperContextProvider>
