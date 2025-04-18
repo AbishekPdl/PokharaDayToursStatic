@@ -231,6 +231,10 @@ body { background: var(--white); }
   background: var(--gunmetal);
 }
 
+.nav-high-z {
+  z-index: 999 !important;
+}
+
 .header-top .container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -308,7 +312,7 @@ body { background: var(--white); }
   visibility: hidden;
   pointer-events: none;
   transition: 0.15s ease-in;
-  z-index: 3;
+  z-index: 20;
 }
 
 .navbar.active {
@@ -394,52 +398,6 @@ body { background: var(--white); }
   align-items: center;
   gap: 10px;
 }
-
-
-
-
-
-/*-----------------------------------*\
- * #TOUR SEARCH
-\*-----------------------------------*/
-
-.tour-search {
-  background: var(--bright-navy-blue);
-  padding-block: var(--section-padding);
-}
-
-.tour-search-form .input-label {
-  color: var(--white);
-  font-size: var(--fs-4);
-  margin-left: 20px;
-  margin-bottom: 10px;
-}
-
-.tour-search-form .input-field {
-  background: var(--white);
-  padding: 10px 15px;
-  font-size: var(--fs-5);
-  border-radius: 50px;
-}
-
-.tour-search-form .input-field::placeholder { color: var(--spanish-gray); }
-
-.tour-search-form .input-field::-webkit-datetime-edit {
-  color: var(--spanish-gray);
-  text-transform: uppercase;
-}
-
-.tour-search-form .input-wrapper { margin-bottom: 15px; }
-
-.tour-search .btn {
-  width: 100%;
-  --border-width: 1px;
-  font-weight: var(--fw-600);
-  margin-top: 35px;
-}
-
-
-
 
 
 /*-----------------------------------*\
