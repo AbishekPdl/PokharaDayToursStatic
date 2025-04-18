@@ -41,9 +41,7 @@ const SingleHotelDetails = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState("description");
-  const [selectedRoom, setSelectedRoom] = useState(null);
   const [showAmenityDetails, setShowAmenityDetails] = useState(null);
-  const [showReservationForm, setShowReservationForm] = useState(false);
   const [availableRoomTypes, setAvailableRoomTypes] = useState(null);
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
@@ -157,7 +155,7 @@ const SingleHotelDetails = () => {
               {activeTab === "description" && (
                 <div className="animate-fadeIn">
                   <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">
-                    About this hotel
+                    About {hotel?.hotelName}
                   </h2>
                   <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
                     {hotel?.hotelDescription ||

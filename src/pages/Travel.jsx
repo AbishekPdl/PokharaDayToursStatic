@@ -111,7 +111,7 @@ function Travel() {
               animate={popularInView ? "show" : "hidden"}
               className="container"
             >
-              <p className="font-tertiary uppercase text-[20px] tracking-[6px] section-subtitle font-bold">
+              <p className="font-tertiary uppercase text-[20px] tracking-[6px] section-subtitle font-bold ">
                 Explore New Horizons
               </p>
               <motion.h2
