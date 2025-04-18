@@ -177,7 +177,7 @@ const ChatBot = () => {
   };
 
   return (
-    <div className="fixed bottom-[64px] right-[13.5px] z-50">
+    <div className="fixed bottom-[20px] sm:bottom-[64px] right-[13.5px] z-40 ">
       {/* Chat toggle button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
@@ -220,8 +220,8 @@ const ChatBot = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2 }}
-            className="absolute bottom-16 right-0 w-96 bg-white rounded-lg shadow-2xl overflow-hidden flex flex-col"
-            style={{ height: "620px", maxHeight: "60vh" }}
+            className="absolute bottom-16 right-0 sm:w-96 w-[350px] bg-white rounded-lg shadow-2xl overflow-hidden flex flex-col "
+            style={{ height: "620px", maxHeight: "70vh" }}
           >
             {/* Header */}
             <div className="bg-white border-b border-gray-200 p-4 flex items-center justify-between">
@@ -275,7 +275,7 @@ const ChatBot = () => {
             {/* Chat messages */}
             <div
               ref={chatRef}
-              className="flex-grow overflow-y-auto p-4 space-y-4 bg-gray-50"
+              className="flex-grow overflow-y-auto p-4 space-y-4 bg-gray-50 "
             >
               {messages.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center">
