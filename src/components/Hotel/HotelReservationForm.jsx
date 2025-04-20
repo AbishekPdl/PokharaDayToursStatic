@@ -487,12 +487,22 @@ const HotelReservationForm = ({ showReservationForm, setShowReservationForm, for
 
                 {/* Contact Information */}
                 <div className="pt-4 border-t border-gray-200">
-                  <p className="text-sm text-gray-600 flex items-center gap-2">
-                    <FaEnvelope className="text-blue-600" /> Need help or Send cancellation requests? Contact us at<br />
-                    <a href="mailto:support@adventure.com" className="text-blue-600 hover:underline">
+                  <p className="text-sm text-gray-600">
+                    📩 Need help or Send cancellation requests? Contact us at
+                    <br />
+                    <a
+                      href="mailto:support@adventure.com"
+                      className="text-blue-600 hover:underline"
+                    >
                       support@adventure.com
-                    </a> or call 
-                    <a href="tel:+977980710000" className="text-blue-600 hover:underline"> +977980710000</a>
+                    </a>
+                    or call
+                    <a
+                      href="tel:+977980710000"
+                      className="text-blue-600 hover:underline"
+                    >
+                      +977980710000
+                    </a>
                   </p>
                 </div>
               </motion.div>
