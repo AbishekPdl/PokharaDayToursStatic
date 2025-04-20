@@ -665,7 +665,7 @@ const BookingForm = ({
                 </div>
 
                 {/* Important Notes with Cancellation Policy */}
-                <div className="space-y-4 bg-gradient-to-br from-red-50 to-white p-5 rounded-lg border-l-4 border-red-500 shadow-md mt-6 mb-6">
+                <div className="space-y-4 bg-gradient-to-br from-red-50 to-white p-5 rounded-lg border-l-4 shadow-md mt-6 mb-6">
                   <h4 className="text-lg font-bold flex items-center ">
                     <FaExclamationTriangle className="text-yellow-600 mr-2" />
                     Important Notes
@@ -711,13 +711,12 @@ const BookingForm = ({
                       className="text-blue-600 hover:underline"
                     >
                       support@adventure.com
-                    </a>{" "}
+                    </a>
                     or call
                     <a
                       href="tel:+977980710000"
                       className="text-blue-600 hover:underline"
                     >
-                      {" "}
                       +977980710000
                     </a>
                   </p>
