@@ -75,13 +75,10 @@ function AddVendor({ showAddVendor, setShowAddVendor, setReloadTrigger }) {
   const [showPassword, setShowPassword] = useState(false);
   const [showOtpModal, setShowOtpModal] = useState(false);
   const [registeredEmail, setRegisteredEmail] = useState("");
-  const [isOtp, setIsOtp] = useState(true);
-  const [otpExpiryTime, setOtpExpiryTime] = useState(null);
-
+  const [otpExpiryTime, setOtpExpiryTime] = useState(null)
   const [isResendingOtp, setIsResendingOtp] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
 
-  // Form handling with react-hook-form and zod
   const {
     control,
     handleSubmit,
@@ -252,7 +249,7 @@ function AddVendor({ showAddVendor, setShowAddVendor, setReloadTrigger }) {
       toast.success("New OTP sent to your email");
 
       // Set new expiry time (5 minutes from now)
-      const expiryTime = new Date().getTime() + 5 * 60 * 1000;
+      const expiryTime = new Date().getTime() + 2 * 60 * 1000;
       setOtpExpiryTime(expiryTime);
 
       // Set cooldown for resend button (60 seconds)
@@ -766,11 +763,6 @@ function AddVendor({ showAddVendor, setShowAddVendor, setReloadTrigger }) {
           duration-300 
           ${showOtpModal ? "visible" : "invisible"}
         `}
-        onClick={
-          showOtpModal
-            ? (e) => e.target === e.currentTarget && handleCloseAll()
-            : undefined
-        }
         style={{
           backdropFilter: showOtpModal ? "blur(5px)" : "blur(0px)",
           pointerEvents: showOtpModal ? "auto" : "none",
