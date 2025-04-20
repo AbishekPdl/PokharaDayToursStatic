@@ -10,8 +10,8 @@ export default function PrivateRoot({roles}) {
   const ourRoles = JSON.parse(userString);
   const location = useLocation();
   
-  console.log("Expected roles:", roles);
-  console.log("User info:", ourRoles);
+  // console.log("Expected roles:", roles);
+  // console.log("User info:", ourRoles);
   
   if (pageReload) {
     return (
@@ -31,7 +31,6 @@ export default function PrivateRoot({roles}) {
     return <Navigate to="/admin/login" state={{ from: location }} />;
   }
   
-  // Convert roles to array if it's not already
   const rolesArray = Array.isArray(roles) ? roles : [roles];
   
   // Debug the actual comparison
@@ -41,7 +40,6 @@ export default function PrivateRoot({roles}) {
   const hasPermission = rolesArray.includes(userRole);
   console.log("Has permission:", hasPermission);
   
-  // Check if user has the required role
   if (!hasPermission) {
     return <Navigate to="/unauthorized" />;
   }
