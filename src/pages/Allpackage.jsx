@@ -19,8 +19,8 @@ export default function Allpackage() {
         if (!response.data || response.data.length === 0) {
           throw new Error("No packages found.");
         }
-
-        setAllPackages(response.data);
+        const shuffledPackages = [...response.data].sort(() => Math.random() - 0.5);
+        setAllPackages(shuffledPackages);
       } catch (error) {
         setError(error.message || "Error fetching packages");
       } finally {
