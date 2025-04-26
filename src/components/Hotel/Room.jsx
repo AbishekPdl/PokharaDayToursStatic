@@ -14,8 +14,9 @@ const Room = () => {
     const fetchHotels = async () => {
       try {
         const response = await axios.get("http://localhost:8086/api/public/all-hotels");
-        setAllVendorsHotel(response.data);
-        console.log(response.data);
+        const shuffledHotels = [...response.data].sort(()=>Math.random ()-0.5);
+        setAllVendorsHotel(shuffledHotels);
+        // console.log(response.data);
       } catch (error) {
         console.log(error);
         setError(true);
