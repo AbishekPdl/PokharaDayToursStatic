@@ -184,8 +184,8 @@ function AddVendor({ showAddVendor, setShowAddVendor, setReloadTrigger }) {
       // Save email for OTP verification
       setRegisteredEmail(data.email);
 
-      // Set OTP expiry time (5 minutes from now)
-      const expiryTime = new Date().getTime() + 5 * 60 * 1000;
+      // Set OTP expiry time (2 minutes from now)
+      const expiryTime = new Date().getTime() + 2 * 60 * 1000;
       setOtpExpiryTime(expiryTime);
 
       // Success handling
@@ -248,7 +248,7 @@ function AddVendor({ showAddVendor, setShowAddVendor, setReloadTrigger }) {
       // Success handling
       toast.success("New OTP sent to your email");
 
-      // Set new expiry time (5 minutes from now)
+      // Set new expiry time (2 minutes from now)
       const expiryTime = new Date().getTime() + 2 * 60 * 1000;
       setOtpExpiryTime(expiryTime);
 
