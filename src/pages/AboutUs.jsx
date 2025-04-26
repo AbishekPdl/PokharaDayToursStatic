@@ -14,7 +14,6 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-// Import animation variants
 import {
   fadeIn,
   staggerContainer,
@@ -71,36 +70,34 @@ export default function AboutUs() {
   return (
     <MainpageWrapper>
       {/* Hero Banner Section */}
-      <motion.div
-        variants={blurVariants}
-        initial="hidden"
-        animate="visible"
-        className="w-full h-96 bg-cover bg-center relative flex items-center justify-center"
-        style={{ backgroundImage: "url(/images/aboutus.jpg)" }}
-      >
-        <div className="absolute inset-0 bg-black/40"></div>
-        <div className="relative z-10 text-center text-white px-4 max-w-3xl">
-          <motion.h1
-            variants={fadeIn("up", 0.2)}
-            initial="hidden"
-            animate="show"
-            className="text-5xl font-bold mb-4 mt-20"
-          >
-            About Pokhara Day Tours
-          </motion.h1>
-          <motion.p
-            variants={fadeIn("up", 0.4)}
-            initial="hidden"
-            animate="show"
-            className="text-xl"
-          >
-            Your gateway to authentic experiences in the heart of Nepal's most
-            beautiful region
-          </motion.p>
-        </div>
-      </motion.div>
-
-    
+      <div 
+  className="relative w-full h-96 bg-cover bg-center before:absolute before:inset-0 before:w-full before:h-full before:bg-black/50" 
+  style={{ backgroundImage: "url(/images/aboutus.jpg)" }}
+>  
+  <div className="relative h-full z-1">
+    <div className="flex items-center justify-center h-full">
+      <div className="text-center text-white px-4 max-w-3xl">
+        <motion.h1
+          variants={fadeIn("up", 0.2)}
+          initial="hidden"
+          animate="show"
+          className="text-5xl font-bold mb-4 mt-20"
+        >
+          About Pokhara Day Tours
+        </motion.h1>
+        <motion.p
+          variants={fadeIn("up", 0.4)}
+          initial="hidden"
+          animate="show"
+          className="text-xl"
+        >
+          Your gateway to authentic experiences in the heart of Nepal's most
+          beautiful region
+        </motion.p>
+      </div>
+    </div>
+  </div>
+</div>
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <motion.div
@@ -670,8 +667,6 @@ export default function AboutUs() {
           </motion.div>
         </div>
       </section>
-
-
     </MainpageWrapper>
   );
 }
