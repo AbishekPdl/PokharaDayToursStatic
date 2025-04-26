@@ -20,8 +20,8 @@ export default function allActivities() {
         if (!response.data || response.data.length === 0) {
           throw new Error("No packages found.");
         }
-
-        setAllActivitiess(response.data);
+        const shuffledActivities = [...response.data].sort(() => Math.random() - 0.5);
+        setAllActivitiess(shuffledActivities);
       } catch (error) {
         setError(error.message || "Error fetching packages");
       } finally {
