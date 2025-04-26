@@ -27,6 +27,7 @@ import PrivateRoot from "./components/PrivateRoot";
 import ReverseAuth from "./pages/Admin/ReverseAuth";
 import { UserProfile } from "./components/Admin";
 import PageNotFound from "./pages/PageNotFound";
+import AboutUs from "./pages/AboutUs";
 function App() {
   return (
     <SuperContextProvider>
@@ -43,6 +44,7 @@ function App() {
           <Route path="/paymentfailure" element={<PaymentFailure />} />
           <Route path="/hotel/" element={<Hotel />} />
           <Route path="/hotel/:name" element={<SingleHotelDetails />} />
+          <Route path="/about-us" element={<AboutUs/>} />
           <Route path="/unauthorized" element={<Unauthorized />} />
 
           <Route
