@@ -247,6 +247,7 @@ const EditPackage = ({
               </label>
               <input
                 type="number"
+                min={1}
                 id="duration"
                 name="package_duration"
                 value={formData.package_duration}
