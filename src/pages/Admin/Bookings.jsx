@@ -7,12 +7,17 @@ import api from "../../api/api";
 const Bookings = () => {
   const [reloadTrigger, setReloadTrigger] = useState(false);
   const [bookings, setBookings] = useState([]);
+  const [filteredBookings, setFilteredBookings] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [updateFormData, setUpdateFormData] = useState({
     programStatus: "",
     programRemarks: "",
+  });
+  const [filters, setFilters] = useState({
+    arrivalDate: "",
+    programStatus: "all"
   });
 
   useEffect(() => {
@@ -21,7 +26,9 @@ const Bookings = () => {
         const response = await api.get(
           "/api/super-admin/program-booking"
         );
+        console.log(response.data);
         setBookings(response.data);
+        setFilteredBookings(response.data);
       } catch (error) {
         setError("Error fetching bookings");
         console.log(error);
@@ -32,6 +39,39 @@ const Bookings = () => {
 
     fetchPackages();
   }, [reloadTrigger]);
+
+  // Apply filters whenever filters or bookings change
+  useEffect(() => {
+    let results = [...bookings];
+    
+    // Filter by arrival date
+    if (filters.arrivalDate) {
+      results = results.filter(booking => booking.arrivalDate === filters.arrivalDate);
+    }
+    
+    // Filter by program status
+    if (filters.programStatus !== "all") {
+      const statusValue = filters.programStatus === "completed";
+      results = results.filter(booking => booking.programStatus === statusValue);
+    }
+    
+    setFilteredBookings(results);
+  }, [filters, bookings]);
+
+  const handleFilterChange = (e) => {
+    const { name, value } = e.target;
+    setFilters(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const clearFilters = () => {
+    setFilters({
+      arrivalDate: "",
+      programStatus: "all"
+    });
+  };
 
   if (loading) return <Loading />;
   if (error) {
@@ -51,6 +91,43 @@ const Bookings = () => {
         <Header category="Dashboard" title="Bookings" />
       </div>
 
+      {/* Filter Section */}
+      <div className="flex flex-col md:flex-row md:justify-end mb-6 gap-4">
+        <div className="flex items-center gap-2">
+          <label htmlFor="arrivalDate" className="text-gray-700 font-medium w-full">Arrival Date:</label>
+          <input
+            type="date"
+            id="arrivalDate"
+            name="arrivalDate"
+            value={filters.arrivalDate}
+            onChange={handleFilterChange}
+            className="px-3 py-2 border border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+          />
+        </div>
+        
+        <div className="flex items-center gap-2">
+          <label htmlFor="programStatus" className="text-gray-700 font-medium">Status:</label>
+          <select
+            id="programStatus"
+            name="programStatus"
+            value={filters.programStatus}
+            onChange={handleFilterChange}
+            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+          >
+            <option value="all">All</option>
+            <option value="completed">Completed</option>
+            <option value="pending">Pending</option>
+          </select>
+        </div>
+        
+        <button
+          onClick={clearFilters}
+          className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors"
+        >
+          Clear Filters
+        </button>
+      </div>
+
       <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">
         <table className="min-w-full table-auto border-collapse">
           <thead className="bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 text-white sticky top-0 w-full z-30">
@@ -60,12 +137,12 @@ const Bookings = () => {
               <th className="px-6 py-3 border-b text-center">Program Name</th>
               <th className="px-6 py-3 border-b text-center">Arrival Date</th>
               <th className="px-6 py-3 border-b text-center">Payment Status</th>
-              <th className="px-6 py-3 border-b text-center">Actvity Status</th>
+              <th className="px-6 py-3 border-b text-center">Activity Status</th>
               <th className="px-6 py-3 border-b text-center">Details</th>
             </tr>
           </thead>
           <tbody>
-            {bookings.map((booking, index) => (
+            {filteredBookings.map((booking, index) => (
               <tr
                 key={booking.bookingId}
                 className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${
@@ -135,6 +212,12 @@ const Bookings = () => {
         </table>
       </div>
 
+      {filteredBookings.length === 0 && (
+        <div className="text-center py-4 text-gray-500">
+          No bookings found matching the selected filters.
+        </div>
+      )}
+
       {selectedBooking && (
         <BookingDetails
           booking={selectedBooking}
@@ -147,5 +230,4 @@ const Bookings = () => {
     </div>
   );
 };
-
 export default Bookings;
