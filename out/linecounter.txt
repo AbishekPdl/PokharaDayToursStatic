@@ -1,0 +1,159 @@
+===============================================================================
+EXTENSION NAME : linecounter
+EXTENSION VERSION : 0.2.7
+-------------------------------------------------------------------------------
+count time : 2025-04-28 08:22:47
+count workspace : c:\Users\abish\Desktop\icp\3rd year\FYP\pokhara-day-tours
+total files : 135
+total code lines : 22678
+total comment lines : 449
+total blank lines : 1691
+
+    statistics
+   |      extension|     total code|  total comment|    total blank|percent|
+   -------------------------------------------------------------------------
+   |            .js|            337|             42|             29|    1.5|
+   |            .md|              5|              2|              3|  0.022|
+   |          .json|           6931|              0|             90|     31|
+   |           .css|           1173|            144|            442|    5.2|
+   |           .jsx|          14153|            245|           1119|     62|
+   |          .html|             27|              7|              1|   0.12|
+   |           .svg|             38|              0|              5|   0.17|
+   |               |             14|              9|              2|  0.062|
+   -------------------------------------------------------------------------
+.gitignore, code is 14, comment is 9, blank is 2.
+.vs\slnx.sqlite, it is a binary file.
+eslint.config.js, code is 37, comment is 0, blank is 1.
+index.html, code is 27, comment is 7, blank is 1.
+package-lock.json, code is 6869, comment is 0, blank is 90.
+package.json, code is 62, comment is 0, blank is 0.
+postcss.config.js, code is 6, comment is 0, blank is 0.
+public\images\aboutus.jpg, it is a binary file.
+public\images\Admin\profile.png, it is a binary file.
+public\images\bg4.png, it is a binary file.
+public\images\eLogo.png, it is a binary file.
+public\images\ff.jpeg, it is a binary file.
+public\images\founder.jpeg, it is a binary file.
+public\images\h2.jpg, it is a binary file.
+public\images\home\calogo.png, it is a binary file.
+public\images\home\gallery-1.jpg, it is a binary file.
+public\images\home\gallery-2.jpg, it is a binary file.
+public\images\home\gallery-3.jpg, it is a binary file.
+public\images\home\gallery-4.jpg, it is a binary file.
+public\images\home\gallery-5.jpg, it is a binary file.
+public\images\home\h.png, it is a binary file.
+public\images\home\image.svg, code is 37, comment is 0, blank is 5.
+public\images\hotel\rooms\1-lg.png, it is a binary file.
+public\images\hotel\rooms\1.png, it is a binary file.
+public\images\hotel\rooms\2-lg.png, it is a binary file.
+public\images\hotel\rooms\2.png, it is a binary file.
+public\images\hotel\rooms\3-lg.png, it is a binary file.
+public\images\hotel\rooms\3.png, it is a binary file.
+public\images\hotel\rooms\4-lg.png, it is a binary file.
+public\images\hotel\rooms\4.png, it is a binary file.
+public\images\hotel\rooms\5-lg.png, it is a binary file.
+public\images\hotel\rooms\5.png, it is a binary file.
+public\images\hotel\rooms\6-lg.png, it is a binary file.
+public\images\hotel\rooms\6.png, it is a binary file.
+public\images\hotel\rooms\7-lg.png, it is a binary file.
+public\images\hotel\rooms\7.png, it is a binary file.
+public\images\hotel\rooms\8-lg.png, it is a binary file.
+public\images\hotel\rooms\8.png, it is a binary file.
+public\images\hotel\rooms\room.jpg, it is a binary file.
+public\images\hotel\s1.jpg, it is a binary file.
+public\images\hotel\s2.jpg, it is a binary file.
+public\images\hotel\s3.jpg, it is a binary file.
+public\images\local.jpeg, it is a binary file.
+public\images\loginBow.svg, code is 1, comment is 0, blank is 0.
+public\images\logo.png, it is a binary file.
+public\images\person.jpeg, it is a binary file.
+public\images\sust.jpeg, it is a binary file.
+public\images\w.png, it is a binary file.
+README.md, code is 5, comment is 2, blank is 3.
+src\api\api.js, code is 16, comment is 41, blank is 11.
+src\App.css, code is 55, comment is 0, blank is 10.
+src\App.jsx, code is 152, comment is 0, blank is 6.
+src\assets\css\datepicker.css, code is 66, comment is 0, blank is 12.
+src\assets\css\login.css, code is 213, comment is 0, blank is 40.
+src\assets\css\popup.css, code is 48, comment is 5, blank is 6.
+src\assets\css\style.css, code is 788, comment is 139, blank is 372.
+src\components\Admin\AddActivities.jsx, code is 242, comment is 3, blank is 28.
+src\components\Admin\AddPackage.jsx, code is 240, comment is 2, blank is 31.
+src\components\Admin\AddVendor.jsx, code is 858, comment is 27, blank is 51.
+src\components\Admin\AdminWrapper.jsx, code is 55, comment is 0, blank is 5.
+src\components\Admin\BookingDetails.jsx, code is 226, comment is 0, blank is 12.
+src\components\Admin\Button.jsx, code is 14, comment is 0, blank is 2.
+src\components\Admin\EditActivities.jsx, code is 205, comment is 4, blank is 29.
+src\components\Admin\EditPackage.jsx, code is 269, comment is 4, blank is 22.
+src\components\Admin\EditVendor.jsx, code is 263, comment is 0, blank is 18.
+src\components\Admin\Header.jsx, code is 14, comment is 0, blank is 2.
+src\components\Admin\HotelBookingDetails.jsx, code is 239, comment is 0, blank is 14.
+src\components\Admin\index.jsx, code is 7, comment is 0, blank is 0.
+src\components\Admin\Loading.jsx, code is 16, comment is 0, blank is 2.
+src\components\Admin\Navbar.jsx, code is 64, comment is 0, blank is 9.
+src\components\Admin\Sidebar.jsx, code is 311, comment is 47, blank is 28.
+src\components\Admin\ThemeSettings.jsx, code is 75, comment is 0, blank is 7.
+src\components\BookingForm.jsx, code is 697, comment is 3, blank is 33.
+src\components\Confirm.jsx, code is 40, comment is 0, blank is 2.
+src\components\Footer.jsx, code is 178, comment is 0, blank is 8.
+src\components\Gototop.jsx, code is 28, comment is 1, blank is 6.
+src\components\Hotel\AddHotels.jsx, code is 187, comment is 2, blank is 24.
+src\components\Hotel\AddRoom.jsx, code is 194, comment is 4, blank is 19.
+src\components\Hotel\AddRoomTypes.jsx, code is 234, comment is 0, blank is 20.
+src\components\Hotel\AdultsDropdown.jsx, code is 28, comment is 0, blank is 8.
+src\components\Hotel\BookableHotelRoomTypes.jsx, code is 175, comment is 2, blank is 8.
+src\components\Hotel\BookForm.jsx, code is 63, comment is 0, blank is 7.
+src\components\Hotel\CheckIn.jsx, code is 26, comment is 0, blank is 6.
+src\components\Hotel\CheckOut.jsx, code is 25, comment is 0, blank is 5.
+src\components\Hotel\EditHotels.jsx, code is 151, comment is 2, blank is 22.
+src\components\Hotel\EditRooms.jsx, code is 154, comment is 3, blank is 15.
+src\components\Hotel\EditRoomTypes.jsx, code is 166, comment is 0, blank is 16.
+src\components\Hotel\HeroSlider.jsx, code is 54, comment is 0, blank is 4.
+src\components\Hotel\HotelReservationForm.jsx, code is 467, comment is 7, blank is 44.
+src\components\Hotel\HotelRoomsTable.jsx, code is 260, comment is 5, blank is 17.
+src\components\Hotel\HotelRoomTypes.jsx, code is 121, comment is 1, blank is 10.
+src\components\Hotel\HotelRoomTypesTable.jsx, code is 183, comment is 2, blank is 12.
+src\components\Hotel\Room.jsx, code is 202, comment is 3, blank is 15.
+src\components\MainpageWrapper.jsx, code is 20, comment is 0, blank is 2.
+src\components\PackagesComp.jsx, code is 52, comment is 1, blank is 4.
+src\components\PaymentFailure.jsx, code is 127, comment is 0, blank is 9.
+src\components\PaymentSuccess.jsx, code is 222, comment is 5, blank is 19.
+src\components\PopularCarousel.jsx, code is 221, comment is 5, blank is 22.
+src\components\PrivateRoot.jsx, code is 36, comment is 3, blank is 9.
+src\components\Topheader.jsx, code is 437, comment is 8, blank is 19.
+src\constants\data.js, code is 51, comment is 0, blank is 8.
+src\contexts\SuperContextProvider.jsx, code is 88, comment is 4, blank is 6.
+src\GeminiChatbot\ChatBox.jsx, code is 422, comment is 17, blank is 30.
+src\index.css, code is 3, comment is 0, blank is 2.
+src\main.jsx, code is 10, comment is 0, blank is 4.
+src\pages\AboutUs.jsx, code is 554, comment is 3, blank is 26.
+src\pages\Admin\Activities.jsx, code is 200, comment is 9, blank is 16.
+src\pages\Admin\AdminDashboard.jsx, code is 349, comment is 7, blank is 30.
+src\pages\Admin\AllVendorHotelsDisplay.jsx, code is 173, comment is 3, blank is 18.
+src\pages\Admin\Bookings.jsx, code is 143, comment is 0, blank is 8.
+src\pages\Admin\DashBoard.jsx, code is 12, comment is 0, blank is 2.
+src\pages\Admin\HotelBookings.jsx, code is 176, comment is 0, blank is 15.
+src\pages\Admin\index.jsx, code is 2, comment is 0, blank is 0.
+src\pages\Admin\Login.jsx, code is 175, comment is 1, blank is 14.
+src\pages\Admin\MyVendor.jsx, code is 232, comment is 2, blank is 16.
+src\pages\Admin\Package.jsx, code is 201, comment is 8, blank is 13.
+src\pages\Admin\ReverseAuth.jsx, code is 9, comment is 0, blank is 2.
+src\pages\Admin\SuperAdminDashBoard.jsx, code is 587, comment is 6, blank is 48.
+src\pages\Admin\UserProfile.jsx, code is 191, comment is 2, blank is 16.
+src\pages\Admin\VendorHotels.jsx, code is 239, comment is 2, blank is 21.
+src\pages\Allactivities.jsx, code is 113, comment is 1, blank is 8.
+src\pages\Allpackage.jsx, code is 111, comment is 1, blank is 6.
+src\pages\Home.jsx, code is 13, comment is 0, blank is 2.
+src\pages\Hotel\AllRooms.jsx, code is 147, comment is 0, blank is 17.
+src\pages\Hotel\Hotel.jsx, code is 14, comment is 0, blank is 1.
+src\pages\Hotel\RoomTypes.jsx, code is 150, comment is 0, blank is 15.
+src\pages\Hotel\SingleHotelDetails.jsx, code is 216, comment is 2, blank is 11.
+src\pages\PageNotFound.jsx, code is 19, comment is 0, blank is 2.
+src\pages\SingleActivity.jsx, code is 601, comment is 9, blank is 38.
+src\pages\SinglePackages.jsx, code is 600, comment is 9, blank is 40.
+src\pages\Travel.jsx, code is 244, comment is 1, blank is 20.
+src\pages\Unauthorized.jsx, code is 164, comment is 14, blank is 23.
+src\varient.js, code is 140, comment is 0, blank is 7.
+tailwind.config.js, code is 72, comment is 0, blank is 0.
+vite.config.js, code is 15, comment is 1, blank is 2.
+===============================================================================

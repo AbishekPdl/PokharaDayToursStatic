@@ -1,0 +1,909 @@
+{
+    "extension": "linecounter",
+    "version": "0.2.7",
+    "workspace": "c:\\Users\\abish\\Desktop\\icp\\3rd year\\FYP\\pokhara-day-tours",
+    "linecount": [
+        {
+            "version": "0.2.7",
+            "counttime": "2025-04-28 08:22:47",
+            "filesum": 135,
+            "codesum": 22678,
+            "commentsum": 449,
+            "blanksum": 1691,
+            "statistics": {
+                ".js": {
+                    "code": 337,
+                    "comment": 42,
+                    "blank": 29
+                },
+                ".md": {
+                    "code": 5,
+                    "comment": 2,
+                    "blank": 3
+                },
+                ".json": {
+                    "code": 6931,
+                    "comment": 0,
+                    "blank": 90
+                },
+                ".css": {
+                    "code": 1173,
+                    "comment": 144,
+                    "blank": 442
+                },
+                ".jsx": {
+                    "code": 14153,
+                    "comment": 245,
+                    "blank": 1119
+                },
+                ".html": {
+                    "code": 27,
+                    "comment": 7,
+                    "blank": 1
+                },
+                ".svg": {
+                    "code": 38,
+                    "comment": 0,
+                    "blank": 5
+                },
+                "": {
+                    "code": 14,
+                    "comment": 9,
+                    "blank": 2
+                }
+            },
+            "filelist": [
+                {
+                    "blank": 2,
+                    "code": 14,
+                    "comment": 9,
+                    "filename": ".gitignore"
+                },
+                {
+                    "filename": ".vs\\slnx.sqlite",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "blank": 1,
+                    "code": 37,
+                    "comment": 0,
+                    "filename": "eslint.config.js"
+                },
+                {
+                    "blank": 1,
+                    "code": 27,
+                    "comment": 7,
+                    "filename": "index.html"
+                },
+                {
+                    "blank": 90,
+                    "code": 6869,
+                    "comment": 0,
+                    "filename": "package-lock.json"
+                },
+                {
+                    "blank": 0,
+                    "code": 62,
+                    "comment": 0,
+                    "filename": "package.json"
+                },
+                {
+                    "blank": 0,
+                    "code": 6,
+                    "comment": 0,
+                    "filename": "postcss.config.js"
+                },
+                {
+                    "filename": "public\\images\\aboutus.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\Admin\\profile.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\bg4.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\eLogo.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\ff.jpeg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\founder.jpeg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\h2.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\home\\calogo.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\home\\gallery-1.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\home\\gallery-2.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\home\\gallery-3.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\home\\gallery-4.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\home\\gallery-5.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\home\\h.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "blank": 5,
+                    "code": 37,
+                    "comment": 0,
+                    "filename": "public\\images\\home\\image.svg"
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\1-lg.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\1.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\2-lg.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\2.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\3-lg.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\3.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\4-lg.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\4.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\5-lg.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\5.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\6-lg.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\6.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\7-lg.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\7.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\8-lg.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\8.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\rooms\\room.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\s1.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\s2.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\hotel\\s3.jpg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\local.jpeg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "blank": 0,
+                    "code": 1,
+                    "comment": 0,
+                    "filename": "public\\images\\loginBow.svg"
+                },
+                {
+                    "filename": "public\\images\\logo.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\person.jpeg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\sust.jpeg",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "filename": "public\\images\\w.png",
+                    "isbinaryfile": true,
+                    "blank": 0,
+                    "code": 0,
+                    "comment": 0
+                },
+                {
+                    "blank": 3,
+                    "code": 5,
+                    "comment": 2,
+                    "filename": "README.md"
+                },
+                {
+                    "blank": 11,
+                    "code": 16,
+                    "comment": 41,
+                    "filename": "src\\api\\api.js"
+                },
+                {
+                    "blank": 10,
+                    "code": 55,
+                    "comment": 0,
+                    "filename": "src\\App.css"
+                },
+                {
+                    "blank": 6,
+                    "code": 152,
+                    "comment": 0,
+                    "filename": "src\\App.jsx"
+                },
+                {
+                    "blank": 12,
+                    "code": 66,
+                    "comment": 0,
+                    "filename": "src\\assets\\css\\datepicker.css"
+                },
+                {
+                    "blank": 40,
+                    "code": 213,
+                    "comment": 0,
+                    "filename": "src\\assets\\css\\login.css"
+                },
+                {
+                    "blank": 6,
+                    "code": 48,
+                    "comment": 5,
+                    "filename": "src\\assets\\css\\popup.css"
+                },
+                {
+                    "blank": 372,
+                    "code": 788,
+                    "comment": 139,
+                    "filename": "src\\assets\\css\\style.css"
+                },
+                {
+                    "blank": 28,
+                    "code": 242,
+                    "comment": 3,
+                    "filename": "src\\components\\Admin\\AddActivities.jsx"
+                },
+                {
+                    "blank": 31,
+                    "code": 240,
+                    "comment": 2,
+                    "filename": "src\\components\\Admin\\AddPackage.jsx"
+                },
+                {
+                    "blank": 51,
+                    "code": 858,
+                    "comment": 27,
+                    "filename": "src\\components\\Admin\\AddVendor.jsx"
+                },
+                {
+                    "blank": 5,
+                    "code": 55,
+                    "comment": 0,
+                    "filename": "src\\components\\Admin\\AdminWrapper.jsx"
+                },
+                {
+                    "blank": 12,
+                    "code": 226,
+                    "comment": 0,
+                    "filename": "src\\components\\Admin\\BookingDetails.jsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 14,
+                    "comment": 0,
+                    "filename": "src\\components\\Admin\\Button.jsx"
+                },
+                {
+                    "blank": 29,
+                    "code": 205,
+                    "comment": 4,
+                    "filename": "src\\components\\Admin\\EditActivities.jsx"
+                },
+                {
+                    "blank": 22,
+                    "code": 269,
+                    "comment": 4,
+                    "filename": "src\\components\\Admin\\EditPackage.jsx"
+                },
+                {
+                    "blank": 18,
+                    "code": 263,
+                    "comment": 0,
+                    "filename": "src\\components\\Admin\\EditVendor.jsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 14,
+                    "comment": 0,
+                    "filename": "src\\components\\Admin\\Header.jsx"
+                },
+                {
+                    "blank": 14,
+                    "code": 239,
+                    "comment": 0,
+                    "filename": "src\\components\\Admin\\HotelBookingDetails.jsx"
+                },
+                {
+                    "blank": 0,
+                    "code": 7,
+                    "comment": 0,
+                    "filename": "src\\components\\Admin\\index.jsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 16,
+                    "comment": 0,
+                    "filename": "src\\components\\Admin\\Loading.jsx"
+                },
+                {
+                    "blank": 9,
+                    "code": 64,
+                    "comment": 0,
+                    "filename": "src\\components\\Admin\\Navbar.jsx"
+                },
+                {
+                    "blank": 28,
+                    "code": 311,
+                    "comment": 47,
+                    "filename": "src\\components\\Admin\\Sidebar.jsx"
+                },
+                {
+                    "blank": 7,
+                    "code": 75,
+                    "comment": 0,
+                    "filename": "src\\components\\Admin\\ThemeSettings.jsx"
+                },
+                {
+                    "blank": 33,
+                    "code": 697,
+                    "comment": 3,
+                    "filename": "src\\components\\BookingForm.jsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 40,
+                    "comment": 0,
+                    "filename": "src\\components\\Confirm.jsx"
+                },
+                {
+                    "blank": 8,
+                    "code": 178,
+                    "comment": 0,
+                    "filename": "src\\components\\Footer.jsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 28,
+                    "comment": 1,
+                    "filename": "src\\components\\Gototop.jsx"
+                },
+                {
+                    "blank": 24,
+                    "code": 187,
+                    "comment": 2,
+                    "filename": "src\\components\\Hotel\\AddHotels.jsx"
+                },
+                {
+                    "blank": 19,
+                    "code": 194,
+                    "comment": 4,
+                    "filename": "src\\components\\Hotel\\AddRoom.jsx"
+                },
+                {
+                    "blank": 20,
+                    "code": 234,
+                    "comment": 0,
+                    "filename": "src\\components\\Hotel\\AddRoomTypes.jsx"
+                },
+                {
+                    "blank": 8,
+                    "code": 28,
+                    "comment": 0,
+                    "filename": "src\\components\\Hotel\\AdultsDropdown.jsx"
+                },
+                {
+                    "blank": 8,
+                    "code": 175,
+                    "comment": 2,
+                    "filename": "src\\components\\Hotel\\BookableHotelRoomTypes.jsx"
+                },
+                {
+                    "blank": 7,
+                    "code": 63,
+                    "comment": 0,
+                    "filename": "src\\components\\Hotel\\BookForm.jsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 26,
+                    "comment": 0,
+                    "filename": "src\\components\\Hotel\\CheckIn.jsx"
+                },
+                {
+                    "blank": 5,
+                    "code": 25,
+                    "comment": 0,
+                    "filename": "src\\components\\Hotel\\CheckOut.jsx"
+                },
+                {
+                    "blank": 22,
+                    "code": 151,
+                    "comment": 2,
+                    "filename": "src\\components\\Hotel\\EditHotels.jsx"
+                },
+                {
+                    "blank": 15,
+                    "code": 154,
+                    "comment": 3,
+                    "filename": "src\\components\\Hotel\\EditRooms.jsx"
+                },
+                {
+                    "blank": 16,
+                    "code": 166,
+                    "comment": 0,
+                    "filename": "src\\components\\Hotel\\EditRoomTypes.jsx"
+                },
+                {
+                    "blank": 4,
+                    "code": 54,
+                    "comment": 0,
+                    "filename": "src\\components\\Hotel\\HeroSlider.jsx"
+                },
+                {
+                    "blank": 44,
+                    "code": 467,
+                    "comment": 7,
+                    "filename": "src\\components\\Hotel\\HotelReservationForm.jsx"
+                },
+                {
+                    "blank": 17,
+                    "code": 260,
+                    "comment": 5,
+                    "filename": "src\\components\\Hotel\\HotelRoomsTable.jsx"
+                },
+                {
+                    "blank": 10,
+                    "code": 121,
+                    "comment": 1,
+                    "filename": "src\\components\\Hotel\\HotelRoomTypes.jsx"
+                },
+                {
+                    "blank": 12,
+                    "code": 183,
+                    "comment": 2,
+                    "filename": "src\\components\\Hotel\\HotelRoomTypesTable.jsx"
+                },
+                {
+                    "blank": 15,
+                    "code": 202,
+                    "comment": 3,
+                    "filename": "src\\components\\Hotel\\Room.jsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 20,
+                    "comment": 0,
+                    "filename": "src\\components\\MainpageWrapper.jsx"
+                },
+                {
+                    "blank": 4,
+                    "code": 52,
+                    "comment": 1,
+                    "filename": "src\\components\\PackagesComp.jsx"
+                },
+                {
+                    "blank": 9,
+                    "code": 127,
+                    "comment": 0,
+                    "filename": "src\\components\\PaymentFailure.jsx"
+                },
+                {
+                    "blank": 19,
+                    "code": 222,
+                    "comment": 5,
+                    "filename": "src\\components\\PaymentSuccess.jsx"
+                },
+                {
+                    "blank": 22,
+                    "code": 221,
+                    "comment": 5,
+                    "filename": "src\\components\\PopularCarousel.jsx"
+                },
+                {
+                    "blank": 9,
+                    "code": 36,
+                    "comment": 3,
+                    "filename": "src\\components\\PrivateRoot.jsx"
+                },
+                {
+                    "blank": 19,
+                    "code": 437,
+                    "comment": 8,
+                    "filename": "src\\components\\Topheader.jsx"
+                },
+                {
+                    "blank": 8,
+                    "code": 51,
+                    "comment": 0,
+                    "filename": "src\\constants\\data.js"
+                },
+                {
+                    "blank": 6,
+                    "code": 88,
+                    "comment": 4,
+                    "filename": "src\\contexts\\SuperContextProvider.jsx"
+                },
+                {
+                    "blank": 30,
+                    "code": 422,
+                    "comment": 17,
+                    "filename": "src\\GeminiChatbot\\ChatBox.jsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 3,
+                    "comment": 0,
+                    "filename": "src\\index.css"
+                },
+                {
+                    "blank": 4,
+                    "code": 10,
+                    "comment": 0,
+                    "filename": "src\\main.jsx"
+                },
+                {
+                    "blank": 26,
+                    "code": 554,
+                    "comment": 3,
+                    "filename": "src\\pages\\AboutUs.jsx"
+                },
+                {
+                    "blank": 16,
+                    "code": 200,
+                    "comment": 9,
+                    "filename": "src\\pages\\Admin\\Activities.jsx"
+                },
+                {
+                    "blank": 30,
+                    "code": 349,
+                    "comment": 7,
+                    "filename": "src\\pages\\Admin\\AdminDashboard.jsx"
+                },
+                {
+                    "blank": 18,
+                    "code": 173,
+                    "comment": 3,
+                    "filename": "src\\pages\\Admin\\AllVendorHotelsDisplay.jsx"
+                },
+                {
+                    "blank": 8,
+                    "code": 143,
+                    "comment": 0,
+                    "filename": "src\\pages\\Admin\\Bookings.jsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 12,
+                    "comment": 0,
+                    "filename": "src\\pages\\Admin\\DashBoard.jsx"
+                },
+                {
+                    "blank": 15,
+                    "code": 176,
+                    "comment": 0,
+                    "filename": "src\\pages\\Admin\\HotelBookings.jsx"
+                },
+                {
+                    "blank": 0,
+                    "code": 2,
+                    "comment": 0,
+                    "filename": "src\\pages\\Admin\\index.jsx"
+                },
+                {
+                    "blank": 14,
+                    "code": 175,
+                    "comment": 1,
+                    "filename": "src\\pages\\Admin\\Login.jsx"
+                },
+                {
+                    "blank": 16,
+                    "code": 232,
+                    "comment": 2,
+                    "filename": "src\\pages\\Admin\\MyVendor.jsx"
+                },
+                {
+                    "blank": 13,
+                    "code": 201,
+                    "comment": 8,
+                    "filename": "src\\pages\\Admin\\Package.jsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 9,
+                    "comment": 0,
+                    "filename": "src\\pages\\Admin\\ReverseAuth.jsx"
+                },
+                {
+                    "blank": 48,
+                    "code": 587,
+                    "comment": 6,
+                    "filename": "src\\pages\\Admin\\SuperAdminDashBoard.jsx"
+                },
+                {
+                    "blank": 16,
+                    "code": 191,
+                    "comment": 2,
+                    "filename": "src\\pages\\Admin\\UserProfile.jsx"
+                },
+                {
+                    "blank": 21,
+                    "code": 239,
+                    "comment": 2,
+                    "filename": "src\\pages\\Admin\\VendorHotels.jsx"
+                },
+                {
+                    "blank": 8,
+                    "code": 113,
+                    "comment": 1,
+                    "filename": "src\\pages\\Allactivities.jsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 111,
+                    "comment": 1,
+                    "filename": "src\\pages\\Allpackage.jsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 13,
+                    "comment": 0,
+                    "filename": "src\\pages\\Home.jsx"
+                },
+                {
+                    "blank": 17,
+                    "code": 147,
+                    "comment": 0,
+                    "filename": "src\\pages\\Hotel\\AllRooms.jsx"
+                },
+                {
+                    "blank": 1,
+                    "code": 14,
+                    "comment": 0,
+                    "filename": "src\\pages\\Hotel\\Hotel.jsx"
+                },
+                {
+                    "blank": 15,
+                    "code": 150,
+                    "comment": 0,
+                    "filename": "src\\pages\\Hotel\\RoomTypes.jsx"
+                },
+                {
+                    "blank": 11,
+                    "code": 216,
+                    "comment": 2,
+                    "filename": "src\\pages\\Hotel\\SingleHotelDetails.jsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 19,
+                    "comment": 0,
+                    "filename": "src\\pages\\PageNotFound.jsx"
+                },
+                {
+                    "blank": 38,
+                    "code": 601,
+                    "comment": 9,
+                    "filename": "src\\pages\\SingleActivity.jsx"
+                },
+                {
+                    "blank": 40,
+                    "code": 600,
+                    "comment": 9,
+                    "filename": "src\\pages\\SinglePackages.jsx"
+                },
+                {
+                    "blank": 20,
+                    "code": 244,
+                    "comment": 1,
+                    "filename": "src\\pages\\Travel.jsx"
+                },
+                {
+                    "blank": 23,
+                    "code": 164,
+                    "comment": 14,
+                    "filename": "src\\pages\\Unauthorized.jsx"
+                },
+                {
+                    "blank": 7,
+                    "code": 140,
+                    "comment": 0,
+                    "filename": "src\\varient.js"
+                },
+                {
+                    "blank": 0,
+                    "code": 72,
+                    "comment": 0,
+                    "filename": "tailwind.config.js"
+                },
+                {
+                    "blank": 2,
+                    "code": 15,
+                    "comment": 1,
+                    "filename": "vite.config.js"
+                }
+            ]
+        }
+    ]
+}
