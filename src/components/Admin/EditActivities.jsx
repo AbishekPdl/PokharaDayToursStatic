@@ -194,6 +194,7 @@ const EditActivities = ({ showEditActivities, setShowEditActivities, activitiesI
             <label htmlFor="duration" className="block text-lg font-semibold text-gray-800">Duration (Days):</label>
             <input
               type="number"
+              min={1}
               id="duration"
               name="activities_duration"
               value={formData.activities_duration}
