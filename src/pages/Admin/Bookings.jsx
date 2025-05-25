@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { Header } from "../../components/Admin";
 import { Loading } from "../../components/Admin";
 import BookingDetails from "../../components/Admin/BookingDetails";
 import api from "../../api/api";
+
 const Bookings = () => {
   const [reloadTrigger, setReloadTrigger] = useState(false);
   const [bookings, setBookings] = useState([]);
@@ -15,17 +15,18 @@ const Bookings = () => {
     programStatus: "",
     programRemarks: "",
   });
+
+  // Filter states
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [filters, setFilters] = useState({
     arrivalDate: "",
-    programStatus: "all"
+    programStatus: "all",
   });
 
   useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const response = await api.get(
-          "/api/super-admin/program-booking"
-        );
+        const response = await api.get("/api/super-admin/program-booking");
         console.log(response.data);
         setBookings(response.data);
         setFilteredBookings(response.data);
@@ -43,33 +44,37 @@ const Bookings = () => {
   // Apply filters whenever filters or bookings change
   useEffect(() => {
     let results = [...bookings];
-    
+
     // Filter by arrival date
     if (filters.arrivalDate) {
-      results = results.filter(booking => booking.arrivalDate === filters.arrivalDate);
+      results = results.filter(
+        (booking) => booking.arrivalDate === filters.arrivalDate
+      );
     }
-    
+
     // Filter by program status
     if (filters.programStatus !== "all") {
       const statusValue = filters.programStatus === "completed";
-      results = results.filter(booking => booking.programStatus === statusValue);
+      results = results.filter(
+        (booking) => booking.programStatus === statusValue
+      );
     }
-    
+
     setFilteredBookings(results);
   }, [filters, bookings]);
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
-    setFilters(prev => ({
+    setFilters((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
-  const clearFilters = () => {
+  const resetFilters = () => {
     setFilters({
       arrivalDate: "",
-      programStatus: "all"
+      programStatus: "all",
     });
   };
 
@@ -87,46 +92,86 @@ const Bookings = () => {
 
   return (
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
-      <div className="lg:pt-2 pt-20">
+      <div className="lg:pt-2 pt-20 flex justify-between items-center">
         <Header category="Dashboard" title="Bookings" />
+
+        <div className="relative">
+          <button
+            onClick={() => setIsFilterOpen(!isFilterOpen)}
+            className="bg-orange-500 hover:bg-orange-600 text-white py-2 px-4 rounded-lg flex items-center"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5 mr-2"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+              />
+            </svg>
+            Filter
+          </button>
+
+          {isFilterOpen && (
+            <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg z-50 p-4 border border-gray-200">
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Status
+                </label>
+                <select
+                  name="programStatus"
+                  value={filters.programStatus}
+                  onChange={handleFilterChange}
+                  className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none focus:border-orange-500"
+                >
+                  <option value="all">All</option>
+                  <option value="completed">Completed</option>
+                  <option value="pending">Pending</option>
+                </select>
+              </div>
+
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Arrival Date
+                </label>
+                <input
+                  type="date"
+                  name="arrivalDate"
+                  value={filters.arrivalDate}
+                  onChange={handleFilterChange}
+                  className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none focus:border-orange-500"
+                />
+              </div>
+
+              <div className="flex justify-between">
+                <button
+                  onClick={() => setIsFilterOpen(false)}
+                  className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg"
+                >
+                  Close
+                </button>
+                <button
+                  onClick={resetFilters}
+                  className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-lg"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Filter Section */}
-      <div className="flex flex-col md:flex-row md:justify-end mb-6 gap-4">
-        <div className="flex items-center gap-2">
-          <label htmlFor="arrivalDate" className="text-gray-700 font-medium w-full">Arrival Date:</label>
-          <input
-            type="date"
-            id="arrivalDate"
-            name="arrivalDate"
-            value={filters.arrivalDate}
-            onChange={handleFilterChange}
-            className="px-3 py-2 border border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
-          />
+      {filteredBookings.length > 0 && (
+        <div className="my-4 flex justify-end text-sm text-gray-600">
+          <span>{filteredBookings.length} bookings found</span>
         </div>
-        
-        <div className="flex items-center gap-2">
-          <label htmlFor="programStatus" className="text-gray-700 font-medium">Status:</label>
-          <select
-            id="programStatus"
-            name="programStatus"
-            value={filters.programStatus}
-            onChange={handleFilterChange}
-            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
-          >
-            <option value="all">All</option>
-            <option value="completed">Completed</option>
-            <option value="pending">Pending</option>
-          </select>
-        </div>
-        
-        <button
-          onClick={clearFilters}
-          className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors"
-        >
-          Clear Filters
-        </button>
-      </div>
+      )}
 
       <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative custom-scrollbar">
         <table className="min-w-full table-auto border-collapse">
@@ -137,7 +182,9 @@ const Bookings = () => {
               <th className="px-6 py-3 border-b text-center">Program Name</th>
               <th className="px-6 py-3 border-b text-center">Arrival Date</th>
               <th className="px-6 py-3 border-b text-center">Payment Status</th>
-              <th className="px-6 py-3 border-b text-center">Activity Status</th>
+              <th className="px-6 py-3 border-b text-center">
+                Activity Status
+              </th>
               <th className="px-6 py-3 border-b text-center">Details</th>
             </tr>
           </thead>
@@ -230,4 +277,5 @@ const Bookings = () => {
     </div>
   );
 };
+
 export default Bookings;
