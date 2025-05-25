@@ -23,6 +23,7 @@ const SuperAdminDashBoard = () => {
         const response = await api.get(`/api/super-admin/super-admin-stats`);
         // console.log(response.data);
         setStats(response.data);
+        console.log("Dashboard",response.data)
       } catch (err) {
         console.error("Error fetching stats:", err);
         setError("Failed to load dashboard data");
@@ -39,8 +40,10 @@ const SuperAdminDashBoard = () => {
         );
         setHotelStats(response.data);
         console.log("Hotel stats:", response.data);
+        
       } catch (error) {
         setError("Error fetching bookings");
+
         console.log(error);
       } finally {
         setLoading(false);
@@ -259,7 +262,7 @@ const SuperAdminDashBoard = () => {
                   <span
                     className={`text-sm font-medium ${item.pcColor} bg-opacity-20 px-2 py-1 rounded`}
                   >
-                    {item.percentage}
+                    {parseFloat(item.percentage).toFixed(2)}%
                   </span>
                 )}
               </div>
@@ -309,7 +312,7 @@ const SuperAdminDashBoard = () => {
                     Change
                   </p>
                   <p className={`text-lg font-medium ${pcColor}`}>
-                    {percentageDisplay}
+                     {parseFloat(percentageDisplay).toFixed(2)}%
                   </p>
                 </div>
               </div>
@@ -328,7 +331,7 @@ const SuperAdminDashBoard = () => {
                     Growth Rate
                   </p>
                   <p className={`text-lg font-medium ${pcColor}`}>
-                    {percentageDisplay}
+                     {parseFloat(percentageDisplay).toFixed(2)}%
                   </p>
                 </div>
               </div>
