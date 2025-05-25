@@ -25,6 +25,7 @@ function Footer() {
       behavior: "smooth",
     });
   };
+  
 
   return (
     <motion.div
@@ -162,6 +163,7 @@ function Footer() {
                   <li key={item.name}>
                     <Link
                       to={item.path}
+                      onClick={scrollToTop}
                       className="text-gray-700 hover:text-[#3B79C9] transition duration-300 flex items-center group"
                     >
                       <span className="mr-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
