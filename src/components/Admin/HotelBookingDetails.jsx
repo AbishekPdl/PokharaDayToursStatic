@@ -5,10 +5,11 @@ import api from '../../api/api';
 const HotelBookingDetails = ({ booking, onClose, setUpdateFormData, updateFormData, setReloadTrigger }) => {
   if (!booking) return null;
   const [isUpdating, setIsUpdating] = useState(false);
-  console.log(updateFormData); 
+  // console.log(updateFormData); 
+
+  
   const handleUpdateBooking = async () => {
     setIsUpdating(true);
-    console.log(updateFormData);
     try {
       const response = await api.patch(
         `/api/admin/update-booking-status/${booking.bookingId}`, 
