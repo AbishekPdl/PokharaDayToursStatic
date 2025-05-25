@@ -7,6 +7,7 @@ import api from "../../api/api";
 const HotelBookings = () => {
   const [reloadTrigger, setReloadTrigger] = useState(false);
   const [bookings, setBookings] = useState([]);
+  const [filteredBookings, setFilteredBookings] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [selectedBooking, setSelectedBooking] = useState(null);
@@ -14,6 +15,12 @@ const HotelBookings = () => {
     reservationStatus: "",
     reservationRemarks: "",
   });
+
+  // Filter states
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const user = JSON.parse(localStorage.getItem("user")) || {};
   const userRole = user?.role;
@@ -36,6 +43,7 @@ const HotelBookings = () => {
 
         const response = await api.get(endpoint);
         setBookings(response.data);
+        setFilteredBookings(response.data);
       } catch (error) {
         console.error("Fetch error:", error);
         setError(error.message || "Error fetching bookings");
@@ -46,6 +54,43 @@ const HotelBookings = () => {
 
     fetchBookings();
   }, [reloadTrigger, userRole, vendorId]);
+
+  // Apply filters whenever filter criteria change
+  useEffect(() => {
+    applyFilters();
+  }, [statusFilter, startDate, endDate, bookings]);
+
+  const applyFilters = () => {
+    let filtered = [...bookings];
+
+    // Filter by status
+    if (statusFilter !== "all") {
+      filtered = filtered.filter(
+        booking => booking.reservationStatus.toLowerCase() === statusFilter
+      );
+    }
+
+    // Filter by date range
+    if (startDate) {
+      filtered = filtered.filter(
+        booking => new Date(booking.arrivalDate) >= new Date(startDate)
+      );
+    }
+
+    if (endDate) {
+      filtered = filtered.filter(
+        booking => new Date(booking.departureDate) <= new Date(endDate)
+      );
+    }
+
+    setFilteredBookings(filtered);
+  };
+
+  const resetFilters = () => {
+    setStatusFilter("all");
+    setStartDate("");
+    setEndDate("");
+  };
 
   const handleBookingClick = (booking) => {
     setSelectedBooking(booking);
@@ -92,12 +137,89 @@ const HotelBookings = () => {
 
   return (
     <div className="m-2 md:m-10 p-2 md:p-10 bg-white rounded-3xl shadow-lg">
-      <div className="lg:pt-2 pt-20">
+      <div className="lg:pt-2 pt-20 flex justify-between items-center">
         <Header category="Dashboard" title="Hotel Bookings" />
+        
+        <div className="relative">
+          <button
+            onClick={() => setIsFilterOpen(!isFilterOpen)}
+            className="bg-orange-500 hover:bg-orange-600 text-white py-2 px-4 rounded-lg flex items-center"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            </svg>
+            Filter
+          </button>
+          
+          {isFilterOpen && (
+            <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg z-50 p-4 border border-gray-200">
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Status
+                </label>
+                <select
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none focus:border-orange-500"
+                >
+                  <option value="all">All Statuses</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="pending">Pending</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+              
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Arrival From
+                </label>
+                <input
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none focus:border-orange-500"
+                />
+              </div>
+              
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Departure To
+                </label>
+                <input
+                  type="date"
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none focus:border-orange-500"
+                />
+              </div>
+              
+              <div className="flex justify-between">
+                <button
+                onClick={() => setIsFilterOpen(false)}
+                  className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg"
+                >
+                  Close
+                </button>
+                <button
+                                    onClick={resetFilters}
+                  className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-lg"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
+      {filteredBookings.length > 0 && (
+        <div className="my-4 flex justify-end text-sm text-gray-600">
+          <span>{filteredBookings.length} bookings found</span>
+        </div>
+      )}
+
       <div className="overflow-x-auto custom-scrollbar h-[350px] overflow-y-auto relative">
-        {bookings.length === 0 ? (
+        {filteredBookings.length === 0 ? (
           <p className="text-center py-10 text-gray-500">No bookings found</p>
         ) : (
           <table className="min-w-full table-auto border-collapse">
@@ -118,7 +240,7 @@ const HotelBookings = () => {
               </tr>
             </thead>
             <tbody>
-              {bookings.map((booking, index) => (
+              {filteredBookings.map((booking, index) => (
                 <tr
                   key={booking.bookingId || index}
                   className={`hover:bg-gray-100 transition-all duration-300 ease-in-out ${
